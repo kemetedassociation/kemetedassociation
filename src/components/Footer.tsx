@@ -33,13 +33,11 @@ const Footer = () => {
           {/* Organization info */}
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 gradient-accent rounded-lg flex items-center justify-center">
-                <Heart className="w-7 h-7 text-white" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold">Kemeted & Association</h3>
-                <p className="text-sm text-primary-foreground/70">Solidarité Afrique-Europe</p>
-              </div>
+              <img 
+                src="/lovable-uploads/57aa6a09-51bc-43f8-bb0d-d9b46c40ebfa.png" 
+                alt="Kemeted & Association Logo" 
+                className="h-16 w-auto brightness-0 invert"
+              />
             </div>
             
             <p className="text-primary-foreground/80 mb-6 leading-relaxed">

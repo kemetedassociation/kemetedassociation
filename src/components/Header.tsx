@@ -24,13 +24,11 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 hover:opacity-80 transition-smooth">
-            <div className="w-10 h-10 gradient-luxury rounded-lg flex items-center justify-center">
-              <Heart className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-primary">Kemeted</h1>
-              <p className="text-xs text-muted-foreground -mt-1">& Association</p>
-            </div>
+            <img 
+              src="/lovable-uploads/57aa6a09-51bc-43f8-bb0d-d9b46c40ebfa.png" 
+              alt="Kemeted & Association Logo" 
+              className="h-12 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}
