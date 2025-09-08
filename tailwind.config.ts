@@ -65,25 +65,54 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "slow-pan": {
+          "0%, 100%": { transform: "scale(1) translateX(0)" },
+          "50%": { transform: "scale(1.05) translateX(-2%)" },
+        },
+        "float-1": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-20px) rotate(5deg)" },
+        },
+        "float-2": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-15px) rotate(-3deg)" },
+        },
+        "float-3": {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-25px) rotate(7deg)" },
+        },
+        "particle-drift": {
+          "0%": { transform: "translateY(100vh) scale(0)", opacity: "0" },
+          "10%": { opacity: "1" },
+          "90%": { opacity: "1" },
+          "100%": { transform: "translateY(-10vh) scale(1)", opacity: "0" },
+        },
+        "image-reveal": {
+          "0%": { transform: "scale(1.2) translateY(20px)", opacity: "0" },
+          "100%": { transform: "scale(1) translateY(0)", opacity: "1" },
+        },
+        "card-hover": {
+          "0%": { transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)" },
+          "100%": { transform: "perspective(1000px) rotateX(-5deg) rotateY(5deg) scale(1.02)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "slow-pan": "slow-pan 20s ease-in-out infinite",
+        "float-1": "float-1 6s ease-in-out infinite",
+        "float-2": "float-2 8s ease-in-out infinite",
+        "float-3": "float-3 10s ease-in-out infinite",
+        "particle-drift": "particle-drift 15s linear infinite",
+        "image-reveal": "image-reveal 0.8s ease-out forwards",
+        "card-hover": "card-hover 0.3s ease-out forwards",
       },
     },
   },
