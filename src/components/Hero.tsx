@@ -13,7 +13,7 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Animated background */}
       <AnimatedBackground />
       
@@ -26,7 +26,7 @@ const Hero = () => {
 
       <AnimatedParticles category="solidarity" count={8} />
 
-      <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center">
+      <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center mt-8">
         {/* Main heading */}
         <div className="mb-8 animate-image-reveal">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
