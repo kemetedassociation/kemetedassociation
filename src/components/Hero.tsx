@@ -2,6 +2,7 @@ import { ArrowRight, Users, Globe, Heart, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import AnimatedParticles from "./AnimatedParticles";
+import AnimatedBackground from "./AnimatedBackground";
 
 const Hero = () => {
   const stats = [
@@ -13,8 +14,8 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background with gradient overlay */}
-      <div className="absolute inset-0 gradient-hero" />
+      {/* Animated background */}
+      <AnimatedBackground />
       
       {/* Animated background pattern */}
       <div className="absolute inset-0 opacity-10">
