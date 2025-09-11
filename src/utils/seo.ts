@@ -65,42 +65,42 @@ export const pageSEOData: Record<string, SEOData> = {
     title: 'Kemeted & Association - Solidarité Afrique-Europe | Association Humanitaire',
     description: 'Association humanitaire créée en 2025, œuvrant pour la solidarité, l\'éducation et la valorisation des cultures africaines et diasporiques entre l\'Afrique et l\'Europe.',
     keywords: 'association humanitaire, solidarité afrique europe, culture africaine, éducation, kemeted, développement, partenariat, diaspora africaine',
-    canonical: 'https://kemeted-association.lovable.app/'
+    canonical: 'https://kemeted-association.org/'
   },
   '/about': {
     title: 'À Propos - Kemeted & Association | Notre Histoire et Mission',
     description: 'Découvrez l\'histoire de Kemeted & Association, créée le 14 juin 2025. Notre mission : créer des ponts durables entre les communautés africaines et européennes.',
     keywords: 'kemeted histoire, mission association, solidarité interculturelle, éducation formation, valorisation culturelle africaine',
-    canonical: 'https://kemeted-association.lovable.app/about'
+    canonical: 'https://kemeted-association.org/about'
   },
   '/actions': {
     title: 'Nos Actions - Kemeted & Association | Projets Solidaires',
     description: 'Découvrez nos actions concrètes : relations internationales, programme Kemeted Prison, aide humanitaire et projets de développement culturel.',
     keywords: 'actions humanitaires, projets solidaires, kemeted prison, aide internationale, développement culturel, partenariats',
-    canonical: 'https://kemeted-association.lovable.app/actions'
+    canonical: 'https://kemeted-association.org/actions'
   },
   '/projects': {
     title: 'Nos Projets - Kemeted & Association | Initiatives de Développement',
     description: 'Explorez nos projets de développement durable, d\'éducation et de valorisation culturelle entre l\'Afrique et l\'Europe.',
     keywords: 'projets développement, initiatives culturelles, éducation afrique, partenariat international, développement durable',
-    canonical: 'https://kemeted-association.lovable.app/projects'
+    canonical: 'https://kemeted-association.org/projects'
   },
   '/contact': {
     title: 'Contact - Kemeted & Association | Nous Contacter',
     description: 'Contactez Kemeted & Association : 4 rue Xavier Marmier, kemeted.association@gmail.com, 07 58 71 52 76. Rejoignez notre mission solidaire.',
     keywords: 'contact kemeted, adresse association, téléphone kemeted, email association humanitaire',
-    canonical: 'https://kemeted-association.lovable.app/contact'
+    canonical: 'https://kemeted-association.org/contact'
   },
   '/boutique': {
     title: 'Boutique Solidaire - Kemeted & Association | Produits Culturels',
     description: 'Découvrez notre boutique solidaire proposant des produits culturels africains authentiques. Chaque achat soutient nos actions humanitaires.',
     keywords: 'boutique solidaire, produits africains, artisanat culturel, commerce équitable, soutien humanitaire',
-    canonical: 'https://kemeted-association.lovable.app/boutique'
+    canonical: 'https://kemeted-association.org/boutique'
   },
   '/don': {
     title: 'Faire un Don - Kemeted & Association | Soutenir nos Actions',
     description: 'Soutenez Kemeted & Association par un don. Votre contribution finance nos projets de solidarité, d\'éducation et de valorisation culturelle.',
     keywords: 'faire un don, soutenir association, don humanitaire, financer projets, contribution solidaire',
-    canonical: 'https://kemeted-association.lovable.app/don'
+    canonical: 'https://kemeted-association.org/don'
   }
 };
