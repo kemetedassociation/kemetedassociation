@@ -11,6 +11,9 @@ import Actions from "./pages/Actions";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Boutique from "./pages/Boutique";
+import CategoryPage from "./pages/CategoryPage";
+import ArtistPage from "./pages/ArtistPage";
+import ArtworkPage from "./pages/ArtworkPage";
 import Don from "./pages/Don";
 import NotFound from "./pages/NotFound";
 
@@ -44,6 +47,9 @@ const App = () => (
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/boutique" element={<Boutique />} />
+          <Route path="/boutique/:category" element={<CategoryPage />} />
+          <Route path="/artist/:artistId" element={<ArtistPage />} />
+          <Route path="/artwork/:artistId/:artworkId" element={<ArtworkPage />} />
           <Route path="/don" element={<Don />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

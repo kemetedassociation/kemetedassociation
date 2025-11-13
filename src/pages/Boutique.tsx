@@ -137,23 +137,29 @@ const Boutique = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               {categories.map((category, index) => {
                 const Icon = category.icon;
+                const categorySlug = category.title.toLowerCase().replace(' & ', '-').replace(/ /g, '-');
                 return (
-                  <Card key={index} className="hover:shadow-hover transition-luxury hover-card-3d">
-                    <CardHeader className="text-center">
-                      <div className={`w-16 h-16 bg-gradient-to-br ${category.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
-                        <Icon className="w-8 h-8 text-white" />
-                      </div>
-                      <CardTitle className="text-xl">{category.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-center">
-                      <p className="text-muted-foreground mb-4 leading-relaxed">
-                        {category.description}
-                      </p>
-                      <Badge variant="outline" className="text-accent border-accent">
-                        {category.items}
-                      </Badge>
-                    </CardContent>
-                  </Card>
+                  <Link key={index} to={`/boutique/${categorySlug}`}>
+                    <Card className="hover:shadow-hover transition-luxury hover-card-3d cursor-pointer h-full">
+                      <CardHeader className="text-center">
+                        <div className={`w-16 h-16 bg-gradient-to-br ${category.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
+                          <Icon className="w-8 h-8 text-white" />
+                        </div>
+                        <CardTitle className="text-xl">{category.title}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="text-center">
+                        <p className="text-muted-foreground mb-4 leading-relaxed">
+                          {category.description}
+                        </p>
+                        <Badge variant="outline" className="text-accent border-accent mb-4">
+                          {category.items}
+                        </Badge>
+                        <Button className="w-full" variant="default">
+                          Découvrir
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </Link>
                 );
               })}
             </div>
