@@ -54,10 +54,10 @@ const Header = () => {
           {/* Donation Button & Mobile Menu */}
           <div className="flex items-center space-x-4">
             <Button asChild variant="donate" size="sm" className="hidden sm:flex">
-              <Link to="/don">
+              <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer">
                 <Heart className="w-4 h-4" />
                 Faire un don
-              </Link>
+              </a>
             </Button>
 
             {/* Mobile Menu Button */}
@@ -91,10 +91,10 @@ const Header = () => {
               ))}
               <div className="px-4 pt-2">
                 <Button asChild variant="donate" size="sm" className="w-full">
-                  <Link to="/don" onClick={() => setIsMenuOpen(false)}>
+                  <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)}>
                     <Heart className="w-4 h-4" />
                     Faire un don
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </nav>
