@@ -51,11 +51,11 @@ const Index = () => {
               </div>
               
               <div className="relative">
-                <div className="aspect-square rounded-2xl overflow-hidden shadow-luxury">
+                <div className="aspect-square rounded-2xl overflow-hidden shadow-luxury bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
                   <img
-                    src="/api/placeholder/600/600"
+                    src="/lovable-uploads/57aa6a09-51bc-43f8-bb0d-d9b46c40ebfa.png"
                     alt="Kemeted Association en action"
-                    className="w-full h-full object-cover"
+                    className="w-3/4 h-3/4 object-contain"
                   />
                 </div>
                 <div className="absolute -top-8 -right-8 w-32 h-32 gradient-luxury rounded-full opacity-20 animate-float-1" />
@@ -126,10 +126,10 @@ const Index = () => {
             
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Button asChild variant="donate" size="xl">
-                <Link to="/don">
+                <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer">
                   <Heart className="w-5 h-5" />
                   Faire un don
-                </Link>
+                </a>
               </Button>
               <Button asChild variant="outline" size="xl">
                 <Link to="/contact">
