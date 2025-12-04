@@ -13,9 +13,9 @@ const Footer = () => {
   ];
 
   const legalLinks = [
-    { name: "Mentions légales", href: "/legal" },
-    { name: "Politique de confidentialité", href: "/privacy" },
-    { name: "CGU", href: "/terms" },
+    { name: "Mentions légales", href: "/contact" },
+    { name: "Politique de confidentialité", href: "/contact" },
+    { name: "CGU", href: "/contact" },
   ];
 
   const socialLinks = [

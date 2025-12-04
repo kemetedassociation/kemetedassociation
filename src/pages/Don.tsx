@@ -256,9 +256,11 @@ const Don = () => {
                       />
                     </div>
 
-                    <Button type="submit" variant="donate" size="xl" className="w-full">
-                      <Heart className="w-5 h-5" />
-                      Finaliser le don
+                    <Button asChild variant="donate" size="xl" className="w-full">
+                      <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer">
+                        <Heart className="w-5 h-5" />
+                        Finaliser le don
+                      </a>
                     </Button>
                   </form>
                 </div>
