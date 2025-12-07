@@ -2,60 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Kemeted & Association Design System - Luxury African Contemporary */
+/* Kemeted & Association Design System - Premium Panafricain */
 
 @layer base {
   :root {
     /* Core brand colors - HSL format */
-    --background: 0 0% 99%;
-    --foreground: 0 0% 8%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 0 0% 12%;
-    --primary-foreground: 0 0% 99%;
+    /* Noir profond #1A1A1A */
+    --primary: 0 0% 10%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 92%;
-    --secondary-foreground: 0 0% 12%;
+    --secondary: 30 10% 96%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 0 0% 95%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 30 10% 95%;
+    --muted-foreground: 0 0% 40%;
 
-    --accent: 41 80% 55%;
-    --accent-foreground: 0 0% 99%;
+    /* Or royal #D4AF37 → HSL(45, 67%, 52%) */
+    --accent: 45 67% 52%;
+    --accent-foreground: 0 0% 10%;
+
+    /* Vert émeraude #50C878 → HSL(140, 50%, 55%) */
+    --emerald: 140 50% 55%;
+    --emerald-foreground: 0 0% 100%;
+
+    /* Ocre terre #CC7722 → HSL(30, 70%, 47%) */
+    --ocre: 30 70% 47%;
+    --ocre-foreground: 0 0% 100%;
+
+    /* Terracotta #E2725B → HSL(12, 70%, 62%) */
+    --terracotta: 12 70% 62%;
+    --terracotta-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 99%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 41 80% 55%;
+    --border: 30 10% 90%;
+    --input: 30 10% 90%;
+    --ring: 45 67% 52%;
 
     --radius: 0.75rem;
 
     /* Custom Kemeted brand tokens */
-    --charcoal: 0 0% 12%;
-    --charcoal-light: 0 0% 25%;
-    --gold: 41 80% 55%;
-    --gold-light: 45 75% 50%;
-    --platinum: 0 0% 92%;
-    --ivory: 0 0% 99%;
+    --charcoal: 0 0% 10%;
+    --charcoal-light: 0 0% 20%;
+    --gold: 45 67% 52%;
+    --gold-light: 45 75% 60%;
+    --platinum: 30 10% 96%;
+    --ivory: 0 0% 100%;
 
     /* Luxury gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 12%), hsl(0, 0%, 8%));
-    --gradient-accent: linear-gradient(135deg, hsl(41, 80%, 55%), hsl(45, 75%, 50%));
-    --gradient-luxury: linear-gradient(135deg, hsl(0, 0%, 12%) 0%, hsl(41, 80%, 55%) 50%, hsl(0, 0%, 8%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 99%) 0%, hsl(0, 0%, 96%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 10%), hsl(0, 0%, 6%));
+    --gradient-accent: linear-gradient(135deg, hsl(45, 67%, 52%), hsl(45, 75%, 60%));
+    --gradient-emerald: linear-gradient(135deg, hsl(140, 50%, 55%), hsl(140, 60%, 45%));
+    --gradient-luxury: linear-gradient(135deg, hsl(0, 0%, 10%) 0%, hsl(45, 67%, 52%) 50%, hsl(0, 0%, 6%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 100%) 0%, hsl(30, 10%, 97%) 100%);
+    --gradient-gold-text: linear-gradient(135deg, hsl(45, 67%, 52%) 0%, hsl(45, 80%, 65%) 50%, hsl(45, 67%, 52%) 100%);
 
     /* Shadows & effects */
-    --shadow-luxury: 0 25px 50px -12px hsl(0, 0%, 8% / 0.25);
-    --shadow-gold: 0 10px 30px -5px hsl(41, 80%, 55% / 0.3);
-    --shadow-card: 0 10px 25px -5px hsl(0, 0%, 8% / 0.1);
-    --shadow-hover: 0 20px 40px -5px hsl(0, 0%, 8% / 0.2);
+    --shadow-luxury: 0 25px 50px -12px hsl(0, 0%, 10% / 0.25);
+    --shadow-gold: 0 10px 30px -5px hsl(45, 67%, 52% / 0.3);
+    --shadow-card: 0 10px 25px -5px hsl(0, 0%, 10% / 0.08);
+    --shadow-hover: 0 20px 40px -5px hsl(0, 0%, 10% / 0.15);
 
     /* Animations */
     --transition-luxury: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -63,56 +79,49 @@
     --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-ring: 45 67% 52%;
   }
 
   .dark {
-    --background: 0 0% 8%;
-    --foreground: 0 0% 99%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 12%;
-    --card-foreground: 0 0% 99%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 12%;
-    --popover-foreground: 0 0% 99%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 0 0% 99%;
-    --primary-foreground: 0 0% 8%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 6%;
 
-    --secondary: 0 0% 20%;
-    --secondary-foreground: 0 0% 99%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 70%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 41 80% 55%;
-    --accent-foreground: 0 0% 8%;
+    --accent: 45 67% 52%;
+    --accent-foreground: 0 0% 6%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 99%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 41 80% 55%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 45 67% 52%;
 
     /* Dark mode luxury gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 8%), hsl(0, 0%, 4%));
-    --gradient-accent: linear-gradient(135deg, hsl(41, 80%, 55%), hsl(45, 75%, 50%));
-    --gradient-luxury: linear-gradient(135deg, hsl(0, 0%, 8%) 0%, hsl(41, 80%, 55%) 50%, hsl(0, 0%, 4%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 12%) 0%, hsl(0, 0%, 8%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 6%), hsl(0, 0%, 3%));
+    --gradient-accent: linear-gradient(135deg, hsl(45, 67%, 52%), hsl(45, 75%, 60%));
+    --gradient-luxury: linear-gradient(135deg, hsl(0, 0%, 6%) 0%, hsl(45, 67%, 52%) 50%, hsl(0, 0%, 3%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0, 0%, 10%) 0%, hsl(0, 0%, 6%) 100%);
   }
 }
 
@@ -172,6 +181,16 @@
     100% { transform: perspective(1000px) rotateX(-5deg) rotateY(5deg) scale(1.02); }
   }
 
+  @keyframes count-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
   /* Utility classes */
   .gradient-hero {
     background: var(--gradient-hero);
@@ -181,12 +200,23 @@
     background: var(--gradient-accent);
   }
 
+  .gradient-emerald {
+    background: var(--gradient-emerald);
+  }
+
   .gradient-luxury {
     background: var(--gradient-luxury);
   }
 
   .gradient-card {
     background: var(--gradient-card);
+  }
+
+  .gradient-gold-text {
+    background: var(--gradient-gold-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .shadow-luxury {
@@ -241,7 +271,29 @@
     animation: image-reveal 0.8s ease-out forwards;
   }
 
+  .animate-count-up {
+    animation: count-up 0.6s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
   .hover-card-3d:hover {
     animation: card-hover 0.3s ease-out forwards;
+  }
+
+  /* Text gradient for titles */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(45, 67%, 52%) 0%, hsl(45, 80%, 65%) 50%, hsl(45, 67%, 52%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* African pattern overlay */
+  .african-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 }
