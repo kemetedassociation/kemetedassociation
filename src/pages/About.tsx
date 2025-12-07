@@ -1,45 +1,129 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Calendar, MapPin, Users, Target, Award, Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { 
+  Calendar, 
+  MapPin, 
+  Users, 
+  Target, 
+  Award, 
+  Globe,
+  ArrowRight,
+  Heart,
+  CheckCircle,
+  Milestone
+} from "lucide-react";
 
 const About = () => {
+  const timeline = [
+    { year: "2023", event: "Création de Kemeted & Association à Besançon", status: "completed" },
+    { year: "2024", event: "Lancement Kemeted Saveur et Kemeted Femme", status: "completed" },
+    { year: "2024", event: "Extension au Sénégal", status: "completed" },
+    { year: "2025", event: "Déploiement des 5 pôles stratégiques", status: "current" },
+    { year: "2030", event: "Plateforme panafricaine reconnue", status: "future" },
+  ];
+
+  const missions = [
+    "Soutenir les populations vulnérables par l'autonomie économique",
+    "Promouvoir la culture africaine dans toute sa diversité",
+    "Accompagner les femmes dans l'entrepreneuriat",
+    "Aider les artistes à accéder à des opportunités",
+    "Développer des projets technologiques innovants",
+    "Créer des ponts entre l'Europe et l'Afrique",
+  ];
+
+  const team = [
+    {
+      name: "Foundiougne DIAGNE",
+      role: "Fondateur & Coordinateur Général",
+      bio: "Passionné par le développement communautaire et l'innovation sociale, il porte la vision panafricaine de Kemeted depuis sa création."
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
       
       <main className="pt-16">
         {/* Hero section */}
-        <section className="py-20 gradient-hero text-white">
-          <div className="container mx-auto px-4 lg:px-8">
+        <section className="py-20 gradient-hero text-primary-foreground relative overflow-hidden">
+          <div className="absolute inset-0 african-pattern opacity-20" />
+          <div className="container mx-auto px-4 lg:px-8 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                À Propos de Kemeted & Association
+              <h1 className="text-5xl md:text-6xl font-bold mb-6 font-display">
+                Qui Sommes-Nous ?
               </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
-                Une association humanitaire engagée pour la solidarité, l'éducation 
-                et la valorisation des cultures africaines et diasporiques
+              <p className="text-xl md:text-2xl text-primary-foreground/85 leading-relaxed">
+                Une organisation à vocation sociale, culturelle et économique 
+                connectant l'Afrique et l'Europe
               </p>
             </div>
           </div>
         </section>
 
-        {/* Creation info */}
+        {/* Timeline Section */}
         <section className="py-20 bg-background">
           <div className="container mx-auto px-4 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-20">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-primary mb-6 font-display">
+                Notre Histoire
+              </h2>
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+                Une aventure dédiée à la solidarité intercontinentale
+              </p>
+            </div>
+
+            <div className="max-w-3xl mx-auto">
+              <div className="relative">
+                {/* Timeline line */}
+                <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-accent/30" />
+                
+                {timeline.map((item, index) => (
+                  <div key={index} className="relative flex items-start gap-6 mb-8 last:mb-0">
+                    <div className={`w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 z-10 ${
+                      item.status === 'completed' ? 'gradient-accent' :
+                      item.status === 'current' ? 'gradient-emerald' :
+                      'bg-muted'
+                    }`}>
+                      {item.status === 'completed' ? (
+                        <CheckCircle className="w-8 h-8 text-primary-foreground" />
+                      ) : item.status === 'current' ? (
+                        <Milestone className="w-8 h-8 text-primary-foreground" />
+                      ) : (
+                        <Target className="w-8 h-8 text-muted-foreground" />
+                      )}
+                    </div>
+                    <div className="pt-3">
+                      <div className="text-2xl font-bold text-accent mb-2">{item.year}</div>
+                      <p className={`text-lg ${item.status === 'future' ? 'text-muted-foreground italic' : 'text-foreground'}`}>
+                        {item.event}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Creation info */}
+        <section className="py-20 bg-secondary/30">
+          <div className="container mx-auto px-4 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-4xl font-bold text-primary mb-6">
-                  Notre Histoire
+                <h2 className="text-4xl font-bold text-primary mb-8 font-display">
+                  Notre Identité
                 </h2>
                 <div className="space-y-6">
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 gradient-accent rounded-full flex items-center justify-center flex-shrink-0">
-                      <Calendar className="w-6 h-6 text-white" />
+                      <Calendar className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-primary mb-2">Création</h3>
                       <p className="text-muted-foreground">
-                        Kemeted & Association a été officiellement créée le <strong>14 juin 2025</strong>, 
+                        Kemeted & Association a été officiellement créée le <strong className="text-accent">14 juin 2025</strong>, 
                         marquant le début d'une aventure dédiée à la solidarité intercontinentale.
                       </p>
                     </div>
@@ -47,26 +131,25 @@ const About = () => {
                   
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 gradient-accent rounded-full flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-6 h-6 text-white" />
+                      <MapPin className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-primary mb-2">Siège Social</h3>
                       <p className="text-muted-foreground">
-                        Notre siège social est situé au <strong>4 rue Xavier Marmier</strong>, 
-                        un lieu symbolique qui reflète notre engagement européen.
+                        <strong>4 rue Xavier Marmier, Besançon, France</strong><br />
+                        Avec une présence active au <strong>Sénégal, Dakar</strong>
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start space-x-4">
                     <div className="w-12 h-12 gradient-accent rounded-full flex items-center justify-center flex-shrink-0">
-                      <Award className="w-6 h-6 text-white" />
+                      <Award className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
                       <h3 className="text-xl font-semibold text-primary mb-2">Statut Juridique</h3>
                       <p className="text-muted-foreground">
-                        Association loi 1901 reconnue d'intérêt général, avec les numéros 
-                        d'identification : <strong>RNA, SIREN, JOAFE</strong> en cours d'attribution.
+                        Association loi 1901 reconnue d'intérêt général
                       </p>
                     </div>
                   </div>
@@ -74,71 +157,76 @@ const About = () => {
               </div>
               
               <div className="relative">
-                <div className="aspect-square rounded-2xl overflow-hidden shadow-luxury">
-                  <div className="w-full h-full gradient-luxury flex items-center justify-center">
-                    <div className="text-center text-white">
-                      <Globe className="w-24 h-24 mx-auto mb-4 opacity-80" />
-                      <h3 className="text-2xl font-bold">Solidarité</h3>
-                      <p className="text-lg opacity-90">Afrique - Europe</p>
-                    </div>
-                  </div>
+                <div className="aspect-square rounded-2xl overflow-hidden shadow-luxury bg-gradient-to-br from-accent/10 to-emerald/10 flex items-center justify-center">
+                  <img
+                    src="/lovable-uploads/57aa6a09-51bc-43f8-bb0d-d9b46c40ebfa.png"
+                    alt="Kemeted Association Logo"
+                    className="w-2/3 h-2/3 object-contain"
+                  />
                 </div>
+                <div className="absolute -top-8 -right-8 w-32 h-32 gradient-accent rounded-full opacity-20 animate-float-1" />
+                <div className="absolute -bottom-8 -left-8 w-24 h-24 gradient-emerald rounded-full opacity-30 animate-float-2" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* Mission & Objectives */}
-        <section className="py-20 gradient-card">
+        {/* Mission Section */}
+        <section className="py-20 bg-background">
           <div className="container mx-auto px-4 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                Mission & Objectifs
+              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">
+                Notre Mission
               </h2>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Notre raison d'être et les objectifs qui guident notre action quotidienne
+                Une vision ambitieuse pour un impact concret
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              <div className="bg-white rounded-xl p-8 shadow-card hover:shadow-hover transition-luxury">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Users className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-primary mb-4 text-center">
-                  Solidarité Interculturelle
-                </h3>
-                <p className="text-muted-foreground text-center leading-relaxed">
-                  Créer des ponts durables entre les communautés africaines et européennes 
-                  à travers l'échange, le partage et l'entraide mutuelle.
-                </p>
+            <div className="max-w-4xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {missions.map((mission, index) => (
+                  <div
+                    key={index}
+                    className="flex items-start gap-4 p-6 bg-card rounded-xl shadow-card hover:shadow-hover transition-luxury"
+                  >
+                    <div className="w-8 h-8 gradient-accent rounded-full flex items-center justify-center flex-shrink-0">
+                      <CheckCircle className="w-5 h-5 text-primary-foreground" />
+                    </div>
+                    <p className="text-foreground leading-relaxed">{mission}</p>
+                  </div>
+                ))}
               </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="bg-white rounded-xl p-8 shadow-card hover:shadow-hover transition-luxury">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Target className="w-8 h-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-primary mb-4 text-center">
-                  Éducation & Formation
-                </h3>
-                <p className="text-muted-foreground text-center leading-relaxed">
-                  Développer l'accès à l'éducation et aux formations professionnelles 
-                  pour favoriser l'autonomisation et l'insertion sociale.
-                </p>
-              </div>
+        {/* Team Section */}
+        <section className="py-20 bg-secondary/30">
+          <div className="container mx-auto px-4 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold text-primary mb-6 font-display">
+                Notre Équipe
+              </h2>
+              <p className="text-xl text-muted-foreground">
+                Les visages derrière Kemeted
+              </p>
+            </div>
 
-              <div className="bg-white rounded-xl p-8 shadow-card hover:shadow-hover transition-luxury">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Globe className="w-8 h-8 text-white" />
+            <div className="max-w-2xl mx-auto">
+              {team.map((member, index) => (
+                <div
+                  key={index}
+                  className="bg-card rounded-xl p-8 shadow-card text-center"
+                >
+                  <div className="w-24 h-24 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Users className="w-12 h-12 text-primary-foreground" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-primary mb-2">{member.name}</h3>
+                  <div className="text-accent font-medium mb-4">{member.role}</div>
+                  <p className="text-muted-foreground">{member.bio}</p>
                 </div>
-                <h3 className="text-xl font-bold text-primary mb-4 text-center">
-                  Valorisation Culturelle
-                </h3>
-                <p className="text-muted-foreground text-center leading-relaxed">
-                  Promouvoir et préserver les richesses culturelles africaines 
-                  tout en facilitant leur rayonnement en Europe.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -148,99 +236,54 @@ const About = () => {
           <div className="container mx-auto px-4 lg:px-8">
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-4xl font-bold text-primary mb-6">
-                  Informations de Contact
+                <h2 className="text-4xl font-bold text-primary mb-6 font-display">
+                  Contactez-Nous
                 </h2>
-                <p className="text-xl text-muted-foreground">
-                  Pour nous contacter ou en savoir plus sur nos activités
-                </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div className="space-y-8">
-                  <div>
-                    <h3 className="text-2xl font-bold text-primary mb-4">Coordonnées</h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-10 h-10 gradient-accent rounded-full flex items-center justify-center">
-                          <MapPin className="w-5 h-5 text-white" />
-                        </div>
-                        <div>
-                          <p className="font-semibold">Adresse</p>
-                          <p className="text-muted-foreground">4 rue Xavier Marmier</p>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-4">
-                        <div className="w-10 h-10 gradient-accent rounded-full flex items-center justify-center">
-                          <Calendar className="w-5 h-5 text-white" />
-                        </div>
-                        <div>
-                          <p className="font-semibold">Email</p>
-                          <a 
-                            href="mailto:kemeted.association@gmail.com" 
-                            className="text-accent hover:underline"
-                          >
-                            kemeted.association@gmail.com
-                          </a>
-                        </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-4">
-                        <div className="w-10 h-10 gradient-accent rounded-full flex items-center justify-center">
-                          <Users className="w-5 h-5 text-white" />
-                        </div>
-                        <div>
-                          <p className="font-semibold">Téléphone</p>
-                          <a 
-                            href="tel:0758715276" 
-                            className="text-accent hover:underline"
-                          >
-                            07 58 71 52 76
-                          </a>
-                        </div>
-                      </div>
-                    </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div className="text-center p-6 bg-card rounded-xl shadow-card">
+                  <div className="w-14 h-14 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                    <MapPin className="w-7 h-7 text-primary-foreground" />
                   </div>
+                  <h3 className="font-semibold text-primary mb-2">Adresse</h3>
+                  <p className="text-muted-foreground">4 rue Xavier Marmier<br />Besançon, France</p>
                 </div>
 
-                <div className="bg-gradient-card rounded-xl p-8">
-                  <h3 className="text-2xl font-bold text-primary mb-6">Nos Engagements</h3>
-                  <ul className="space-y-4">
-                    <li className="flex items-start space-x-3">
-                      <div className="w-6 h-6 gradient-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <div className="w-2 h-2 bg-white rounded-full" />
-                      </div>
-                      <span className="text-muted-foreground">
-                        Transparence totale dans la gestion des fonds
-                      </span>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <div className="w-6 h-6 gradient-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <div className="w-2 h-2 bg-white rounded-full" />
-                      </div>
-                      <span className="text-muted-foreground">
-                        Respect des cultures et traditions
-                      </span>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <div className="w-6 h-6 gradient-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <div className="w-2 h-2 bg-white rounded-full" />
-                      </div>
-                      <span className="text-muted-foreground">
-                        Partenariats équitables et durables
-                      </span>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <div className="w-6 h-6 gradient-accent rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <div className="w-2 h-2 bg-white rounded-full" />
-                      </div>
-                      <span className="text-muted-foreground">
-                        Impact mesurable et reporté
-                      </span>
-                    </li>
-                  </ul>
+                <div className="text-center p-6 bg-card rounded-xl shadow-card">
+                  <div className="w-14 h-14 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Calendar className="w-7 h-7 text-primary-foreground" />
+                  </div>
+                  <h3 className="font-semibold text-primary mb-2">Email</h3>
+                  <a href="mailto:kemeted.association@gmail.com" className="text-accent hover:underline">
+                    kemeted.association@gmail.com
+                  </a>
                 </div>
+
+                <div className="text-center p-6 bg-card rounded-xl shadow-card">
+                  <div className="w-14 h-14 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Users className="w-7 h-7 text-primary-foreground" />
+                  </div>
+                  <h3 className="font-semibold text-primary mb-2">Téléphone</h3>
+                  <a href="tel:0758715276" className="text-accent hover:underline">
+                    07 58 71 52 76
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button asChild variant="donate" size="lg">
+                  <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer">
+                    <Heart className="w-5 h-5" />
+                    Faire un don
+                  </a>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link to="/contact">
+                    Nous contacter
+                    <ArrowRight className="w-5 h-5" />
+                  </Link>
+                </Button>
               </div>
             </div>
           </div>

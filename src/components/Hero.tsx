@@ -1,4 +1,4 @@
-import { ArrowRight, Users, Globe, Heart, Award } from "lucide-react";
+import { ArrowRight, Users, Globe, Heart, Award, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import AnimatedParticles from "./AnimatedParticles";
@@ -6,16 +6,19 @@ import AnimatedBackground from "./AnimatedBackground";
 
 const Hero = () => {
   const stats = [
-    { icon: Users, label: "Membres actifs", value: "250+" },
-    { icon: Globe, label: "Projets réalisés", value: "45" },
-    { icon: Heart, label: "Vies impactées", value: "2,000+" },
-    { icon: Award, label: "Années d'expérience", value: "Active" },
+    { icon: Sparkles, label: "Pôles stratégiques", value: "5" },
+    { icon: Users, label: "Artistes accompagnés", value: "200+" },
+    { icon: Globe, label: "Pays", value: "2" },
+    { icon: Heart, label: "Impact solidaire", value: "100%" },
   ];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Animated background */}
       <AnimatedBackground />
+      
+      {/* African pattern overlay */}
+      <div className="absolute inset-0 african-pattern opacity-30" />
       
       {/* Animated background pattern */}
       <div className="absolute inset-0 opacity-10">
@@ -29,15 +32,14 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-4 lg:px-8 text-center mt-8">
         {/* Main heading */}
         <div className="mb-8 animate-image-reveal">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            Kemeted
-            <span className="block text-accent font-light">& Association</span>
+          <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6 leading-tight font-display">
+            Unir les Talents.
+            <span className="block text-gradient-gold">Transformer l'Avenir.</span>
+            <span className="block text-primary-foreground/90 text-4xl md:text-5xl mt-2">Élever les Communautés.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-            Bâtir des ponts entre l'Afrique et l'Europe à travers la 
-            <span className="text-accent font-semibold"> solidarité</span>, 
-            l'<span className="text-accent font-semibold">éducation</span> et la 
-            <span className="text-accent font-semibold"> valorisation culturelle</span>
+          <p className="text-xl md:text-2xl text-primary-foreground/85 max-w-4xl mx-auto leading-relaxed">
+            <span className="text-accent font-semibold">Kemeted & Association</span> : Plateforme panafricaine 
+            d'innovation, de solidarité et de culture reliant l'Afrique et l'Europe
           </p>
         </div>
 
@@ -45,31 +47,35 @@ const Hero = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
           <Button asChild variant="hero" size="xl">
             <Link to="/actions">
-              Découvrir nos actions
+              Découvrir nos pôles
               <ArrowRight className="w-5 h-5" />
             </Link>
           </Button>
-          <Button asChild variant="donate" size="xl">
-            <Link to="/don">
-              <Heart className="w-5 h-5" />
-              Soutenir la cause
+          <Button asChild variant="outline" size="xl" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+            <Link to="/contact">
+              Devenir partenaire
+              <Users className="w-5 h-5" />
             </Link>
           </Button>
         </div>
 
-        {/* Statistics */}
+        {/* Statistics with count-up animation */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
-              <div key={index} className="text-center group">
-                <div className="mb-4 mx-auto w-16 h-16 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/20 group-hover:border-accent/50 transition-luxury group-hover:scale-110">
+              <div 
+                key={index} 
+                className="text-center group animate-count-up"
+                style={{ animationDelay: `${index * 0.15}s` }}
+              >
+                <div className="mb-4 mx-auto w-16 h-16 bg-primary-foreground/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-primary-foreground/20 group-hover:border-accent/50 transition-luxury group-hover:scale-110">
                   <Icon className="w-8 h-8 text-accent" />
                 </div>
-                <div className="text-3xl md:text-4xl font-bold text-white mb-2">
+                <div className="text-3xl md:text-4xl font-bold text-primary-foreground mb-2">
                   {stat.value}
                 </div>
-                <div className="text-white/80 text-sm md:text-base">
+                <div className="text-primary-foreground/75 text-sm md:text-base">
                   {stat.label}
                 </div>
               </div>
@@ -77,11 +83,12 @@ const Hero = () => {
           })}
         </div>
 
-        {/* Mission statement */}
-        <div className="mt-16 max-w-2xl mx-auto">
-          <p className="text-white/70 text-lg italic">
-            "Créée le 14 juin 2025, notre association œuvre pour une solidarité 
-            authentique et durable entre les peuples africains et européens."
+        {/* Vision statement */}
+        <div className="mt-16 max-w-3xl mx-auto">
+          <p className="text-primary-foreground/70 text-lg italic border-l-4 border-accent pl-6 text-left">
+            "Kemeted crée des passerelles entre innovation et traditions africaines, 
+            entre Europe et Afrique, entre culture et technologie. Notre mission : 
+            élever, former, équiper et connecter les communautés."
           </p>
         </div>
       </div>
