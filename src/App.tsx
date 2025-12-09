@@ -17,6 +17,7 @@ import ArtistPage from "./pages/ArtistPage";
 import ArtworkPage from "./pages/ArtworkPage";
 import Don from "./pages/Don";
 import NotFound from "./pages/NotFound";
+import BusinessPlan from "./pages/BusinessPlan";
 
 const queryClient = new QueryClient();
 
@@ -53,6 +54,7 @@ const App = () => (
           <Route path="/artist/:artistId" element={<ArtistPage />} />
           <Route path="/artwork/:artistId/:artworkId" element={<ArtworkPage />} />
           <Route path="/don" element={<Don />} />
+          <Route path="/business-plan" element={<BusinessPlan />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
