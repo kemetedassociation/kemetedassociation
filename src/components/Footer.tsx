@@ -1,4 +1,4 @@
-import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
+import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,7 +124,14 @@ const Footer = () => {
             </div>
 
             {/* Legal links */}
-            <div className="flex flex-wrap justify-center md:justify-end space-x-6">
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-4 md:gap-6">
+              <Link
+                to="/business-plan"
+                className="flex items-center gap-2 text-sm bg-accent/20 hover:bg-accent px-3 py-1.5 rounded-full text-accent hover:text-primary-foreground transition-luxury font-medium"
+              >
+                <FileText className="w-4 h-4" />
+                Business Plan
+              </Link>
               {legalLinks.map((link) => (
                 <Link
                   key={link.name}
