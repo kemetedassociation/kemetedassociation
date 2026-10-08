@@ -71,7 +71,7 @@ export const ARTICLES: Article[] = [
       {
         "t": "ul",
         "items": [
-          "Kemeted Saveur : la découverte des superfoods africains et de leurs bienfaits.",
+          "Kemeted Saveur : la découverte des fruits et plantes d'Afrique et de leurs usages.",
           "Kemeted Nexus : l'acculturation numérique et l'accompagnement des entrepreneurs via l'IA.",
           "Kemeted Femme : le soutien à l'entrepreneuriat féminin en milieu rural et urbain.",
           "Kemeted Culture : la valorisation de l'art africain par les technologies NFT et NFC.",
@@ -116,7 +116,7 @@ export const ARTICLES: Article[] = [
   {
     "slug": "kemeted-saveur-decouvrez-les-superfoods-africains-a-besancon",
     "titre": "Kemeted Saveur : découvrez les superfoods africains à Besançon",
-    "resume": "Kemeted Saveur fait découvrir aux Bisontins les superfoods africains : bouye (pain de singe), ditakh, bissap, moringa… Des aliments aux propriétés nutritionnelles exceptionnelles, présentés par Kemeted Association à Besançon.",
+    "resume": "Kemeted Saveur fait découvrir aux Bisontins les fruits et plantes d'Afrique de l'Ouest : bouye (pain de singe), ditakh, bissap, moringa. Leur histoire, leur goût et leurs usages, présentés par Kemeted Association à Besançon.",
     "motCle": "superfoods africains Besançon baobab moringa bissap",
     "pole": "saveur",
     "couverture": "/eco/saveur/bouye.webp",
@@ -125,28 +125,27 @@ export const ARTICLES: Article[] = [
     "blocs": [
       {
         "t": "h2",
-        "text": "L'Afrique, continent des superfoods méconnus"
+        "text": "L'Afrique, continent des saveurs méconnues"
       },
       {
         "t": "p",
-        "text": "Spiruline, goji, açaï, matcha… Les superfoods ont envahi nos rayons bio. Pourtant, l'Afrique regorge de trésors nutritionnels tout aussi puissants, bien moins connus en Europe. C'est précisément la mission de Kemeted Saveur : faire découvrir aux habitants de Besançon ces aliments extraordinaires, porteurs d'histoire, de culture et de bienfaits scientifiquement reconnus."
+        "text": "Spiruline, goji, açaï, matcha : les « superfoods » ont envahi nos rayons bio. Pourtant, l'Afrique regorge de fruits et de plantes tout aussi étonnants, bien moins connus en Europe. C'est précisément la mission de Kemeted Saveur : faire découvrir aux habitants de Besançon ces aliments porteurs d'histoire, de culture et de savoir-faire."
       },
       {
         "t": "h2",
-        "text": "Le bouye (pain de singe) : le superfood du baobab"
+        "text": "Le bouye (pain de singe) : le fruit du baobab"
       },
       {
         "t": "p",
-        "text": "Le bouye, ou fruit du baobab, est l'un des aliments les plus emblématiques d'Afrique de l'Ouest. Ce fruit, qui pousse sur le « Arbre de Vie », est consommé depuis des millénaires au Sénégal, au Mali ou au Burkina Faso. Sa poudre, obtenue par séchage naturel de la pulpe, possède des propriétés nutritionnelles remarquables :"
+        "text": "Le bouye, ou fruit du baobab, est l'un des aliments les plus emblématiques d'Afrique de l'Ouest. Ce fruit, qui pousse sur « l'arbre de vie », est consommé depuis des générations au Sénégal, au Mali ou au Burkina Faso. Sa pulpe, séchée naturellement, se présente comme une poudre blanche et farineuse :"
       },
       {
         "t": "ul",
         "items": [
-          "Richesse exceptionnelle en vitamine C : le baobab contient jusqu'à 10 fois plus de vitamine C que l'orange.",
-          "Source majeure de calcium : idéal pour les personnes intolérantes au lactose.",
-          "Teneur élevée en fibres prébiotiques : favorise le transit intestinal et nourrit le microbiote.",
-          "Index glycémique bas : intéressant pour les personnes diabétiques ou souhaitant réguler leur glycémie.",
-          "Richesse en antioxydants : protection cellulaire contre le stress oxydatif."
+          "Une pulpe naturellement sèche, qui se conserve sans transformation lourde.",
+          "Un goût acidulé et fruitier, entre l'agrume et la poire.",
+          "Une texture crémeuse une fois mélangée à de l'eau ou du lait.",
+          "Un ingrédient de tous les jours au Sénégal, des boissons aux desserts."
         ]
       },
       {
@@ -155,19 +154,19 @@ export const ARTICLES: Article[] = [
       },
       {
         "t": "h2",
-        "text": "Le ditakh : l'anti-âge africain"
+        "text": "Le ditakh : le trésor vert du Sénégal"
       },
       {
         "t": "p",
-        "text": "Moins connu en France que le bouye, le ditakh (Detarium senegalense) est un fruit du Sénégal aux propriétés spectaculaires. Sa pulpe sucrée est utilisée depuis des siècles dans la médecine traditionnelle africaine. Sur le plan nutritionnel :"
+        "text": "Moins connu en France que le bouye, le ditakh (Detarium senegalense) est un fruit sauvage du Sénégal. Sa pulpe verte, sucrée et légèrement acidulée, fait partie de la culture culinaire sénégalaise depuis des siècles :"
       },
       {
         "t": "ul",
         "items": [
-          "Concentré en vitamine C et en antioxydants naturels : il combat le vieillissement cellulaire.",
-          "Riche en acide ascorbique : renforce le système immunitaire.",
-          "Source de minéraux essentiels : potassium, magnésium, fer.",
-          "Effets anti-inflammatoires reconnus par plusieurs études ethnobotaniques."
+          "Un fruit sauvage, cueilli dans les forêts du Sénégal et de Gambie.",
+          "Une pulpe verte au goût vif et végétal.",
+          "Une boisson traditionnelle des fêtes et des repas de famille.",
+          "Un fruit de saison, attendu chaque année sur les marchés de Dakar."
         ]
       },
       {
@@ -176,47 +175,45 @@ export const ARTICLES: Article[] = [
       },
       {
         "t": "h2",
-        "text": "Le bissap : la fleur d'hibiscus aux mille vertus"
+        "text": "Le bissap : la fleur d'hibiscus"
       },
       {
         "t": "p",
-        "text": "Le bissap est la fleur d'hibiscus (Hibiscus sabdariffa), pilier de la cuisine sénégalaise et ouest-africaine. Cette fleur pourpre intense est consommée principalement en infusion, froide ou chaude. Ses bienfaits sont nombreux et désormais reconnus par la recherche scientifique :"
+        "text": "Le bissap est la fleur d'hibiscus (Hibiscus sabdariffa), pilier de la cuisine sénégalaise et ouest-africaine. Cette fleur pourpre intense se prépare principalement en infusion, froide ou chaude :"
       },
       {
         "t": "ul",
         "items": [
-          "Effet hypotenseur : des études montrent que la consommation régulière de bissap contribue à faire baisser la tension artérielle.",
-          "Riche en anthocyanes : ces pigments naturels ont des propriétés antioxydantes et anti-inflammatoires puissantes.",
-          "Soutien du foie : le bissap favorise la détoxification hépatique.",
-          "Richesse en vitamine C et en acides organiques.",
-          "Effets diurétiques légers : favorise l'élimination rénale."
+          "Une couleur rouge profond, due aux pigments naturels de la fleur.",
+          "Un goût fruité et acidulé, proche de la canneberge.",
+          "Des variantes à la menthe, au gingembre ou à la fleur d'oranger.",
+          "La boisson de toutes les fêtes, du baptême au mariage."
         ]
       },
       {
         "t": "p",
-        "text": "Le bissap est aujourd'hui reconnu par de nombreux naturopathes et nutritionnistes comme l'une des tisanes les plus bénéfiques pour la santé cardiovasculaire. Kemeted Saveur le propose en version artisanale, préparé selon les recettes traditionnelles."
+        "text": "Kemeted Saveur le propose en version artisanale, préparé selon les recettes traditionnelles."
       },
       {
         "t": "h2",
-        "text": "Le moringa : l'arbre de la vie en capsule"
+        "text": "Le moringa : l'arbre aux mille usages"
       },
       {
         "t": "p",
-        "text": "Surnommé « l'arbre miracle » ou « l'arbre de la vie », le moringa (Moringa oleifera) est probablement le végétal le plus nutritionnellement dense au monde. Ses feuilles, consommées fraîches ou en poudre, contiennent :"
+        "text": "Surnommé « l'arbre de vie », le moringa (Moringa oleifera) pousse dans toute l'Afrique subsaharienne. Ses feuilles, consommées fraîches ou en poudre, sont un ingrédient du quotidien :"
       },
       {
         "t": "ul",
         "items": [
-          "7 fois plus de vitamine C que l'orange.",
-          "4 fois plus de calcium que le lait.",
-          "3 fois plus de potassium que la banane.",
-          "2 fois plus de protéines que le yaourt.",
-          "De la vitamine A, du fer, du zinc et des acides aminés essentiels."
+          "Feuilles fraîches cuisinées comme des épinards dans les sauces.",
+          "Poudre de feuilles séchées à ajouter dans un smoothie ou une soupe.",
+          "Un goût herbacé, proche du thé vert.",
+          "Une plante facile à cultiver, au cœur de nombreux jardins familiaux."
         ]
       },
       {
         "t": "p",
-        "text": "Le moringa est utilisé en Afrique pour lutter contre la malnutrition, mais aussi comme complément alimentaire par les sportifs, les personnes âgées ou celles souffrant de fatigue chronique. Son profil nutritionnel en fait un aliment de choix dans une alimentation équilibrée."
+        "text": "Le moringa fait partie de l'alimentation de nombreuses familles en Afrique de l'Ouest, où il est cultivé autour des maisons. Il trouve facilement sa place dans une alimentation variée et équilibrée."
       },
       {
         "t": "p",
@@ -234,22 +231,22 @@ export const ARTICLES: Article[] = [
         "t": "ul",
         "items": [
           "Ateliers de cuisine africaine avec des chefs et des membres de la diaspora.",
-          "Conférences sur les propriétés nutritionnelles des superfoods africains.",
+          "Rencontres autour de l'histoire et des usages de ces aliments africains.",
           "Dégustation d'infusions, jus et plats préparés à base de ces ingrédients.",
           "Rencontres avec des producteurs africains et des acteurs du commerce équitable."
         ]
       },
       {
         "t": "p",
-        "text": "Kemeted Saveur s'adresse à tous : aux curieux qui veulent diversifier leur alimentation, aux professionnels de santé intéressés par les médecines traditionnelles africaines, et à tous ceux qui souhaitent soutenir une économie solidaire et équitable."
+        "text": "Kemeted Saveur s'adresse à tous : aux curieux qui veulent découvrir de nouvelles saveurs, aux amateurs de cuisine du monde, et à tous ceux qui souhaitent soutenir une économie solidaire et équitable."
       }
     ]
   },
   {
     "slug": "le-moringa-et-ses-proprietes-nutritionnelles-tout-ce-que",
-    "titre": "Le moringa et ses propriétés nutritionnelles : tout ce que vous devez savoir",
-    "resume": "Le moringa est surnommé « l'arbre miracle ». Découvrez ses propriétés nutritionnelles extraordinaires, ses bienfaits pour la santé et comment le consommer, avec Kemeted Saveur à Besançon.",
-    "motCle": "moringa propriétés nutritionnelles bienfaits santé",
+    "titre": "Le moringa : histoire, usages et façons de le cuisiner",
+    "resume": "Le moringa est surnommé « l'arbre de vie ». Découvrez son histoire, sa place dans les cuisines africaines et comment le cuisiner, avec Kemeted Saveur à Besançon.",
+    "motCle": "moringa cuisine usages Besançon",
     "pole": "saveur",
     "couverture": "/eco/saveur/fruits.webp",
     "date": "2026-04-15",
@@ -257,75 +254,40 @@ export const ARTICLES: Article[] = [
     "blocs": [
       {
         "t": "h2",
-        "text": "Le moringa, une plante aux vertus millénaires"
+        "text": "Le moringa, une plante millénaire"
       },
       {
         "t": "p",
-        "text": "Originaire du sous-continent indien et largement répandu en Afrique subsaharienne, le moringa (Moringa oleifera) est cultivé et consommé depuis plus de 4 000 ans. Les Anciens Égyptiens l'utilisaient pour protéger leur peau dans le désert. Les guerriers de l'Empire Maurya en consommaient pour maintenir leur énergie au combat. Aujourd'hui, la science moderne confirme ce que les traditions savaient depuis longtemps : le moringa est l'un des végétaux les plus nutritionnellement denses de la planète."
+        "text": "Originaire du sous-continent indien et largement répandu en Afrique subsaharienne, le moringa (Moringa oleifera) est cultivé et consommé depuis plus de 4 000 ans. On le retrouve dans les jardins familiaux, au bord des champs et sur les marchés, du Sénégal au Kenya."
       },
       {
         "t": "h2",
-        "text": "Composition nutritionnelle exceptionnelle"
+        "text": "Un arbre dont tout se cuisine"
       },
       {
         "t": "p",
-        "text": "Voici ce que contiennent 100g de poudre de feuilles de moringa séchées, comparé aux aliments de référence :"
+        "text": "Le moringa est apprécié parce que presque tout l'arbre se consomme :"
       },
       {
         "t": "ul",
         "items": [
-          "Vitamine C : 17,3 mg/100g de feuilles fraîches, soit 7 fois plus que l'orange à poids équivalent.",
-          "Calcium : 185 mg/100g de feuilles fraîches, soit 4 fois plus que le lait entier.",
-          "Potassium : 337 mg/100g de feuilles fraîches, soit 3 fois plus que la banane.",
-          "Protéines : 27g/100g de poudre sèche, un taux comparable à certaines légumineuses.",
-          "Fer : 28 mg/100g de poudre sèche, soit 25 fois plus que les épinards.",
-          "Vitamine A (bêta-carotène) : 10 fois plus que la carotte.",
-          "Zinc, magnésium, acide folique, vitamine E et B complexe."
+          "Les feuilles : la partie la plus utilisée, fraîches ou séchées en poudre.",
+          "Les gousses : longues et fines, on les cuisine comme des haricots verts dans les currys.",
+          "Les fleurs : en beignets ou en infusion.",
+          "Les graines : on en extrait l'huile de ben, utilisée en cosmétique."
         ]
       },
       {
         "t": "h2",
-        "text": "Les bienfaits scientifiquement documentés du moringa"
-      },
-      {
-        "t": "h3",
-        "text": "1. Action anti-inflammatoire"
+        "text": "Sa place dans les cuisines d'Afrique de l'Ouest"
       },
       {
         "t": "p",
-        "text": "Les feuilles de moringa contiennent des isothiocyanates, des flavonoïdes et des acides phénoliques. Ces composés bioactifs inhibent les marqueurs de l'inflammation (notamment NF-κB), un mécanisme impliqué dans les maladies chroniques comme l'arthrite, les maladies cardiovasculaires ou le diabète de type 2."
-      },
-      {
-        "t": "h3",
-        "text": "2. Régulation de la glycémie"
+        "text": "Au Sénégal, les feuilles de moringa, appelées « nébéday », entrent dans des sauces et des plats mijotés. Au Niger et au Burkina Faso, elles accompagnent les céréales du quotidien. Partout, le moringa est une plante de transmission : les recettes passent de génération en génération."
       },
       {
         "t": "p",
-        "text": "Plusieurs études cliniques montrent que l'extrait de moringa réduit significativement le taux de glucose sanguin à jeun. Une étude publiée dans le Journal of Food Science and Technology a observé une réduction de 13,5% de la glycémie post-prandiale chez des sujets diabétiques ayant consommé 50g de feuilles de moringa avec leur repas."
-      },
-      {
-        "t": "h3",
-        "text": "3. Soutien du système immunitaire"
-      },
-      {
-        "t": "p",
-        "text": "La combinaison vitamine C, zinc, vitamine A et antioxydants en fait un allié de choix pour renforcer les défenses naturelles, particulièrement en période hivernale ou de convalescence."
-      },
-      {
-        "t": "h3",
-        "text": "4. Protection hépatique"
-      },
-      {
-        "t": "p",
-        "text": "Des études sur modèles animaux montrent que le moringa protège les cellules hépatiques contre les dommages induits par les médicaments ou les toxines environnementales, grâce à ses propriétés antioxydantes."
-      },
-      {
-        "t": "h3",
-        "text": "5. Soutien à l'allaitement"
-      },
-      {
-        "t": "p",
-        "text": "Le moringa est traditionnellement utilisé en Afrique et en Asie pour stimuler la lactation chez les femmes qui allaitent. Certaines études suggèrent une augmentation de la production de lait, probablement liée à la richesse en phytostérols de la plante."
+        "text": "Son goût est herbacé, légèrement poivré, proche de celui de l'épinard ou du thé vert. Il se marie bien avec l'arachide, le citron et les épices."
       },
       {
         "t": "h2",
@@ -338,15 +300,15 @@ export const ARTICLES: Article[] = [
       {
         "t": "ul",
         "items": [
-          "Poudre de feuilles séchées : à intégrer dans un smoothie, un jus d'orange, une soupe ou une sauce. 1 à 2 cuillères à café par jour suffisent.",
+          "Poudre de feuilles séchées : à ajouter dans un smoothie, un jus, une soupe ou une sauce, en petite quantité.",
           "Feuilles fraîches : dans les pays producteurs, elles sont cuisinées comme des épinards.",
-          "Gélules : pour ceux qui n'apprécient pas le goût (légèrement herbacé, proche de la spiruline).",
-          "Huile de ben : extraite des graines, utilisée en cosmétique pour nourrir la peau et les cheveux."
+          "En infusion : les feuilles séchées donnent une boisson douce et végétale.",
+          "Huile de ben : extraite des graines, utilisée en cosmétique pour la peau et les cheveux."
         ]
       },
       {
         "t": "p",
-        "text": "Attention : le moringa est déconseillé aux femmes enceintes (sauf les feuilles) en raison des propriétés abortives des racines et de l'écorce. En cas de traitement médicamenteux, consulter un professionnel de santé avant toute supplémentation régulière."
+        "text": "Bon à savoir : les racines et l'écorce du moringa ne se consomment pas, et sont déconseillées pendant la grossesse. En cas de traitement médical ou de doute, demandez conseil à un professionnel de santé."
       },
       {
         "t": "h2",
@@ -358,7 +320,7 @@ export const ARTICLES: Article[] = [
       },
       {
         "t": "p",
-        "text": "Rejoindre un atelier Kemeted Saveur, c'est à la fois prendre soin de sa santé et soutenir une économie solidaire qui bénéficie directement aux producteurs africains."
+        "text": "Rejoindre un atelier Kemeted Saveur, c'est à la fois découvrir de nouvelles saveurs et soutenir une économie solidaire qui bénéficie directement aux producteurs africains."
       }
     ]
   },
@@ -903,8 +865,8 @@ export const ARTICLES: Article[] = [
   },
   {
     "slug": "bissap-bouye-ditakh-les-superboissons-africaines-qui-s-invitent",
-    "titre": "Bissap, bouye, ditakh : les superboissons africaines qui s'invitent à Besançon",
-    "resume": "Bissap (fleur d'hibiscus), bouye (baobab) et ditakh font partie des superboissons africaines les plus bénéfiques pour la santé. Kemeted Saveur les fait découvrir aux Bisontins.",
+    "titre": "Bissap, bouye, ditakh : les boissons africaines qui s'invitent à Besançon",
+    "resume": "Bissap (fleur d'hibiscus), bouye (baobab) et ditakh sont les boissons emblématiques de l'Afrique de l'Ouest. Kemeted Saveur les fait découvrir aux Bisontins : origine, goût et recettes.",
     "motCle": "bissap bouye ditakh boisson africaine Besançon santé",
     "pole": "saveur",
     "couverture": "/eco/saveur/bissap.webp",
@@ -913,11 +875,11 @@ export const ARTICLES: Article[] = [
     "blocs": [
       {
         "t": "h2",
-        "text": "Des boissons millénaires aux bienfaits scientifiquement prouvés"
+        "text": "Des boissons millénaires, des recettes de famille"
       },
       {
         "t": "p",
-        "text": "Longtemps réservées aux communautés africaines et à quelques épiceries spécialisées, les boissons à base de bissap, de bouye et de ditakh font leur entrée dans les cafés, les restaurants et les épiceries fines de France. À Besançon, Kemeted Saveur est à l'avant-garde de cette tendance, en proposant ces boissons dans leur version la plus authentique et la plus nutritive."
+        "text": "Longtemps réservées aux communautés africaines et à quelques épiceries spécialisées, les boissons à base de bissap, de bouye et de ditakh font leur entrée dans les cafés, les restaurants et les épiceries fines de France. À Besançon, Kemeted Saveur les propose dans leur version la plus authentique."
       },
       {
         "t": "h2",
@@ -925,20 +887,19 @@ export const ARTICLES: Article[] = [
       },
       {
         "t": "p",
-        "text": "Le bissap est préparé à partir des fleurs séchées de l'hibiscus (Hibiscus sabdariffa). Cette plante, largement cultivée en Afrique de l'Ouest et en Afrique centrale, produit des fleurs d'un rouge pourpre intense, riches en pigments et en actifs bénéfiques."
+        "text": "Le bissap est préparé à partir des fleurs séchées de l'hibiscus (Hibiscus sabdariffa). Cette plante, largement cultivée en Afrique de l'Ouest et en Afrique centrale, produit des fleurs d'un rouge pourpre intense, qui donnent à la boisson sa couleur unique."
       },
       {
         "t": "p",
-        "text": "La boisson bissap, servie froide avec du sucre de canne et parfois aromatisée à la menthe ou au gingembre, est l'une des plus consommées au Sénégal, au Mali, en Côte d'Ivoire et dans toute la sous-région ouest-africaine. Ses propriétés :"
+        "text": "La boisson bissap, servie froide avec du sucre de canne et parfois aromatisée à la menthe ou au gingembre, est l'une des plus consommées au Sénégal, au Mali, en Côte d'Ivoire et dans toute la sous-région ouest-africaine. Ce qui la rend unique :"
       },
       {
         "t": "ul",
         "items": [
-          "Antihypertenseur naturel : une méta-analyse publiée dans le Journal of Nutrition a montré que la consommation de 3 tasses de bissap par jour pendant 6 semaines réduisait significativement la pression artérielle systolique.",
-          "Riche en anthocyanes et en polyphénols : puissants antioxydants qui protègent les cellules du vieillissement prématuré.",
-          "Source de vitamine C : renforce l'immunité et favorise l'absorption du fer.",
-          "Léger effet diurétique : utile pour soutenir la fonction rénale.",
-          "Anti-inflammatoire : utile dans le cadre de régimes anti-inflammatoires."
+          "Une couleur rubis, obtenue uniquement grâce à la fleur.",
+          "Un goût fruité et acidulé, rafraîchissant en été comme en hiver.",
+          "Des recettes qui changent d'une famille à l'autre : menthe, gingembre, vanille, fleur d'oranger.",
+          "La boisson des grandes occasions, servie à tous les invités."
         ]
       },
       {
@@ -951,16 +912,15 @@ export const ARTICLES: Article[] = [
       },
       {
         "t": "p",
-        "text": "Pour préparer le bouye traditionnel, on mélange la poudre de baobab avec de l'eau, du sucre et parfois du lait. Le résultat est une boisson crémeuse, légèrement acidulée, d'une couleur beige clair. Ses atouts nutritionnels :"
+        "text": "Pour préparer le bouye traditionnel, on mélange la poudre de baobab avec de l'eau, du sucre et parfois du lait. Le résultat est une boisson crémeuse, légèrement acidulée, d'une couleur beige clair. Ce qu'on aime :"
       },
       {
         "t": "ul",
         "items": [
-          "Extraordinairement riche en vitamine C : jusqu'à 500 mg pour 100g de poudre, contre 53 mg pour l'orange.",
-          "Source de calcium biodisponible : idéal pour les intolérants au lactose.",
-          "Riche en fibres prébiotiques : nourrit le microbiote et améliore le transit.",
-          "Index glycémique bas : n'entraîne pas de pic de glycémie.",
-          "Richesse en potassium, magnésium et antioxydants."
+          "Une texture onctueuse, entre le jus et le milkshake.",
+          "Un goût acidulé et fruité, très désaltérant.",
+          "Une recette simple, que chacun adapte à son goût.",
+          "Une boisson servie lors des fêtes religieuses et familiales."
         ]
       },
       {
@@ -973,15 +933,15 @@ export const ARTICLES: Article[] = [
       },
       {
         "t": "p",
-        "text": "Le jus de ditakh est une boisson épaisse, sucrée naturellement, d'une couleur verte ou brun clair selon la maturité du fruit. Il est particulièrement apprécié des femmes sénégalaises enceintes ou allaitantes pour sa richesse en nutriments. Ses propriétés :"
+        "text": "Le jus de ditakh est une boisson épaisse, sucrée naturellement, d'une couleur verte ou brun clair selon la maturité du fruit. Très attendu à la saison des récoltes, il se distingue par :"
       },
       {
         "t": "ul",
         "items": [
-          "Très riche en vitamine C et en antioxydants naturels.",
-          "Source de minéraux : potassium, calcium, fer.",
-          "Effets anti-inflammatoires et immunostimulants.",
-          "Gout sucré naturel : peu besoin d'ajouter du sucre."
+          "Un goût vif, végétal et légèrement sucré.",
+          "Une couleur verte surprenante.",
+          "Une pulpe épaisse, qui se boit très fraîche.",
+          "Une douceur naturelle : peu besoin d'ajouter du sucre."
         ]
       },
       {

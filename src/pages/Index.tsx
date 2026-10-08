@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { ScrollGlobe, type ScrollGlobeSection } from "@/components/ui/landing-page";
 import { TLink } from "@/eco/transition";
 import { LIENS, POLES } from "@/eco/ecosystem";
+import { PROCHAIN_EVENEMENT } from "@/eco/realisations";
 
 const MARQUEE = ["Saveur", "Nexus", "Museum", "Culture", "Femme", "Éducation", "Prison", "Solidarité", "Afrique", "Europe"];
 
@@ -187,6 +188,27 @@ const Index = () => {
         </p>
       ),
       children: (
+        <div className="flex flex-col items-center gap-6">
+          {PROCHAIN_EVENEMENT && (
+            <TLink
+              to="/realisations"
+              className="eco-card group flex w-full max-w-xl items-center gap-4 p-3 pr-5 text-left transition-transform hover:-translate-y-1"
+            >
+              {PROCHAIN_EVENEMENT.image && (
+                <img src={PROCHAIN_EVENEMENT.image} alt="" className="h-20 w-16 shrink-0 rounded-xl object-cover" />
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 font-grotesk text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-deep">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold-deep" /> Prochain événement
+                </span>
+                <span className="eco-title mt-1 block text-2xl">{PROCHAIN_EVENEMENT.titre}</span>
+                <span className="block truncate text-sm text-ink/60">
+                  {PROCHAIN_EVENEMENT.quand}, {PROCHAIN_EVENEMENT.ou}
+                </span>
+              </span>
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-ink/40 transition-all group-hover:rotate-45 group-hover:text-gold-deep" />
+            </TLink>
+          )}
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <TLink to="/don" className="eco-btn-gold">
             <Heart className="h-4 w-4" /> Faire un don
@@ -197,6 +219,7 @@ const Index = () => {
           <TLink to="/contact" className="eco-btn-ghost">
             Devenir partenaire
           </TLink>
+        </div>
         </div>
       ),
     },

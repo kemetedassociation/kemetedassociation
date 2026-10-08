@@ -15,11 +15,10 @@ export const LIENS = {
   telephoneAffiche: "07 58 71 52 76",
 };
 
-/** Coordonnées officielles (avis Sirene, contrat iOiO du 09/09/2026). */
+/** Coordonnées officielles (avis Sirene, bureaux depuis le 09/09/2026). */
 export const COORDONNEES = {
   nom: "Kemeted & Association",
-  // Bureaux ouverts au public depuis le 9 septembre 2026
-  lieu: "Le iOiO",
+  // Bureaux depuis le 9 septembre 2026
   rue: "3 rue Granvelle",
   ville: "25000 Besançon",
   // Siège social déclaré en préfecture (adresse administrative)

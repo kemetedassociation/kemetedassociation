@@ -297,7 +297,17 @@ export default function AirlockHero({
             return true
         }
 
+        /**
+         * Arrivée depuis une autre page : le verrou n'a pas pu se poser au montage
+         * (la page n'était pas encore remontée). Tant que le visiteur n'a jamais
+         * été relâché et qu'il est en haut, son premier geste vers le bas le pose.
+         */
+        function lockOnFirstGesture(deltaY: number) {
+            if (!locked && !released && deltaY > 0 && window.scrollY <= section!.offsetTop + 2) engageLock()
+        }
+
         const onWheel = (e: WheelEvent) => {
+            lockOnFirstGesture(e.deltaY)
             if (consume(e.deltaY)) e.preventDefault()
         }
 
@@ -309,12 +319,14 @@ export default function AirlockHero({
             const y = e.touches[0]?.clientY ?? touchY
             const deltaY = touchY - y
             touchY = y
+            lockOnFirstGesture(deltaY)
             if (consume(deltaY * 1.6)) e.preventDefault()
         }
 
         const onKeyDown = (e: KeyboardEvent) => {
             const step = KEY_STEPS[e.key]
             if (step === undefined) return
+            lockOnFirstGesture(step)
             if (consume(step)) e.preventDefault()
         }
 
@@ -346,6 +358,15 @@ export default function AirlockHero({
 
         if (!reduceMotion) {
             if (window.scrollY <= section.offsetTop + 1) engageLock()
+            // Après une navigation, la remise en haut de page arrive juste après le
+            // montage : on revérifie une fois l'écran repeint.
+            rafId = requestAnimationFrame(() => {
+                rafId = requestAnimationFrame(() => {
+                    if (!locked && window.scrollY <= section!.offsetTop + 1) engageLock()
+                    lastY = window.scrollY
+                    rafId = requestAnimationFrame(frame)
+                })
+            })
 
             window.addEventListener("wheel", onWheel, { passive: false })
             window.addEventListener("touchstart", onTouchStart, { passive: true })
@@ -353,12 +374,11 @@ export default function AirlockHero({
             window.addEventListener("keydown", onKeyDown)
             window.addEventListener("scroll", onScroll, { passive: true })
 
-            const frame = () => {
+            function frame() {
                 shown += (target - shown) * 0.18
                 paint(shown)
                 rafId = requestAnimationFrame(frame)
             }
-            rafId = requestAnimationFrame(frame)
         }
 
         return () => {

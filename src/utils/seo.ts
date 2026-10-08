@@ -87,7 +87,7 @@ export const pageSEOData: Record<string, SEOData> = {
   },
   '/contact': {
     title: 'Contact - Kemeted & Association | Nous Contacter',
-    description: 'Contactez Kemeted & Association : Le iOiO, 3 rue Granvelle, 25000 Besançon, kemeted.association@gmail.com, 07 58 71 52 76. Rejoignez notre mission solidaire.',
+    description: 'Contactez Kemeted & Association : 3 rue Granvelle, 25000 Besançon, kemeted.association@gmail.com, 07 58 71 52 76. Rejoignez notre mission solidaire.',
     keywords: 'contact kemeted, adresse association, téléphone kemeted, email association humanitaire',
     canonical: 'https://kemeted-association.org/contact'
   },

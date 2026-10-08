@@ -20,7 +20,7 @@ const JUS = [
     nom: "Ditakh",
     fruit: "Le fruit vert du Sénégal",
     texte:
-      "Un fruit sauvage à la chair verte, réputé pour sa fraîcheur et sa richesse en vitamine C. Vif, végétal, unique.",
+      "Un fruit sauvage à la chair verte, très attendu à la saison des récoltes. Vif, végétal, unique.",
     image: "/eco/saveur/ditakh.webp",
     teinte: "#7fae3c",
     couleurTexte: "#4f7a1f",

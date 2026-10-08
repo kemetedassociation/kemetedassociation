@@ -1,4 +1,5 @@
 import instagram from "./instagram.json";
+import { TITRES_INSTAGRAM } from "./instagram-titres";
 
 /** Une réalisation affichée sur la corde à polaroïds. */
 export interface Realisation {
@@ -6,6 +7,8 @@ export interface Realisation {
   legende: string;
   image: string;
   video?: string;
+  /** Toutes les images d'une publication en plusieurs vues. */
+  galerie?: string[];
   /** AAAA-MM-JJ, quand on la connaît. */
   date?: string;
   /** Lien vers la publication d'origine (Instagram) ou une page du site. */
@@ -13,13 +16,18 @@ export interface Realisation {
   source?: "instagram" | "kemeted";
 }
 
-/**
- * Publications importées depuis l'export Instagram de @kemetedassociation
- * (voir scripts/import-instagram.mjs). Vide tant que l'export n'a pas été importé.
- */
-const DEPUIS_INSTAGRAM = instagram as Realisation[];
+const fichier = (p: string) => p.split("/").pop() ?? p;
 
-/** Réalisations choisies, à partir des médias déjà publiés par Kemeted. */
+/**
+ * Publications et Reels importés depuis l'export Instagram de @kemetedassociation
+ * (scripts/import-instagram.mjs), avec des titres courts choisis à la main.
+ */
+const DEPUIS_INSTAGRAM: Realisation[] = (instagram as Realisation[]).map((r) => ({
+  ...r,
+  titre: TITRES_INSTAGRAM[fichier(r.image)] ?? r.titre,
+}));
+
+/** Réalisations hors Instagram, à partir des médias déjà publiés par Kemeted. */
 const SELECTION: Realisation[] = [
   {
     titre: "Kemeted se présente",
@@ -48,12 +56,6 @@ const SELECTION: Realisation[] = [
     lien: "/saveur",
   },
   {
-    titre: "Qui sommes-nous ?",
-    legende: "Une association qui lie l'Afrique et l'Europe par des projets de formation, d'inclusion et de coopération culturelle.",
-    image: "/eco/realisations/qui-sommes-nous.jpg",
-    video: "/eco/realisations/qui-sommes-nous.mp4",
-  },
-  {
     titre: "Le coffret découverte",
     legende: "Trois jus et un pass tombola, en série limitée pour le lancement de Kemeted Saveur.",
     image: "/eco/saveur/trinquer.webp",
@@ -71,12 +73,6 @@ const SELECTION: Realisation[] = [
     image: "/eco/museum/masque_africain.jpg",
     lien: "/museum",
   },
-  {
-    titre: "Gelée de bissap",
-    legende: "Le bissap se décline : donuts à la gelée de bissap.",
-    image: "/eco/realisations/saveur-donuts-bissap.jpg",
-    video: "/eco/realisations/saveur-donuts-bissap.mp4",
-  },
 ].map((r) => ({ ...r, source: "kemeted" as const }));
 
 export const REALISATIONS: Realisation[] = [
@@ -84,51 +80,128 @@ export const REALISATIONS: Realisation[] = [
   ...SELECTION,
 ];
 
-/** Événements et formats récurrents de l'association. */
+/* ------------------------------------------------------------------ */
+/*  Agenda (d'après les publications Instagram de l'association)        */
+/* ------------------------------------------------------------------ */
+
+const BATTANT = "Salle Battant, 48 rue Battant, Besançon";
+
 export interface Evenement {
   titre: string;
+  /** Date lisible. */
   quand: string;
+  /** AAAA-MM-JJ du premier jour, pour le tri. */
+  date: string;
   ou: string;
   texte: string;
-  statut: "recurrent" | "a-venir" | "en-preparation";
-  programme?: { heure: string; titre: string }[];
+  statut: "a-venir" | "en-preparation" | "passe";
+  image?: string;
+  horaires?: { jour: string; heures: string }[];
+  programme?: string[];
 }
 
 export const EVENEMENTS: Evenement[] = [
   {
-    titre: "Atelier peinture, le vendredi",
-    quand: "Vendredi, 15 h à 20 h",
-    ou: "Kemeted, Le iOiO, 3 rue Granvelle, Besançon",
-    texte: "Ouvert à tous, tous niveaux, tous âges. Matériel fourni, aucune expérience requise : venez comme vous êtes.",
-    statut: "recurrent",
-    programme: [
-      { heure: "15 h", titre: "Accueil et installation" },
-      { heure: "15 h 30", titre: "Échauffement créatif en musique" },
-      { heure: "16 h 15", titre: "Atelier thématique guidé" },
-      { heure: "17 h 45", titre: "Fresque collective, le moment fort" },
-      { heure: "19 h", titre: "Restitution et verre de l'amitié" },
+    titre: "Nuit étoilée",
+    quand: "Samedi 24 et dimanche 25 octobre 2026",
+    date: "2026-10-24",
+    ou: BATTANT,
+    texte:
+      "Une expérience conviviale et immersive : se retrouver sous le même ciel, là où les cultures se rencontrent. Entrée gratuite, venez à l'heure que vous voulez !",
+    statut: "a-venir",
+    image: "/eco/instagram/17992179762032226.webp",
+    horaires: [
+      { jour: "Samedi 24 octobre", heures: "16 h à 21 h 30" },
+      { jour: "Dimanche 25 octobre", heures: "14 h à 19 h 30" },
     ],
-  },
-  {
-    titre: "Journée immersive, le samedi",
-    quand: "Samedi, 10 h à 20 h",
-    ou: "Kemeted, Le iOiO, 3 rue Granvelle, Besançon",
-    texte: "Venez sur le créneau de votre choix : session du matin, pique-nique créatif, nouveau thème l'après-midi.",
-    statut: "recurrent",
     programme: [
-      { heure: "10 h", titre: "Session du matin" },
-      { heure: "13 h", titre: "Pause déjeuner conviviale" },
-      { heure: "14 h", titre: "Session de l'après-midi" },
-      { heure: "17 h 30", titre: "Fresque collective et mini-vernissage" },
-      { heure: "19 h", titre: "Restitution et clôture" },
+      "Projections de constellations, d'étoiles et de planètes au plafond",
+      "Jeux traditionnels comme l'awalé",
+      "Découverte des saveurs",
+      "Atelier « Fais ton thé marocain »",
     ],
   },
   {
     titre: "Les Couleurs de la Solidarité",
     quand: "Date annoncée par la newsletter",
+    date: "2026-12-01",
     ou: "En ligne et en public",
     texte:
       "Une tombola artistique solidaire : dix tableaux originaux offerts par un artiste partenaire, vingt participants par tableau, tirage au sort public. Les fonds soutiennent les femmes artisanes et agricultrices.",
     statut: "en-preparation",
   },
+  {
+    titre: "Atelier peinture avec Claudine Dan",
+    quand: "4 et 5 septembre 2026",
+    date: "2026-09-04",
+    ou: BATTANT,
+    texte: "Deux journées gratuites pour créer, s'exprimer et partager, ouvertes à tous les âges et tous les niveaux, avec une grande fresque collective.",
+    statut: "passe",
+    image: "/eco/instagram/17931079752392072.webp",
+  },
+  {
+    titre: "Expo d'art",
+    image: "/eco/instagram/18323423206263408.jpg",
+    quand: "29 et 30 août 2026",
+    date: "2026-08-29",
+    ou: BATTANT,
+    texte: "Un week-end d'œuvres originales, de rencontres et d'échanges, avec buvette et entrée gratuite.",
+    statut: "passe",
+  },
+  {
+    titre: "Exposition des artistes partenaires",
+    image: "/eco/instagram/18099502223218973.webp",
+    quand: "11 et 18 juillet 2026",
+    date: "2026-07-11",
+    ou: BATTANT,
+    texte: "Les œuvres prêtées par Claudine Dan et nos artistes partenaires, pour une immersion artistique riche en émotions.",
+    statut: "passe",
+  },
+  {
+    titre: "Expo jeux africains",
+    image: "/eco/instagram/18116332723700536.jpg",
+    quand: "6 juin 2026",
+    date: "2026-06-06",
+    ou: BATTANT,
+    texte: "Des jeux traditionnels africains et d'ailleurs, de la musique et des échanges entre générations.",
+    statut: "passe",
+  },
+  {
+    titre: "Village des associations",
+    image: "/eco/instagram/18249671323306265.webp",
+    quand: "23 mai 2026",
+    date: "2026-05-23",
+    ou: "Besançon",
+    texte: "Kemeted présente ses pôles et ses projets aux Bisontins.",
+    statut: "passe",
+  },
+  {
+    titre: "Week-end artistique à Battant",
+    image: "/eco/instagram/17877088491454816.jpg",
+    quand: "16 et 17 mai 2026",
+    date: "2026-05-16",
+    ou: BATTANT,
+    texte: "Deux jours d'art, d'échanges et d'émotions pour faire vivre ensemble le quartier Battant.",
+    statut: "passe",
+  },
+  {
+    titre: "Journée projection",
+    image: "/eco/instagram/18011923295849340.webp",
+    quand: "25 avril 2026",
+    date: "2026-04-25",
+    ou: BATTANT,
+    texte: "Un après-midi de détente et d'échange autour d'une projection culturelle.",
+    statut: "passe",
+  },
+  {
+    titre: "Scène ouverte",
+    image: "/eco/instagram/17995223909744805.jpg",
+    quand: "7 mars 2026",
+    date: "2026-03-07",
+    ou: "Besançon",
+    texte: "Stand-up, chant, slam, danse : une journée pour révéler les talents locaux, de 10 h à 20 h, entrée gratuite.",
+    statut: "passe",
+  },
 ];
+
+export const PROCHAIN_EVENEMENT = EVENEMENTS.find((e) => e.statut === "a-venir");

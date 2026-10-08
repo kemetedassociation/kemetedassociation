@@ -68,7 +68,7 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Adresse",
-      value: "Le iOiO, 3 rue Granvelle",
+      value: "3 rue Granvelle",
       link: "https://www.google.com/maps/search/?api=1&query=3+rue+Granvelle+25000+Besan%C3%A7on",
       description: "25000 Besançon, bureaux de l'association"
     },
@@ -343,7 +343,7 @@ const Contact = () => {
                   <CardContent>
                     <div className="aspect-video overflow-hidden rounded-lg">
                       <iframe
-                        title="Kemeted & Association, Le iOiO, 3 rue Granvelle, Besançon"
+                        title="Kemeted & Association, 3 rue Granvelle, Besançon"
                         src="https://www.google.com/maps?q=3%20rue%20Granvelle%2C%2025000%20Besan%C3%A7on&output=embed"
                         className="h-full w-full border-0"
                         loading="lazy"
@@ -351,7 +351,7 @@ const Contact = () => {
                       />
                     </div>
                     <p className="mt-3 text-sm text-muted-foreground">
-                      Le iOiO, 3 rue Granvelle, 25000 Besançon
+                      3 rue Granvelle, 25000 Besançon
                     </p>
                   </CardContent>
                 </Card>
