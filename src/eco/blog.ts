@@ -28,7 +28,7 @@ export const ARTICLES: Article[] = [
     "resume": "Kemeted Association, créée en 2025 à Besançon, œuvre pour la solidarité, l'éducation et la valorisation des cultures africaines entre l'Afrique et l'Europe. Découvrez ses pôles et ses actions.",
     "motCle": "association solidarité Afrique Besançon",
     "pole": "association",
-    "couverture": "/eco/realisations/reveler-relier-reparer.jpg",
+    "couverture": "/eco/logo-pont.webp",
     "date": "2026-04-15",
     "lecture": 2,
     "blocs": [
