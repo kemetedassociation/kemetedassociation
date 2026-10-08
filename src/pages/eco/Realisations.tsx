@@ -7,7 +7,8 @@ import PolaroidLineCarousel from "@/components/ui/polaroid-line-carousel";
 import Newsletter from "@/eco/Newsletter";
 import { TLink } from "@/eco/transition";
 import { LIENS } from "@/eco/ecosystem";
-import { EVENEMENTS, REALISATIONS, type Evenement, type Realisation } from "@/eco/realisations";
+import { REALISATIONS, type Realisation } from "@/eco/realisations";
+import { evenementsAVenir, evenementsPasses, type Evenement } from "@/eco/evenements";
 import { dateLongue } from "@/eco/poles-meta";
 import { cn } from "@/lib/utils";
 
@@ -198,6 +199,11 @@ function ProchainEvenement({ e }: { e: Evenement }) {
           </ul>
         )}
         <div className="mt-8 flex flex-wrap gap-2">
+          {e.page && (
+            <TLink to={e.page} className="eco-btn-gold">
+              Découvrir l'événement <ArrowUpRight className="h-4 w-4" />
+            </TLink>
+          )}
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.ou)}`}
             target="_blank"
@@ -220,7 +226,7 @@ function Frise({ evenements }: { evenements: Evenement[] }) {
     <ol className="relative mt-10 space-y-4 border-l border-ink/10 pl-6 sm:pl-8">
       {evenements.map((e, i) => (
         <motion.li
-          key={e.titre}
+          key={e.slug}
           className="relative"
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -269,9 +275,8 @@ export default function Realisations() {
       REALISATIONS.filter((r) => (filtre === "videos" ? !!r.video : filtre === "photos" ? !r.video : true)),
     [filtre],
   );
-  const aVenir = EVENEMENTS.filter((e) => e.statut === "a-venir");
-  const enPreparation = EVENEMENTS.filter((e) => e.statut === "en-preparation");
-  const passes = EVENEMENTS.filter((e) => e.statut === "passe").sort((a, b) => b.date.localeCompare(a.date));
+  const aVenir = evenementsAVenir().slice(0, 1);
+  const passes = evenementsPasses().slice(0, 4);
 
   return (
     <div className="eco min-h-screen">
@@ -349,23 +354,16 @@ export default function Realisations() {
 
             <div className="space-y-6">
               {aVenir.map((e) => (
-                <ProchainEvenement key={e.titre} e={e} />
-              ))}
-              {enPreparation.map((e) => (
-                <div key={e.titre} className="eco-card flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-                  <div>
-                    <span className="inline-block rounded-full bg-[#cc7722]/10 px-3 py-1 font-grotesk text-xs font-semibold text-[#a85f15]">
-                      En préparation
-                    </span>
-                    <div className="eco-title mt-3 text-3xl">{e.titre}</div>
-                    <p className="mt-2 max-w-2xl text-sm text-ink/65">{e.texte}</p>
-                  </div>
-                  <span className="shrink-0 text-sm text-ink/50">{e.quand}</span>
-                </div>
+                <ProchainEvenement key={e.slug} e={e} />
               ))}
             </div>
 
-            <h3 className="eco-title mt-20 text-4xl">Ils ont eu lieu</h3>
+            <div className="mt-20 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <h3 className="eco-title text-4xl">Ils ont eu lieu</h3>
+              <TLink to="/evenements" className="eco-btn-ghost">
+                <CalendarDays className="h-4 w-4" /> Tout l'agenda depuis janvier 2026
+              </TLink>
+            </div>
             <Frise evenements={passes} />
           </div>
         </section>

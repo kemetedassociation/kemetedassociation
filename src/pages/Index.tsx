@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { ScrollGlobe, type ScrollGlobeSection } from "@/components/ui/landing-page";
 import { TLink } from "@/eco/transition";
 import { LIENS, POLES } from "@/eco/ecosystem";
-import { PROCHAIN_EVENEMENT } from "@/eco/realisations";
+import { PROCHAIN_EVENEMENT } from "@/eco/evenements";
 
 const MARQUEE = ["Saveur", "Nexus", "Museum", "Culture", "Femme", "Éducation", "Prison", "Solidarité", "Afrique", "Europe"];
 
@@ -191,7 +191,7 @@ const Index = () => {
         <div className="flex flex-col items-center gap-6">
           {PROCHAIN_EVENEMENT && (
             <TLink
-              to="/realisations"
+              to={PROCHAIN_EVENEMENT.page ?? "/evenements"}
               className="eco-card group flex w-full max-w-xl items-center gap-4 p-3 pr-5 text-left transition-transform hover:-translate-y-1"
             >
               {PROCHAIN_EVENEMENT.image && (

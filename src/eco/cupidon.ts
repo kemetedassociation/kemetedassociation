@@ -1,0 +1,76 @@
+/* « Kemeted à la recherche de Cupidon » : le festival des rencontres interculturelles.
+ * Contenu tiré du projet rédigé par l'association. Tarifs et billetterie à confirmer. */
+
+export const CUPIDON = {
+  titre: "Kemeted à la recherche de Cupidon",
+  slogan: "L'amour n'a pas de frontières. Les cultures non plus.",
+  sousTitre: "Rencontres, culture, diversité, convivialité",
+  debut: "2027-02-13T17:00:00",
+  lieu: "Salle Battant, 48 rue Battant, 25000 Besançon",
+  capacite: 199,
+  objectifs: [
+    "Favoriser les rencontres entre personnes de tous horizons",
+    "Lutter contre l'isolement social",
+    "Valoriser la multiculturalité",
+    "Créer des liens d'amitié, de réseau ou d'amour",
+    "Faire découvrir les cultures africaines et du monde",
+  ],
+  bracelets: [
+    { couleur: "#d62839", nom: "Rouge", sens: "Je cherche l'amour", detail: "Pour celles et ceux qui viennent rencontrer quelqu'un." },
+    { couleur: "#f2b705", nom: "Jaune", sens: "Je cherche des amis", detail: "Pour élargir son cercle et partager de bons moments." },
+    { couleur: "#2e9a5a", nom: "Vert", sens: "Je développe mon réseau", detail: "Pour les rencontres professionnelles et les projets." },
+  ],
+  samedi: [
+    { heure: "17 h", titre: "Accueil", texte: "Cocktail de bienvenue, badge avec votre prénom et bracelet de couleur." },
+    { heure: "18 h", titre: "« Trouve ton binôme »", texte: "Une animation pour briser la glace en douceur." },
+    { heure: "19 h", titre: "Speed dating", texte: "Six minutes par rencontre, quinze rotations." },
+    { heure: "21 h", titre: "DJ afro et photobooth", texte: "Danse, animations et souvenirs à emporter." },
+    { heure: "22 h", titre: "Grande tombola", texte: "Tableaux, sculptures, paniers découverte et bien d'autres lots culturels." },
+    { heure: "23 h", titre: "Soirée afro", texte: "Afro, mbalax, amapiano : la piste est à vous." },
+  ],
+  dimanche: [
+    { titre: "Brunch interculturel", texte: "Une version plus familiale, autour des cuisines du monde." },
+    { titre: "Jeux", texte: "Quiz sur les cultures du monde, défis en binôme, jeu des affinités." },
+    { titre: "Conférence", texte: "« Comment créer des relations durables ? »" },
+    { titre: "Atelier communication", texte: "Écouter, oser, se présenter : les clés d'une belle rencontre." },
+    { titre: "Deuxième session de speed dating", texte: "Pour celles et ceux qui n'ont pas pu venir le samedi." },
+    { titre: "Annonce des gagnants", texte: "Les meilleurs passeports et défis du week-end sont récompensés." },
+  ],
+  defis: [
+    "Trouve quelqu'un qui parle trois langues",
+    "Danse une minute avec un inconnu",
+    "Découvre une spécialité culinaire que tu ne connais pas",
+    "Échange avec une personne d'une autre culture",
+    "Réponds à un quiz sur les traditions du monde",
+  ],
+  animations: [
+    "Speed dating",
+    "Quiz des cultures du monde",
+    "Défis en binôme",
+    "Jeu des affinités",
+    "Mur des messages anonymes",
+    "Photobooth",
+    "DJ afro",
+    "Exposition d'œuvres d'art",
+  ],
+  lots: [
+    "Tableaux d'art africain",
+    "Sculptures artisanales",
+    "Paniers gourmands africains",
+    "Tissus wax",
+    "Livres",
+    "Bons d'achat chez nos partenaires",
+    "Places pour le prochain événement Kemeted",
+  ],
+  restauration: {
+    plats: ["Fatayas", "Akaras", "Yassa", "Pastels"],
+    boissons: ["Jus de bissap", "Gingembre", "Bouye", "Granités", "Eau et sodas"],
+  },
+  tarifs: [
+    { nom: "Prévente", prix: "15 €", detail: "Une journée, en réservant à l'avance" },
+    { nom: "Sur place", prix: "20 €", detail: "Une journée" },
+    { nom: "Pass week-end", prix: "30 €", detail: "Samedi et dimanche", vedette: true },
+    { nom: "Tombola", prix: "2 €", detail: "Le ticket, ou 8 € les 5 tickets" },
+  ],
+  dressCode: "Une touche de votre culture : un élément qui représente vos origines ou une culture que vous aimez (wax, boubou, kimono, écharpe, couleurs traditionnelles...).",
+};

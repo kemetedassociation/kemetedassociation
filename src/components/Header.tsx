@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { name: "À propos", href: "/about" },
+  { name: "Événements", href: "/evenements" },
   { name: "Réalisations", href: "/realisations" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
@@ -38,7 +39,7 @@ const Header = () => {
     };
   }, [open]);
 
-  const isActive = (href: string) => location.pathname === href;
+  const isActive = (href: string) => (href === "/" ? location.pathname === "/" : location.pathname.startsWith(href));
 
   return (
     <>

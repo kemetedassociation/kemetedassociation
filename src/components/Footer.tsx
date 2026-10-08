@@ -77,6 +77,7 @@ const Footer = () => {
               {[
                 { n: "À propos", h: "/about" },
                 { n: "Nos actions", h: "/actions" },
+                { n: "Événements", h: "/evenements" },
                 { n: "Réalisations", h: "/realisations" },
                 { n: "Blog", h: "/blog" },
                 { n: "Projets", h: "/projects" },

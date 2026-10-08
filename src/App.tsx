@@ -26,6 +26,8 @@ import Avis from "./pages/eco/Avis";
 import Realisations from "./pages/eco/Realisations";
 import Blog from "./pages/eco/Blog";
 import ArticleBlog from "./pages/eco/ArticleBlog";
+import Evenements from "./pages/eco/Evenements";
+import Cupidon from "./pages/eco/Cupidon";
 import { TransitionProvider } from "./eco/transition";
 
 const queryClient = new QueryClient();
@@ -73,6 +75,8 @@ const App = () => (
           <Route path="/realisations" element={<Realisations />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<ArticleBlog />} />
+          <Route path="/evenements" element={<Evenements />} />
+          <Route path="/evenements/kemeted-a-la-recherche-de-cupidon" element={<Cupidon />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
