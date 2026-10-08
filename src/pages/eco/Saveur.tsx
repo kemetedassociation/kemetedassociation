@@ -243,7 +243,7 @@ export default function Saveur() {
   return (
     <div className="eco min-h-screen" style={{ background: "#fffaf5" }}>
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <Hero />
         <Gamme />
         <Filiere />

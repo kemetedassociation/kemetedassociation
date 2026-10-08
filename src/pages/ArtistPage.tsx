@@ -30,7 +30,7 @@ const ArtistPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-16">
+      <main id="contenu" tabIndex={-1} className="pt-16">
         {/* Artist Hero */}
         <section className="py-12 bg-muted/30">
           <div className="container mx-auto px-4 lg:px-8">

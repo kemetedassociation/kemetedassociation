@@ -29,6 +29,8 @@ import ArticleBlog from "./pages/eco/ArticleBlog";
 import Evenements from "./pages/eco/Evenements";
 import Cupidon from "./pages/eco/Cupidon";
 import { TransitionProvider } from "./eco/transition";
+import MobileTabBar from "./eco/MobileTabBar";
+import { MotionConfig } from "framer-motion";
 
 const queryClient = new QueryClient();
 
@@ -53,6 +55,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <TransitionProvider>
+        <MotionConfig reducedMotion="user">
+        <a href="#contenu" className="skip-link">Aller au contenu</a>
         <ScrollToTop />
         <SEOUpdater />
         <Routes>
@@ -80,6 +84,8 @@ const App = () => (
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <MobileTabBar />
+        </MotionConfig>
         </TransitionProvider>
       </BrowserRouter>
     </TooltipProvider>

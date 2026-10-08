@@ -95,7 +95,7 @@ const Contact = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-16">
+      <main id="contenu" tabIndex={-1} className="pt-16">
         {/* Hero section */}
         <section className="py-20 gradient-hero text-white">
           <div className="container mx-auto px-4 lg:px-8">

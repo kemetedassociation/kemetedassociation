@@ -6,7 +6,7 @@ const BusinessPlan = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-24 pb-16">
+      <main id="contenu" tabIndex={-1} className="pt-24 pb-16">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold text-center mb-8 text-foreground">
             Business Plan

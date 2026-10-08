@@ -58,10 +58,10 @@ export default function Newsletter({ compact = false, className }: { compact?: b
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Votre adresse email"
                 aria-label="Votre adresse email"
-                className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-ink/40"
+                className="min-h-[44px] min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-ink/40"
               />
-              <button type="submit" disabled={etat === "envoi"} className="eco-btn-gold shrink-0 !px-4 !py-2.5 disabled:opacity-60">
-                <span className={cn(compact && "hidden sm:inline")}>{etat === "envoi" ? "Envoi..." : "S'inscrire"}</span>
+              <button type="submit" disabled={etat === "envoi"} className="eco-btn-gold min-h-[44px] shrink-0 !px-4 !py-2 disabled:opacity-60">
+                <span className={cn(compact && "sr-only sm:not-sr-only")}>{etat === "envoi" ? "Envoi..." : "S'inscrire"}</span>
                 <Send className="h-4 w-4" />
               </button>
             </div>

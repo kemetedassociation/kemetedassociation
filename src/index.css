@@ -323,7 +323,7 @@
     animation: eco-sheen 7s ease-in-out infinite;
   }
   .eco-btn {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-grotesk text-sm font-semibold tracking-wide transition-all duration-300 active:scale-[0.98];
+    @apply relative inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 font-grotesk text-sm font-semibold tracking-wide transition-all duration-300 active:scale-[0.97];
   }
   .eco-btn-gold {
     @apply eco-btn bg-gold text-ink hover:bg-gold-soft;
@@ -374,4 +374,125 @@
 
 @media (prefers-reduced-motion: reduce) {
   .eco-gold-text { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mobile natif et accessibilité                                      */
+/* ------------------------------------------------------------------ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* hauteur de la barre d'onglets mobile, pour que rien ne passe dessous */
+  --tabbar-h: 0px;
+}
+@media (max-width: 1023px) {
+  :root { --tabbar-h: calc(64px + var(--safe-bottom)); }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html,
+body {
+  overflow-x: clip;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+a,
+button,
+[role="button"],
+label {
+  touch-action: manipulation;
+}
+
+/* Le contenu ne passe jamais sous la barre d'onglets */
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: var(--tabbar-h);
+  }
+}
+
+/* iOS zoome sur les champs en dessous de 16 px */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+  /* Le grain fixe coûte cher sur téléphone */
+  .eco-grain::after {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  a[href^="mailto:"],
+  a[href^="tel:"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Contour visible au clavier, invisible au doigt */
+:focus-visible {
+  outline: 2px solid #94730f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lien d'évitement */
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: calc(-60px + var(--safe-top));
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #fff;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: calc(12px + var(--safe-top));
+}
+
+/* Rangées de filtres qui défilent au doigt sur mobile */
+.chips-scroll {
+  scrollbar-width: none;
+}
+.chips-scroll::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  .chips-scroll {
+    display: flex;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+  }
+  .chips-scroll > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

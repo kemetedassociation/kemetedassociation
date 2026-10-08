@@ -150,9 +150,9 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
         </div>
       </nav>
 
-      {/* Planète */}
+      {/* Planète (sur téléphone, elle est posée dans le héros, voir plus bas) */}
       <div
-        className="pointer-events-none fixed left-0 top-0 z-10 will-change-transform"
+        className="pointer-events-none fixed left-0 top-0 z-10 hidden will-change-transform md:block"
         style={{
           transform: `translate3d(${left}vw, ${top}vh, 0) translate3d(-50%, -50%, 0) scale(${scale})`,
           opacity,
@@ -173,9 +173,14 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
             s.align === "center" && "items-center text-center",
             s.align === "right" && "items-end text-right",
             (!s.align || s.align === "left") && "items-start text-left",
-            i === 0 && isMobile && "justify-end pb-16",
+            i === 0 && isMobile && "pt-24",
           )}
         >
+          {i === 0 && isMobile && (
+            <div className="mb-6 flex w-full justify-center pt-12" aria-hidden>
+              <Globe size={190} />
+            </div>
+          )}
           <motion.div
             className={cn("w-full", s.align === "center" ? "max-w-4xl" : "max-w-2xl xl:max-w-3xl")}
             initial={{ opacity: 0, y: 40 }}

@@ -46,7 +46,7 @@ const About = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-16">
+      <main id="contenu" tabIndex={-1} className="pt-16">
         {/* Hero section */}
         <section className="py-20 gradient-hero text-primary-foreground relative overflow-hidden">
           <div className="absolute inset-0 african-pattern opacity-20" />

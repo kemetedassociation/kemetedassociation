@@ -281,7 +281,7 @@ export default function Realisations() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <section className="px-5 pb-4 pt-36 text-center sm:px-10">
           <motion.div className="eco-kicker mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             Nos réalisations
@@ -310,7 +310,7 @@ export default function Realisations() {
                 <button
                   key={f.id}
                   onClick={() => setFiltre(f.id)}
-                  className={cn("relative rounded-full px-4 py-2 font-grotesk text-sm", filtre === f.id ? "text-paper" : "text-ink/70")}
+                  className={cn("relative min-h-[44px] rounded-full px-5 py-2 font-grotesk text-sm", filtre === f.id ? "text-paper" : "text-ink/70")}
                 >
                   {filtre === f.id && (
                     <motion.span layoutId="filtre-real" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />

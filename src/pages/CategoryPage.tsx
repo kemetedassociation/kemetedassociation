@@ -66,7 +66,7 @@ const CategoryPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-16">
+      <main id="contenu" tabIndex={-1} className="pt-16">
         {/* Hero Section */}
         <section className={`py-20 bg-gradient-to-r ${config.gradient} text-white`}>
           <div className="container mx-auto px-4 lg:px-8">

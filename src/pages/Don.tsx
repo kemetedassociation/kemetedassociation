@@ -43,7 +43,7 @@ export default function Don() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         {/* Héros + sélecteur */}
         <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:px-10">
           <div

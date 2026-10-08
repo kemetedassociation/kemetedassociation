@@ -498,9 +498,9 @@ export default function AirlockHero({
 
             {chapters.length > 0 && (
                 <nav
-                    className="absolute bottom-5 left-1/2 z-[5] flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/35 p-1 backdrop-blur-md"
+                    className="absolute left-1/2 z-[5] flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/35 p-1 backdrop-blur-md"
                     aria-label="Étapes"
-                    style={{ fontFamily: SANS }}
+                    style={{ fontFamily: SANS, bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }}
                 >
                     {chapters.map((c, i) => (
                         <button
@@ -508,7 +508,7 @@ export default function AirlockHero({
                             type="button"
                             onClick={() => jumpRef.current((c.from + c.to) / 2)}
                             className={cn(
-                                "flex items-center gap-2 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-medium tracking-wide transition-all sm:px-3",
+                                "flex min-h-[40px] min-w-[40px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium tracking-wide transition-all",
                                 active === i ? "bg-white text-[#04090f]" : "text-white/70 hover:text-white",
                             )}
                         >

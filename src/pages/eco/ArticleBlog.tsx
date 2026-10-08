@@ -86,14 +86,14 @@ export default function ArticleBlog() {
     <div className="eco min-h-screen">
       <motion.div className="fixed left-0 right-0 top-0 z-[60] h-1 origin-left bg-gold" style={{ scaleX: progress }} />
       <Header />
-      <main key={a.slug}>
+      <main id="contenu" tabIndex={-1} key={a.slug}>
         <header ref={heroRef} className="px-5 pb-12 pt-32 sm:px-10">
           <div className="mx-auto max-w-4xl">
-            <TLink to="/blog" className="mb-8 inline-flex items-center gap-2 text-sm text-ink/60 hover:text-gold-deep">
+            <TLink to="/blog" className="mb-6 inline-flex min-h-[44px] items-center gap-2 text-sm text-ink/60 hover:text-gold-deep">
               <ArrowLeft className="h-4 w-4" /> Tous les articles
             </TLink>
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-              <TLink to={m.to} kind={m.kind} color={m.couleur} className="font-grotesk text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: m.couleur }}>
+              <TLink to={m.to} kind={m.kind} color={m.couleur} className="inline-flex min-h-[44px] items-center font-grotesk text-xs font-semibold uppercase tracking-[0.25em]" style={{ color: m.couleur }}>
                 {m.label}
               </TLink>
             </motion.div>

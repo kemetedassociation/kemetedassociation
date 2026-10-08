@@ -136,7 +136,7 @@ export default function Museum() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <ZoomWall />
 
         <section className="px-5 py-28 sm:px-10">

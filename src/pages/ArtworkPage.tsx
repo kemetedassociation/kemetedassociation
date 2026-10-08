@@ -76,7 +76,7 @@ const ArtworkPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-16">
+      <main id="contenu" tabIndex={-1} className="pt-16">
         <div className="container mx-auto px-4 lg:px-8 py-12">
           <Button variant="outline" asChild className="mb-6">
             <Link to={`/artist/${artistId}`}>

@@ -77,7 +77,7 @@ const Actions = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="pt-16">
+      <main id="contenu" tabIndex={-1} className="pt-16">
         {/* Hero section */}
         <section className="py-20 gradient-hero text-white relative overflow-hidden">
           <AnimatedParticles category="solidarity" count={10} />

@@ -236,7 +236,7 @@ const Index = () => {
             "radial-gradient(1100px 650px at 85% 15%, rgba(212,175,55,0.13), transparent 60%), radial-gradient(900px 600px at 5% 95%, rgba(204,119,34,0.09), transparent 60%), #ffffff",
         }}
       />
-      <main className="relative">
+      <main id="contenu" tabIndex={-1} className="relative">
         <ScrollGlobe
           sections={sections}
           globeConfig={{

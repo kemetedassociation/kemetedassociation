@@ -190,7 +190,7 @@ export default function Evenements() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         {/* Héros */}
         <section className="px-5 pb-10 pt-36 sm:px-10">
           <div className="mx-auto max-w-6xl">
@@ -309,12 +309,12 @@ export default function Evenements() {
                 <h2 className="eco-title text-5xl">Mois par mois</h2>
               </div>
               <LayoutGroup>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="chips-scroll flex flex-wrap gap-1.5">
                   {(["tous", ...categoriesPresentes] as const).map((c) => (
                     <button
                       key={c}
                       onClick={() => setFiltre(c)}
-                      className={cn("relative rounded-full border px-3 py-1.5 font-grotesk text-xs", filtre === c ? "border-ink text-paper" : "border-ink/15 text-ink/70")}
+                      className={cn("relative rounded-full border px-3.5 py-1.5 font-grotesk text-xs sm:text-xs", filtre === c ? "border-ink text-paper" : "border-ink/15 text-ink/70")}
                     >
                       {filtre === c && <motion.span layoutId="filtre-ev" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
                       <span className="relative">{c === "tous" ? "Tous" : CATEGORIES[c].label}</span>

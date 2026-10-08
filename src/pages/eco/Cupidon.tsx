@@ -98,7 +98,7 @@ function Bracelets() {
             <button
               key={br.nom}
               onClick={() => setActif(i)}
-              className={cn("flex items-center gap-2 rounded-full border px-4 py-2 font-grotesk text-sm transition-colors", actif === i ? "border-ink bg-ink text-paper" : "border-ink/15")}
+              className={cn("flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 font-grotesk text-sm transition-colors", actif === i ? "border-ink bg-ink text-paper" : "border-ink/15")}
             >
               <span className="h-3 w-3 rounded-full" style={{ background: br.couleur }} /> {br.nom}
             </button>
@@ -127,7 +127,7 @@ function Programme() {
     <div>
       <div className="mb-8 inline-flex rounded-full border border-ink/10 bg-paper p-1">
         {(["samedi", "dimanche"] as const).map((j) => (
-          <button key={j} onClick={() => setJour(j)} className={cn("relative rounded-full px-5 py-2 font-grotesk text-sm", jour === j ? "text-white" : "text-ink/70")}>
+          <button key={j} onClick={() => setJour(j)} className={cn("relative min-h-[44px] rounded-full px-4 py-2 font-grotesk text-sm sm:px-5", jour === j ? "text-white" : "text-ink/70")}>
             {jour === j && <motion.span layoutId="jour-cupidon" className="absolute inset-0 rounded-full" style={{ background: ROSE }} transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
             <span className="relative">{j === "samedi" ? "Samedi 13 février" : "Dimanche 14 février"}</span>
           </button>
@@ -230,14 +230,14 @@ export default function Cupidon() {
   return (
     <div className="eco min-h-screen" style={{ background: ROSE_PALE }}>
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         {/* Héros */}
         <section className="relative overflow-hidden px-5 pb-20 pt-32 sm:px-10">
           <div className="absolute inset-0" style={{ background: "radial-gradient(900px 600px at 80% 20%, rgba(194,24,91,0.16), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(212,175,55,0.14), transparent 60%)" }} />
           <CoeursFlottants />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <TLink to="/evenements" className="mb-6 inline-flex items-center gap-2 text-sm text-ink/60 hover:text-[#c2185b]">
+              <TLink to="/evenements" className="mb-4 inline-flex min-h-[44px] items-center gap-2 text-sm text-ink/60 hover:text-[#c2185b]">
                 <ArrowLeft className="h-4 w-4" /> Tous les événements
               </TLink>
               <div className="font-grotesk text-xs font-semibold uppercase tracking-[0.3em]" style={{ color: ROSE }}>

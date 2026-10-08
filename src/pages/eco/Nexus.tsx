@@ -497,7 +497,7 @@ export default function Nexus() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <AirlockHero
           theme="ice"
           chapters={chapters}

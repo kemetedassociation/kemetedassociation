@@ -74,7 +74,7 @@ export default function Avis() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <section className="px-5 pb-10 pt-36 text-center sm:px-10">
           <div className="eco-kicker mb-5">Avis et soutiens</div>
           <h1 className="eco-title mx-auto max-w-4xl text-6xl sm:text-8xl">
@@ -184,6 +184,7 @@ export default function Avis() {
                           whileTap={{ scale: 0.8 }}
                           animate={{ scale: (hover || note) >= n ? 1.12 : 1 }}
                           aria-label={`${n} sur 5`}
+                          className="flex h-11 w-11 items-center justify-center"
                         >
                           <Star className={cn("h-8 w-8 transition-colors", (hover || note) >= n ? "fill-gold text-gold-deep" : "text-ink/25")} />
                         </motion.button>
@@ -212,8 +213,8 @@ export default function Avis() {
                       placeholder="Votre avis"
                       className="mt-3 w-full rounded-xl border border-ink/15 bg-transparent px-4 py-3 outline-none placeholder:text-ink/40 focus:border-gold"
                     />
-                    <label className="mt-4 flex items-start gap-3 text-sm text-ink/65">
-                      <input name="accord" type="checkbox" className="mt-1 accent-[#d4af37]" />
+                    <label className="mt-4 flex min-h-[44px] cursor-pointer items-start gap-3 text-sm text-ink/65">
+                      <input name="accord" type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-[#d4af37]" />
                       J'accepte que mon avis et mon prénom soient publiés sur le site.
                     </label>
                     <button type="submit" disabled={etat === "envoi"} className="eco-btn-gold mt-6 w-full !py-4 disabled:opacity-60">

@@ -43,7 +43,7 @@ const Header = () => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
+      <header className="fixed inset-x-0 z-50 flex justify-center px-3" style={{ top: "calc(10px + var(--safe-top))" }}>
         <div
           className={cn(
             "relative flex h-14 w-full max-w-6xl items-center justify-between rounded-full border px-3 pl-4 transition-all duration-500 sm:px-4 sm:pl-5",
@@ -53,7 +53,7 @@ const Header = () => {
           )}
           onMouseLeave={() => setEco(false)}
         >
-          <TLink to="/" kind="or" className="flex shrink-0 items-center" aria-label="Accueil Kemeted & Association">
+          <TLink to="/" kind="or" className="flex min-h-[44px] min-w-[44px] shrink-0 items-center" aria-label="Accueil Kemeted & Association">
             <img src="/eco/logo-noir.png" alt="Kemeted & Association" className="h-9 w-auto sm:h-10" />
           </TLink>
 
@@ -86,15 +86,14 @@ const Header = () => {
           </nav>
 
           <div className="flex items-center gap-2">
-            <TLink to="/don" className="eco-btn-gold !px-4 !py-2 text-[13px]">
+            <TLink to="/don" className="eco-btn-gold hidden !px-4 !py-2 text-[13px] lg:inline-flex">
               <Heart className="h-4 w-4" />
-              <span className="hidden sm:inline">Faire un don</span>
-              <span className="sm:hidden">Don</span>
+              Faire un don
             </TLink>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:text-gold-deep lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-ink active:bg-ink/5 lg:hidden"
               onClick={() => setOpen(true)}
-              aria-label="Ouvrir le menu"
+              aria-label="Ouvrir le menu" aria-expanded={open}
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -182,7 +181,7 @@ const Header = () => {
             exit={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="flex items-center justify-between px-6 pt-6">
+            <div className="flex items-center justify-between px-6" style={{ paddingTop: "calc(20px + var(--safe-top))" }}>
               <img src="/eco/logo-noir.png" alt="Kemeted & Association" className="h-10 w-auto" />
               <button
                 className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20"
@@ -192,7 +191,7 @@ const Header = () => {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="px-6 pb-10 pt-8">
+            <div className="px-6 pt-8" style={{ paddingBottom: "calc(40px + var(--safe-bottom))" }}>
               <div className="eco-kicker mb-4">Écosystème</div>
               <div className="space-y-1">
                 {BRANCHES.map((b, i) => (

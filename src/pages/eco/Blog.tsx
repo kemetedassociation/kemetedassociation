@@ -73,7 +73,7 @@ export default function Blog() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main>
+      <main id="contenu" tabIndex={-1}>
         <section className="px-5 pb-10 pt-36 sm:px-10">
           <div className="mx-auto max-w-6xl">
             <div className="eco-kicker mb-5">Le blog</div>
@@ -81,7 +81,7 @@ export default function Blog() {
               Histoires, savoirs et <span className="eco-gold-text italic">coulisses</span> de Kemeted.
             </h1>
             <LayoutGroup>
-              <div className="mt-10 flex flex-wrap gap-2">
+              <div className="chips-scroll mt-10 flex flex-wrap gap-2">
                 {(["tous", ...poles] as const).map((p) => {
                   const on = filtre === p;
                   return (

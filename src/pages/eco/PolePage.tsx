@@ -322,7 +322,7 @@ export default function PolePage() {
   return (
     <div className="eco min-h-screen">
       <Header />
-      <main key={pole.slug}>
+      <main id="contenu" tabIndex={-1} key={pole.slug}>
         <PoleHero pole={pole} />
         {pole.style === "pile" && <Pile pole={pole} />}
         {pole.style === "manifeste" && <Manifeste pole={pole} />}
