@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { updatePageSEO, pageSEOData } from "@/utils/seo";
 import ScrollToTop from "./components/ScrollToTop";
@@ -12,9 +12,6 @@ import Actions from "./pages/Actions";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import Boutique from "./pages/Boutique";
-import CategoryPage from "./pages/CategoryPage";
-import ArtistPage from "./pages/ArtistPage";
-import ArtworkPage from "./pages/ArtworkPage";
 import Don from "./pages/Don";
 import NotFound from "./pages/NotFound";
 import BusinessPlan from "./pages/BusinessPlan";
@@ -66,9 +63,9 @@ const App = () => (
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/boutique" element={<Boutique />} />
-          <Route path="/boutique/:category" element={<CategoryPage />} />
-          <Route path="/artist/:artistId" element={<ArtistPage />} />
-          <Route path="/artwork/:artistId/:artworkId" element={<ArtworkPage />} />
+          <Route path="/boutique/:category" element={<Navigate to="/boutique" replace />} />
+          <Route path="/artist/:artistId" element={<Navigate to="/boutique" replace />} />
+          <Route path="/artwork/:artistId/:artworkId" element={<Navigate to="/boutique" replace />} />
           <Route path="/don" element={<Don />} />
           <Route path="/business-plan" element={<BusinessPlan />} />
           <Route path="/saveur" element={<Saveur />} />

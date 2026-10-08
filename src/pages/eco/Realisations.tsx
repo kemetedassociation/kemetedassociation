@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Clock, Instagram, MapPin, Sparkles, X } from "lucide-react";
 import Header from "@/components/Header";
@@ -11,6 +11,7 @@ import { REALISATIONS, type Realisation } from "@/eco/realisations";
 import { evenementsAVenir, evenementsPasses, type Evenement } from "@/eco/evenements";
 import { dateLongue } from "@/eco/poles-meta";
 import { cn } from "@/lib/utils";
+import { useBloqueDefilement } from "@/eco/useBloqueDefilement";
 
 /* ------------------------------------------------------------------ */
 /*  Agrandissement d'un tirage (vidéo avec le son, ou galerie photo)    */
@@ -18,6 +19,16 @@ import { cn } from "@/lib/utils";
 function Lightbox({ r, onClose }: { r: Realisation | null; onClose: () => void }) {
   const [vue, setVue] = useState(0);
   const images = r?.galerie ?? (r ? [r.image] : []);
+  useBloqueDefilement(!!r);
+  // Sur écran tactile, le clic qui suit le lâcher du doigt tombe sur le fond qui
+  // vient d'apparaître : on l'ignore pour ne pas refermer aussitôt.
+  const ouvertA = useRef(0);
+  useEffect(() => {
+    if (r) ouvertA.current = performance.now();
+  }, [r]);
+  const fermerDepuisFond = () => {
+    if (performance.now() - ouvertA.current > 450) onClose();
+  };
 
   useEffect(() => {
     setVue(0);
@@ -28,44 +39,52 @@ function Lightbox({ r, onClose }: { r: Realisation | null; onClose: () => void }
       if (e.key === "ArrowLeft") setVue((v) => Math.max(v - 1, 0));
     };
     window.addEventListener("keydown", onKey);
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [r, onClose, images.length]);
 
   return (
     <AnimatePresence>
       {r && (
         <motion.div
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/70 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/70 backdrop-blur-sm sm:items-center sm:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          onClick={fermerDepuisFond}
           role="dialog"
           aria-modal="true"
           aria-label={r.titre}
         >
+          {/* Fermer : hors de la carte, pour ne jamais tomber sur les commandes de la vidéo */}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onClose();
+            }}
+            className="fixed right-3 z-[92] flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink shadow-lg active:scale-95 sm:right-6"
+            style={{ top: "calc(12px + var(--safe-top))" }}
+            aria-label="Fermer"
+          >
+            <X className="h-5 w-5" />
+          </button>
           <motion.div
-            className="relative grid max-h-[94svh] w-full max-w-5xl overflow-hidden rounded-3xl bg-paper shadow-2xl md:grid-cols-[1.2fr_1fr]"
-            initial={{ scale: 0.92, y: 30, rotate: -2 }}
-            animate={{ scale: 1, y: 0, rotate: 0 }}
-            exit={{ scale: 0.95, y: 20, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 240, damping: 24 }}
+            className="relative flex max-h-[calc(100svh-72px-var(--safe-top))] w-full max-w-5xl flex-col overflow-hidden rounded-t-[28px] bg-paper shadow-2xl sm:max-h-[90svh] sm:rounded-3xl md:grid md:grid-cols-[1.2fr_1fr]"
+            initial={{ y: "100%" }}
+            animate={{ y: 0 }}
+            exit={{ y: "100%", opacity: 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative flex max-h-[55svh] items-center justify-center bg-ink md:max-h-[94svh]">
+            <div className="relative flex shrink-0 items-center justify-center bg-ink md:max-h-[90svh]">
               {r.video ? (
-                <video src={r.video} poster={r.image} controls autoPlay playsInline className="max-h-[55svh] w-full object-contain md:max-h-[94svh]" />
+                <video src={r.video} poster={r.image} controls autoPlay playsInline className="max-h-[46svh] w-full object-contain md:max-h-[90svh]" />
               ) : (
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={images[vue]}
                     src={images[vue]}
                     alt={r.titre}
-                    className="max-h-[55svh] w-full object-contain md:max-h-[94svh]"
+                    className="max-h-[46svh] w-full object-contain md:max-h-[90svh]"
                     initial={{ opacity: 0, x: 30 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -30 }}
@@ -78,7 +97,7 @@ function Lightbox({ r, onClose }: { r: Realisation | null; onClose: () => void }
                   <button
                     onClick={() => setVue((v) => Math.max(v - 1, 0))}
                     disabled={vue === 0}
-                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink disabled:opacity-30"
+                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink disabled:opacity-30"
                     aria-label="Image précédente"
                   >
                     <ChevronLeft className="h-5 w-5" />
@@ -86,7 +105,7 @@ function Lightbox({ r, onClose }: { r: Realisation | null; onClose: () => void }
                   <button
                     onClick={() => setVue((v) => Math.min(v + 1, images.length - 1))}
                     disabled={vue === images.length - 1}
-                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink disabled:opacity-30"
+                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink disabled:opacity-30"
                     aria-label="Image suivante"
                   >
                     <ChevronRight className="h-5 w-5" />
@@ -104,16 +123,12 @@ function Lightbox({ r, onClose }: { r: Realisation | null; onClose: () => void }
                 </>
               )}
             </div>
-            <div className="flex min-h-0 flex-col overflow-y-auto p-6 sm:p-7">
-              <button
-                onClick={onClose}
-                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-ink/10 bg-paper hover:bg-ink hover:text-paper"
-                aria-label="Fermer"
-              >
-                <X className="h-4 w-4" />
-              </button>
+            <div
+              className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain p-6 sm:p-7 md:max-h-[90svh]"
+              style={{ paddingBottom: "calc(24px + var(--safe-bottom))" }}
+            >
               <div className="eco-kicker mb-3">{r.source === "instagram" ? "Sur Instagram" : "Réalisation"}</div>
-              <h3 className="eco-title pr-10 text-3xl sm:text-4xl">{r.titre}</h3>
+              <h3 className="eco-title text-3xl sm:text-4xl">{r.titre}</h3>
               {r.date && <div className="mt-2 text-sm text-ink/50">{dateLongue(r.date)}</div>}
               <p className="mt-5 whitespace-pre-line leading-relaxed text-ink/75">{r.legende}</p>
               {r.lien && (

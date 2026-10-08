@@ -500,6 +500,7 @@ export default function Nexus() {
       <main id="contenu" tabIndex={-1}>
         <AirlockHero
           theme="ice"
+          videoSrcMobile="/eco/nexus/airlock-mobile.mp4"
           chapters={chapters}
           paused={!!detail}
           titleOut={0.09}

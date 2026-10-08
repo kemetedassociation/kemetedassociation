@@ -5,6 +5,7 @@ import { ArrowUpRight, ChevronDown, Heart, Menu, X } from "lucide-react";
 import { TLink } from "@/eco/transition";
 import { BRANCHES, POLES } from "@/eco/ecosystem";
 import { cn } from "@/lib/utils";
+import { useBloqueDefilement } from "@/eco/useBloqueDefilement";
 
 const NAV = [
   { name: "À propos", href: "/about" },
@@ -32,12 +33,7 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.documentElement.style.overflow = "";
-    };
-  }, [open]);
+  useBloqueDefilement(open);
 
   const isActive = (href: string) => (href === "/" ? location.pathname === "/" : location.pathname.startsWith(href));
 

@@ -82,6 +82,15 @@
   </head>
 
   <body>
+    <!-- Formulaires statiques : Netlify les détecte au déploiement (contact, avis). -->
+    <form name="contact" data-netlify="true" netlify-honeypot="site-web" hidden>
+      <input name="site-web" /><input name="nom" /><input name="email" /><input name="telephone" />
+      <input name="motif" /><textarea name="message"></textarea>
+    </form>
+    <form name="avis" data-netlify="true" netlify-honeypot="site-web" hidden>
+      <input name="site-web" /><input name="note" /><input name="nom" /><input name="email" />
+      <textarea name="message"></textarea><input name="accord-publication" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

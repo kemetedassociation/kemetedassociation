@@ -1,364 +1,165 @@
+import { useState } from "react";
+import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
-import { Link } from "react-router-dom";
-import { 
-  Shield, 
-  ChefHat, 
-  Music, 
-  Users, 
-  Calendar, 
-  MapPin, 
-  Target,
-  TrendingUp,
-  Heart,
-  Globe,
-  ArrowRight
-} from "lucide-react";
+import PageHero from "@/eco/PageHero";
+import { TLink, type TransitionKind } from "@/eco/transition";
+import { cn } from "@/lib/utils";
 
-const Projects = () => {
-  const currentProjects = [
-    {
-      id: 1,
-      title: "Kemeted Prison",
-      description: "Programme d'accompagnement et de réinsertion pour les personnes détenues, avec formation professionnelle et soutien psychologique.",
-      icon: Shield,
-      status: "En cours",
-      progress: 65,
-      budget: "150,000€",
-      beneficiaries: "150+",
-      location: "France & Partenaires Africains",
-      startDate: "Janvier 2025",
-      details: [
-        "Formation professionnelle adaptée",
-        "Soutien psychologique individuel",
-        "Ateliers de développement personnel",
-        "Accompagnement à la réinsertion",
-        "Partenariats avec le milieu carcéral"
-      ],
-      impact: "Réduction de 40% du taux de récidive"
-    },
-    {
-      id: 2,
-      title: "Saveurs Kemeted",
-      description: "Promotion de la cuisine africaine bio et création d'une chaîne de valeur équitable du producteur au consommateur.",
-      icon: ChefHat,
-      status: "Lancement",
-      progress: 30,
-      budget: "80,000€",
-      beneficiaries: "50+",
-      location: "Afrique de l'Ouest & Europe",
-      startDate: "Mars 2025",
-      details: [
-        "Partenariats avec producteurs bio",
-        "Ateliers culinaires traditionnels",
-        "Certification équitable",
-        "Points de vente en Europe",
-        "Formation des chef.fe.s"
-      ],
-      impact: "Revenus augmentés de 60% pour les producteurs"
-    },
-    {
-      id: 3,
-      title: "Forum Interculturel",
-      description: "Série de forums et séminaires pour le dialogue entre communautés africaines et européennes.",
-      icon: Music,
-      status: "Planification",
-      progress: 20,
-      budget: "45,000€",
-      beneficiaries: "1,000+",
-      location: "Plusieurs villes européennes",
-      startDate: "Juin 2025",
-      details: [
-        "Conférences thématiques",
-        "Ateliers participatifs",
-        "Spectacles culturels",
-        "Expositions artistiques",
-        "Tables rondes diplomatiques"
-      ],
-      impact: "Renforcement du dialogue interculturel"
-    }
-  ];
+type Statut = "en-ligne" | "en-cours" | "a-venir" | "en-preparation";
 
-  const upcomingProjects = [
-    {
-      title: "Écoles Partenaires",
-      description: "Jumelage d'écoles africaines et européennes pour des échanges éducatifs",
-      icon: Target,
-      timeline: "Septembre 2025"
-    },
-    {
-      title: "Entrepreneuriat Féminin",
-      description: "Programme de soutien aux femmes entrepreneures africaines",
-      icon: TrendingUp,
-      timeline: "Octobre 2025"
-    },
-    {
-      title: "Festival Kemeted",
-      description: "Grand festival annuel célébrant la diversité culturelle",
-      icon: Music,
-      timeline: "Décembre 2025"
-    }
-  ];
+const STATUTS: Record<Statut, { label: string; cls: string }> = {
+  "en-ligne": { label: "En ligne", cls: "bg-[#2e9a5a]/12 text-[#2e9a5a]" },
+  "en-cours": { label: "En construction", cls: "bg-[#1f6fd1]/10 text-[#1f6fd1]" },
+  "a-venir": { label: "À venir", cls: "bg-[#c2185b]/10 text-[#c2185b]" },
+  "en-preparation": { label: "En préparation", cls: "bg-[#cc7722]/12 text-[#a85f15]" },
+};
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "En cours": return "bg-green-500";
-      case "Lancement": return "bg-blue-500";
-      case "Planification": return "bg-orange-500";
-      default: return "bg-gray-500";
-    }
-  };
+const PROJETS: {
+  titre: string;
+  statut: Statut;
+  texte: string;
+  points: string[];
+  image?: string;
+  to: string;
+  kind?: TransitionKind;
+  couleur?: string;
+}[] = [
+  {
+    titre: "Kemeted Saveur",
+    statut: "en-ligne",
+    texte: "Nos jus de bouye, de ditakh et de bissap, vendus en ligne. Chaque bouteille fait vivre une filière et finance l'association.",
+    points: ["Boutique en ligne et paiement sécurisé", "Coffret découverte en série limitée", "Offre pour les professionnels"],
+    image: "/eco/saveur/gamme.webp",
+    to: "/saveur",
+    kind: "saveur",
+  },
+  {
+    titre: "Kemeted Museum et registre des œuvres",
+    statut: "en-ligne",
+    texte: "Un musée en ligne pour raconter les œuvres et leurs artistes, et un passeport numérique qui prouve leur authenticité.",
+    points: ["Une page par œuvre, avec son histoire", "Puce NFC et certificat signé", "« Danse du Ciel » de Claudine Dan, première œuvre enregistrée"],
+    image: "/eco/museum/danse-du-ciel.webp",
+    to: "/museum",
+    kind: "museum",
+  },
+  {
+    titre: "Kemeted Nexus",
+    statut: "en-cours",
+    texte: "Un programme d'inclusion numérique à Besançon : intelligence artificielle, no-code et portfolio en ligne pour les personnes éloignées de l'emploi.",
+    points: ["Trois niveaux : inclusion, autonomie, développement", "Quatre modules de formation", "Accompagnement des TPE"],
+    image: "/eco/nexus/poster.jpg",
+    to: "/nexus",
+    kind: "nexus",
+  },
+  {
+    titre: "Kemeted à la recherche de Cupidon",
+    statut: "a-venir",
+    texte: "Le festival des rencontres interculturelles de Besançon, les 13 et 14 février 2027, Salle Battant.",
+    points: ["Speed dating et jeux", "Tombola culturelle", "Cuisine du monde et soirée afro"],
+    to: "/evenements/kemeted-a-la-recherche-de-cupidon",
+    kind: "pole",
+    couleur: "#c2185b",
+  },
+  {
+    titre: "Les Couleurs de la Solidarité",
+    statut: "en-preparation",
+    texte: "Une tombola artistique solidaire : dix tableaux originaux, vingt participants par tableau, un tirage au sort public.",
+    points: ["Au profit des femmes artisanes et agricultrices", "Des artistes partenaires mis en lumière"],
+    to: "/evenements",
+  },
+  {
+    titre: "Kemeted Prison",
+    statut: "en-cours",
+    texte: "Un programme d'insertion et de formation pour les personnes incarcérées, pour que la sortie soit un nouveau départ.",
+    points: ["Artisanat, agriculture, couture, numérique", "Partenariats avec des entreprises du territoire"],
+    to: "/pole/reinsertion",
+    kind: "pole",
+    couleur: "#4d6a85",
+  },
+];
+
+export default function Projects() {
+  const [filtre, setFiltre] = useState<Statut | "tous">("tous");
+  const liste = PROJETS.filter((p) => filtre === "tous" || p.statut === filtre);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="eco min-h-screen">
       <Header />
-      
-      <main id="contenu" tabIndex={-1} className="pt-16">
-        {/* Hero section */}
-        <section className="py-20 gradient-hero text-white">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                Nos Projets
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
-                Des initiatives concrètes qui transforment la solidarité en impact 
-                mesurable pour les communautés africaines et européennes
-              </p>
+      <main id="contenu" tabIndex={-1}>
+        <PageHero
+          kicker="Nos projets"
+          lignes={["Des idées", "devenues concrètes."]}
+          intro="Ce qui est déjà en ligne, ce qui se construit, ce qui arrive : l'état réel de chaque projet de l'association."
+        >
+          <LayoutGroup>
+            <div className="chips-scroll mt-8 flex flex-wrap gap-2">
+              {(["tous", "en-ligne", "en-cours", "a-venir", "en-preparation"] as const).map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setFiltre(f)}
+                  className={cn("relative min-h-[44px] rounded-full border px-4 text-sm", filtre === f ? "border-ink text-paper" : "border-ink/15 text-ink/70")}
+                >
+                  {filtre === f && <motion.span layoutId="filtre-projets" className="absolute inset-0 rounded-full bg-ink" transition={{ type: "spring", stiffness: 400, damping: 34 }} />}
+                  <span className="relative">{f === "tous" ? "Tous" : STATUTS[f].label}</span>
+                </button>
+              ))}
             </div>
-          </div>
-        </section>
+          </LayoutGroup>
+        </PageHero>
 
-        {/* Impact overview */}
-        <section className="py-16 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-16">
-              <div className="text-center">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Target className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-primary mb-2">3</div>
-                <div className="text-muted-foreground">Projets actifs</div>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-primary mb-2">1,200+</div>
-                <div className="text-muted-foreground">Bénéficiaires</div>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Globe className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-primary mb-2">8</div>
-                <div className="text-muted-foreground">Pays impliqués</div>
-              </div>
-              
-              <div className="text-center">
-                <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                  <TrendingUp className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-primary mb-2">275K€</div>
-                <div className="text-muted-foreground">Budget total</div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Current projects */}
-        <section className="py-20 gradient-card">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                Projets en Cours
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Découvrez nos initiatives actuelles et leur impact concret 
-                sur les communautés que nous servons
-              </p>
-            </div>
-
-            <div className="space-y-12">
-              {currentProjects.map((project) => {
-                const Icon = project.icon;
-                return (
-                  <div
-                    key={project.id}
-                    className="bg-white rounded-2xl p-8 shadow-card hover:shadow-hover transition-luxury"
-                  >
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                      {/* Main info */}
-                      <div className="lg:col-span-2">
-                        <div className="flex items-start space-x-6 mb-6">
-                          <div className="w-16 h-16 gradient-accent rounded-xl flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-8 h-8 text-white" />
-                          </div>
-                          
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-3 mb-3">
-                              <h3 className="text-2xl font-bold text-primary">
-                                {project.title}
-                              </h3>
-                              <Badge className={`${getStatusColor(project.status)} text-white`}>
-                                {project.status}
-                              </Badge>
-                            </div>
-                            <p className="text-muted-foreground leading-relaxed mb-4">
-                              {project.description}
-                            </p>
-                            
-                            {/* Progress */}
-                            <div className="mb-4">
-                              <div className="flex justify-between items-center mb-2">
-                                <span className="text-sm font-medium text-primary">Progression</span>
-                                <span className="text-sm text-muted-foreground">{project.progress}%</span>
-                              </div>
-                              <Progress value={project.progress} className="h-2" />
-                            </div>
-                          </div>
+        <section className="px-5 pb-24 sm:px-10">
+          <motion.div layout className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2">
+            <AnimatePresence mode="popLayout">
+              {liste.map((p, i) => (
+                <motion.div
+                  key={p.titre}
+                  layout
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ delay: Math.min(i, 4) * 0.05 }}
+                >
+                  <TLink to={p.to} kind={p.kind ?? "or"} color={p.couleur} className="eco-card group flex h-full flex-col overflow-hidden">
+                    <div className="relative aspect-[16/9] overflow-hidden">
+                      {p.image ? (
+                        <img src={p.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                      ) : (
+                        <div
+                          className="flex h-full w-full items-end p-6"
+                          style={{ background: `linear-gradient(140deg, ${p.couleur ?? "#cc7722"}, #1a1a1a)` }}
+                        >
+                          <img src="/eco/corbeau-noir.png" alt="" className="absolute right-6 top-6 w-14 opacity-40 invert" />
+                          <span className="font-serif text-3xl italic text-white/90">{p.titre}</span>
                         </div>
-
-                        {/* Project details */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <h4 className="font-semibold text-primary mb-3">Composantes du projet :</h4>
-                            <ul className="space-y-2">
-                              {project.details.map((detail, index) => (
-                                <li key={index} className="flex items-start space-x-2">
-                                  <div className="w-2 h-2 bg-accent rounded-full mt-2 flex-shrink-0" />
-                                  <span className="text-muted-foreground text-sm">{detail}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          
-                          <div>
-                            <h4 className="font-semibold text-primary mb-3">Impact attendu :</h4>
-                            <p className="text-accent font-medium">{project.impact}</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Stats sidebar */}
-                      <div className="bg-gradient-card rounded-xl p-6">
-                        <h4 className="font-bold text-primary mb-6">Informations clés</h4>
-                        
-                        <div className="space-y-4">
-                          <div className="flex items-center space-x-3">
-                            <Calendar className="w-5 h-5 text-accent" />
-                            <div>
-                              <p className="text-sm text-muted-foreground">Début</p>
-                              <p className="font-semibold">{project.startDate}</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-center space-x-3">
-                            <MapPin className="w-5 h-5 text-accent" />
-                            <div>
-                              <p className="text-sm text-muted-foreground">Localisation</p>
-                              <p className="font-semibold">{project.location}</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-center space-x-3">
-                            <Users className="w-5 h-5 text-accent" />
-                            <div>
-                              <p className="text-sm text-muted-foreground">Bénéficiaires</p>
-                              <p className="font-semibold">{project.beneficiaries}</p>
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-center space-x-3">
-                            <TrendingUp className="w-5 h-5 text-accent" />
-                            <div>
-                              <p className="text-sm text-muted-foreground">Budget</p>
-                              <p className="font-semibold">{project.budget}</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                      )}
+                      <span className={cn("absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 font-grotesk text-xs font-semibold", STATUTS[p.statut].cls)}>
+                        {STATUTS[p.statut].label}
+                      </span>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Upcoming projects */}
-        <section className="py-20 bg-primary text-primary-foreground">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6">
-                Projets à Venir
-              </h2>
-              <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto">
-                Les prochaines initiatives qui élargiront notre impact 
-                et renforceront notre mission de solidarité
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-              {upcomingProjects.map((project, index) => {
-                const Icon = project.icon;
-                return (
-                  <div
-                    key={index}
-                    className="bg-white/10 backdrop-blur-sm rounded-xl p-8 hover:bg-white/15 transition-luxury text-center"
-                  >
-                    <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Icon className="w-8 h-8 text-white" />
+                    <div className="flex flex-1 flex-col p-6">
+                      <h2 className="eco-title text-3xl">{p.titre}</h2>
+                      <p className="mt-3 text-ink/70">{p.texte}</p>
+                      <ul className="mt-4 space-y-1.5">
+                        {p.points.map((x) => (
+                          <li key={x} className="flex items-start gap-2 text-sm text-ink/75">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-deep" /> {x}
+                          </li>
+                        ))}
+                      </ul>
+                      <span className="mt-auto inline-flex items-center gap-1 pt-6 font-grotesk text-sm font-semibold text-gold-deep">
+                        Découvrir <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
                     </div>
-                    
-                    <h3 className="text-xl font-bold mb-3">
-                      {project.title}
-                    </h3>
-                    
-                    <p className="text-primary-foreground/80 mb-4 leading-relaxed">
-                      {project.description}
-                    </p>
-                    
-                    <div className="text-accent font-semibold">
-                      Lancement : {project.timeline}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="text-center">
-              <p className="text-primary-foreground/80 mb-8 text-lg">
-                Vous souhaitez contribuer à ces projets ou proposer une collaboration ?
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                <Button asChild variant="hero" size="xl">
-                  <Link to="/contact">
-                    Nous contacter
-                    <ArrowRight className="w-5 h-5" />
-                  </Link>
-                </Button>
-                <Button asChild variant="donate" size="xl">
-                  <Link to="/don">
-                    <Heart className="w-5 h-5" />
-                    Soutenir nos projets
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </div>
+                  </TLink>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </section>
       </main>
-
       <Footer />
     </div>
   );
-};
-
-export default Projects;
+}

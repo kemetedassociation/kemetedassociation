@@ -7,21 +7,7 @@ import { TLink } from "@/eco/transition";
 import { AVIS, SOUTIENS } from "@/eco/soutiens";
 import { LIENS } from "@/eco/ecosystem";
 import { cn } from "@/lib/utils";
-
-/**
- * Les avis sont envoyés au formulaire Netlify « avis » du Kemeted Museum,
- * pour tout retrouver au même endroit. Le message est préfixé pour savoir
- * qu'il vient de ce site.
- */
-async function envoyerAvis(data: Record<string, string>) {
-  const body = new URLSearchParams({ "form-name": "avis", ...data }).toString();
-  await fetch("https://kemeted-museum.netlify.app/", {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body,
-  });
-}
+import { envoyerFormulaire } from "@/eco/formulaires";
 
 function Polaroid({ i, prenom, montant, objet, image }: (typeof SOUTIENS)[number] & { i: number }) {
   const tilt = [-4, 3, -2, 5, -3][i % 5];
@@ -58,14 +44,14 @@ export default function Avis() {
     if (f.get("site-web")) return; // pot de miel anti-spam
     setEtat("envoi");
     try {
-      await envoyerAvis({
+      const ok = await envoyerFormulaire("avis", {
         note: String(note || ""),
         nom: String(f.get("nom") || ""),
         email: String(f.get("email") || ""),
-        message: `[kemeted-association.org] ${String(f.get("message") || "")}`,
+        message: String(f.get("message") || ""),
         "accord-publication": f.get("accord") ? "oui" : "non",
       });
-      setEtat("ok");
+      setEtat(ok ? "ok" : "erreur");
     } catch {
       setEtat("erreur");
     }

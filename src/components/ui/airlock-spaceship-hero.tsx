@@ -60,6 +60,8 @@ export interface AirlockChapter {
 export interface AirlockHeroProps {
     /** Vidéo à piloter. Même origine (ou CORS) et encodée avec des images clés rapprochées. */
     videoSrc?: string
+    /** Version allégée pour téléphone (images clés plus rapprochées). */
+    videoSrcMobile?: string
     posterSrc?: string
     title?: React.ReactNode
     scrollHint?: string
@@ -104,6 +106,7 @@ function clamp(v: number, min: number, max: number) {
 
 export default function AirlockHero({
     videoSrc = DEFAULT_VIDEO,
+    videoSrcMobile,
     posterSrc = DEFAULT_POSTER,
     title = "THE AIRLOCK OPENS",
     scrollHint = "SCROLL",
@@ -135,6 +138,9 @@ export default function AirlockHero({
     const pausedRef = useRef(paused)
     pausedRef.current = paused
     const [ready, setReady] = useState(false)
+    const [src] = useState(() =>
+        videoSrcMobile && typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches ? videoSrcMobile : videoSrc,
+    )
     const [active, setActive] = useState(-1)
 
     const palette = PALETTES[theme]
@@ -158,6 +164,14 @@ export default function AirlockHero({
         let locked = false
         let lockedY = 0
         let touchY = 0
+        // Au doigt : chaque glissement avance plus loin, et un geste vif continue sur son élan.
+        const tactile = window.matchMedia?.("(pointer: coarse)").matches ?? false
+        const GAIN_TACTILE = tactile ? 2.2 : 1.6
+        const LISSAGE = tactile ? 0.15 : 0.18
+        let derniereTouche = 0
+        let vitesse = 0
+        let elanId = 0
+        let cibleDebut = 0
         let released = false
         let lastY = 0
         let lastActive = -1
@@ -311,16 +325,50 @@ export default function AirlockHero({
             if (consume(e.deltaY)) e.preventDefault()
         }
 
+        function stopElan() {
+            if (elanId) cancelAnimationFrame(elanId)
+            elanId = 0
+        }
+
         const onTouchStart = (e: TouchEvent) => {
+            stopElan()
             touchY = e.touches[0]?.clientY ?? 0
+            derniereTouche = e.timeStamp
+            vitesse = 0
+            cibleDebut = target
         }
 
         const onTouchMove = (e: TouchEvent) => {
             const y = e.touches[0]?.clientY ?? touchY
             const deltaY = touchY - y
             touchY = y
+            const dt = Math.max(1, e.timeStamp - derniereTouche)
+            derniereTouche = e.timeStamp
+            vitesse = 0.75 * (deltaY / dt) + 0.25 * vitesse
             lockOnFirstGesture(deltaY)
-            if (consume(deltaY * 1.6)) e.preventDefault()
+            if (consume(deltaY * GAIN_TACTILE)) e.preventDefault()
+        }
+
+        /**
+         * Au lâcher du doigt, le film se cale sur l'étape la plus logique, comme
+         * des stories : un geste vif mène à l'étape suivante (ou précédente),
+         * un glissement lent se pose sur l'étape la plus proche.
+         */
+        const onTouchEnd = (e: TouchEvent) => {
+            if (!tactile || !locked || pausedRef.current) return
+            const etapes = [
+                0,
+                ...chaptersRef.current.map((c) => ((c.from + c.to) / 2) * scrubShare),
+                ((taglineFrom + 1) / 2) * scrubShare,
+                1,
+            ].sort((a, b) => a - b)
+            const vif = e.timeStamp - derniereTouche < 120 && Math.abs(vitesse) > 0.25
+            let dest: number
+            if (vif && vitesse > 0) dest = etapes.find((x) => x > cibleDebut + 0.005) ?? 1
+            else if (vif && vitesse < 0) dest = [...etapes].reverse().find((x) => x < cibleDebut - 0.005) ?? 0
+            else dest = etapes.reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a))
+            target = clamp(dest, 0, 1)
+            if (target > 0.001) moved = true
         }
 
         const onKeyDown = (e: KeyboardEvent) => {
@@ -371,11 +419,12 @@ export default function AirlockHero({
             window.addEventListener("wheel", onWheel, { passive: false })
             window.addEventListener("touchstart", onTouchStart, { passive: true })
             window.addEventListener("touchmove", onTouchMove, { passive: false })
+            window.addEventListener("touchend", onTouchEnd, { passive: true })
             window.addEventListener("keydown", onKeyDown)
             window.addEventListener("scroll", onScroll, { passive: true })
 
             function frame() {
-                shown += (target - shown) * 0.18
+                shown += (target - shown) * LISSAGE
                 paint(shown)
                 rafId = requestAnimationFrame(frame)
             }
@@ -387,6 +436,8 @@ export default function AirlockHero({
             window.removeEventListener("wheel", onWheel)
             window.removeEventListener("touchstart", onTouchStart)
             window.removeEventListener("touchmove", onTouchMove)
+            window.removeEventListener("touchend", onTouchEnd)
+            stopElan()
             window.removeEventListener("keydown", onKeyDown)
             window.removeEventListener("scroll", onScroll)
             cancelAnimationFrame(rafId)
@@ -403,7 +454,7 @@ export default function AirlockHero({
         >
             <video
                 ref={videoRef}
-                src={videoSrc}
+                src={src}
                 poster={posterSrc}
                 muted
                 playsInline

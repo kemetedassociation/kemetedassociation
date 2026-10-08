@@ -5,6 +5,7 @@ import { ArrowUpRight, CalendarDays, Heart, House, Images, LayoutGrid } from "lu
 import { TLink } from "./transition";
 import { BRANCHES, POLES } from "./ecosystem";
 import { cn } from "@/lib/utils";
+import { useBloqueDefilement } from "./useBloqueDefilement";
 
 /**
  * Navigation mobile façon application : barre d'onglets en bas de l'écran
@@ -25,13 +26,10 @@ function PanneauEcosysteme({ ouvert, fermer }: { ouvert: boolean; fermer: () => 
   useEffect(() => {
     if (!ouvert) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && fermer();
-    document.documentElement.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.documentElement.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [ouvert, fermer]);
+  useBloqueDefilement(ouvert);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.y > 110 || info.velocity.y > 600) fermer();
@@ -161,7 +159,7 @@ export default function MobileTabBar() {
   }, [location.pathname]);
 
   const actif = (to: string) => (to === "/" ? location.pathname === "/" : location.pathname.startsWith(to));
-  const montre = visible && !verrou;
+  const montre = visible && (!verrou || panneau);
 
   const Onglet = ({ to, label, icon: Icon }: { to: string; label: string; icon: typeof House }) => {
     const on = actif(to);

@@ -1,304 +1,121 @@
+import { motion } from "framer-motion";
+import { ArrowUpRight, Brush, GlassWater, Heart, Ticket } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Link } from "react-router-dom";
-import { 
-  ShoppingBag, 
-  Package, 
-  Heart, 
-  Star,
-  Truck,
-  Shield,
-  Globe,
-  Mail,
-  ChefHat,
-  Shirt,
-  Palette,
-  Music
-} from "lucide-react";
+import PageHero from "@/eco/PageHero";
+import Newsletter from "@/eco/Newsletter";
+import { TLink, type TransitionKind } from "@/eco/transition";
+import { LIENS } from "@/eco/ecosystem";
+import { cn } from "@/lib/utils";
 
-const Boutique = () => {
-  const categories = [
-    {
-      icon: ChefHat,
-      title: "Gastronomie",
-      description: "Épices, thés et produits culinaires africains bio",
-      color: "from-orange-500 to-red-500",
-      items: "15+ produits"
-    },
-    {
-      icon: Shirt,
-      title: "Mode & Textile",
-      description: "Vêtements et accessoires traditionnels africains",
-      color: "from-purple-500 to-pink-500",
-      items: "25+ articles"
-    },
-    {
-      icon: Palette,
-      title: "Artisanat",
-      description: "Objets d'art et décoration authentiques",
-      color: "from-green-500 to-blue-500",
-      items: "30+ créations"
-    },
-    {
-      icon: Music,
-      title: "Culture",
-      description: "Livres, musiques et supports éducatifs",
-      color: "from-blue-500 to-indigo-500",
-      items: "20+ supports"
-    }
-  ];
+const OFFRES: {
+  icon: typeof Heart;
+  titre: string;
+  texte: string;
+  cta: string;
+  to: string;
+  kind?: TransitionKind;
+  color?: string;
+  image?: string;
+  dispo: boolean;
+}[] = [
+  {
+    icon: GlassWater,
+    titre: "Les jus Kemeted Saveur",
+    texte: "Bouye, ditakh, bissap et le coffret découverte, livrés chez vous.",
+    cta: "Commander",
+    to: LIENS.saveur,
+    kind: "saveur",
+    image: "/eco/saveur/trinquer.webp",
+    dispo: true,
+  },
+  {
+    icon: Brush,
+    titre: "Soutenir une œuvre",
+    texte: "Chaque œuvre du Kemeted Museum peut être soutenue, et chaque don revient à son projet.",
+    cta: "Voir les œuvres",
+    to: LIENS.museum,
+    kind: "museum",
+    image: "/eco/museum/danse-du-ciel.webp",
+    dispo: true,
+  },
+  {
+    icon: Ticket,
+    titre: "Billetterie des événements",
+    texte: "Les places pour « Kemeted à la recherche de Cupidon » ouvriront bientôt.",
+    cta: "Découvrir l'événement",
+    to: "/evenements/kemeted-a-la-recherche-de-cupidon",
+    kind: "pole",
+    color: "#c2185b",
+    dispo: false,
+  },
+];
 
-  const features = [
-    {
-      icon: Shield,
-      title: "Commerce Équitable",
-      description: "Tous nos produits respectent les principes du commerce équitable"
-    },
-    {
-      icon: Globe,
-      title: "Direct Producteurs",
-      description: "Achat direct auprès des artisans et producteurs africains"
-    },
-    {
-      icon: Truck,
-      title: "Livraison Europe",
-      description: "Expédition rapide et sécurisée dans toute l'Europe"
-    },
-    {
-      icon: Heart,
-      title: "Impact Social",
-      description: "Chaque achat soutient nos programmes de solidarité"
-    }
-  ];
-
-  const comingSoonProducts = [
-    {
-      name: "Épices Kemeted Bio",
-      description: "Mélange d'épices traditionnelles certifiées bio",
-      price: "À partir de 12€",
-      image: "/api/placeholder/300/300"
-    },
-    {
-      name: "Tissu Wax Premium",
-      description: "Tissus africains authentiques pour créateurs",
-      price: "À partir de 25€",
-      image: "/api/placeholder/300/300"
-    },
-    {
-      name: "Sculpture Artisanale",
-      description: "Œuvres d'art africaines sculptées à la main",
-      price: "À partir de 45€",
-      image: "/api/placeholder/300/300"
-    }
-  ];
-
+export default function Boutique() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="eco min-h-screen">
       <Header />
-      
-      <main id="contenu" tabIndex={-1} className="pt-16">
-        {/* Hero section */}
-        <section className="py-20 gradient-hero text-white">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <div className="w-24 h-24 gradient-accent rounded-full flex items-center justify-center mx-auto mb-8">
-                <ShoppingBag className="w-12 h-12 text-white" />
-              </div>
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                Boutique Kemeted
-              </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed mb-8">
-                Découvrez l'authenticité africaine à travers notre sélection 
-                de produits artisanaux et gastronomiques équitables
-              </p>
-              <Badge className="bg-accent text-white text-lg px-6 py-2">
-                Ouverture prochaine - Printemps 2025
-              </Badge>
-            </div>
-          </div>
-        </section>
+      <main id="contenu" tabIndex={-1}>
+        <PageHero
+          kicker="Boutique"
+          lignes={["Acheter,", "c'est soutenir."]}
+          intro="Chaque achat fait vivre une filière, un artiste ou un événement, et finance les actions de l'association."
+        />
 
-        {/* Categories preview */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">
-                Nos Catégories
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Une sélection soigneuse de produits authentiques qui célèbrent 
-                la richesse culturelle africaine tout en soutenant les communautés locales
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {categories.map((category, index) => {
-                const Icon = category.icon;
-                const categorySlug = category.title.toLowerCase().replace(' & ', '-').replace(/ /g, '-');
-                return (
-                  <Link key={index} to={`/boutique/${categorySlug}`}>
-                    <Card className="hover:shadow-hover transition-luxury hover-card-3d cursor-pointer h-full">
-                      <CardHeader className="text-center">
-                        <div className={`w-16 h-16 bg-gradient-to-br ${category.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
-                          <Icon className="w-8 h-8 text-white" />
-                        </div>
-                        <CardTitle className="text-xl">{category.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent className="text-center">
-                        <p className="text-muted-foreground mb-4 leading-relaxed">
-                          {category.description}
-                        </p>
-                        <Badge variant="outline" className="text-accent border-accent mb-4">
-                          {category.items}
-                        </Badge>
-                        <Button className="w-full" variant="default">
-                          Découvrir
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Features */}
-        <section className="py-20 gradient-card">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-primary mb-6">
-                Nos Engagements
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Plus qu'une boutique, un engagement pour un commerce 
-                responsable et solidaire
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {features.map((feature, index) => {
-                const Icon = feature.icon;
-                return (
-                  <div key={index} className="text-center">
-                    <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-primary mb-3">
-                      {feature.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Coming soon products */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-primary mb-6">
-                Aperçu de nos Produits
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Un avant-goût de ce qui vous attend dans notre boutique
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-              {comingSoonProducts.map((product, index) => (
-                <Card key={index} className="hover:shadow-hover transition-luxury">
-                  <div className="aspect-square bg-gradient-card rounded-t-lg flex items-center justify-center">
-                    <div className="text-center">
-                      <Package className="w-16 h-16 text-accent mx-auto mb-4" />
-                      <p className="text-muted-foreground">Image à venir</p>
-                    </div>
-                  </div>
-                  <CardContent className="p-6">
-                    <h3 className="text-xl font-bold text-primary mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-muted-foreground mb-4">
-                      {product.description}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-lg font-semibold text-accent">
-                        {product.price}
-                      </span>
-                      <div className="flex items-center space-x-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-accent text-accent" />
-                        ))}
+        <section className="px-5 pb-16 sm:px-10">
+          <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-3">
+            {OFFRES.map((o, i) => (
+              <motion.div
+                key={o.titre}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <TLink to={o.to} kind={o.kind ?? "or"} color={o.color} className="eco-card group flex h-full flex-col overflow-hidden">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    {o.image ? (
+                      <img src={o.image} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center" style={{ background: "radial-gradient(circle at 30% 30%, #ff8fab, #c2185b 55%, #6d0f35)" }}>
+                        <Heart className="h-14 w-14 fill-white/90 text-white/90" />
                       </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
+                    )}
+                    <span
+                      className={cn(
+                        "absolute left-4 top-4 rounded-full px-3 py-1 font-grotesk text-xs font-semibold",
+                        o.dispo ? "bg-white/95 text-[#2e9a5a]" : "bg-white/95 text-[#c2185b]",
+                      )}
+                    >
+                      {o.dispo ? "Disponible" : "Bientôt"}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <o.icon className="h-6 w-6 text-gold-deep" />
+                    <h2 className="eco-title mt-3 text-3xl">{o.titre}</h2>
+                    <p className="mt-2 text-ink/70">{o.texte}</p>
+                    <span className="mt-auto inline-flex items-center gap-1 pt-6 font-grotesk text-sm font-semibold text-gold-deep">
+                      {o.cta} <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </TLink>
+              </motion.div>
+            ))}
           </div>
         </section>
 
-        {/* Newsletter signup */}
-        <section className="py-20 bg-primary text-primary-foreground">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-3xl mx-auto text-center">
-              <div className="w-20 h-20 gradient-accent rounded-full flex items-center justify-center mx-auto mb-8">
-                <Mail className="w-10 h-10 text-white" />
-              </div>
-              
-              <h2 className="text-4xl font-bold mb-6">
-                Soyez les Premiers Informés
-              </h2>
-              
-              <p className="text-xl text-primary-foreground/90 mb-12 leading-relaxed">
-                Inscrivez-vous à notre newsletter pour être alerté du lancement 
-                de la boutique et bénéficier d'offres exclusives
-              </p>
-
-              <div className="max-w-md mx-auto mb-8">
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <input
-                    type="email"
-                    placeholder="Votre adresse email"
-                    className="flex-1 px-4 py-3 rounded-lg text-primary border border-white/20 bg-white/10 placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-accent"
-                  />
-                  <Button variant="donate" size="lg">
-                    S'inscrire
-                  </Button>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                <Button asChild variant="hero" size="lg">
-                  <Link to="/contact">
-                    Nous contacter
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white hover:text-primary">
-                  <Link to="/about">
-                    En savoir plus
-                  </Link>
-                </Button>
-              </div>
-
-              <p className="text-primary-foreground/70 text-sm mt-8">
-                * Lancement prévu printemps 2025. Restez connectés !
-              </p>
+        <section className="bg-sand px-5 py-20 sm:px-10">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-2">
+            <div>
+              <div className="eco-kicker mb-4">Bientôt</div>
+              <h2 className="eco-title text-4xl sm:text-5xl">Artisanat, wax, créations de nos artistes.</h2>
+              <p className="mt-4 text-ink/65">Une boutique de créations est en préparation. Inscrivez-vous pour être prévenu de son ouverture.</p>
             </div>
+            <Newsletter />
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );
-};
-
-export default Boutique;
+}
