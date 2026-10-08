@@ -18,9 +18,9 @@ const MONTANTS = [
 
 const USAGE = [
   { label: "Programmes d'aide directe", pct: 75, color: "#d4af37" },
-  { label: "Éducation et formation", pct: 15, color: "#50c878" },
-  { label: "Frais administratifs", pct: 7, color: "#9fb4c7" },
-  { label: "Communication", pct: 3, color: "#e2725b" },
+  { label: "Éducation et formation", pct: 15, color: "#cc7722" },
+  { label: "Frais administratifs", pct: 7, color: "#8a8178" },
+  { label: "Communication", pct: 3, color: "#d0583f" },
 ];
 
 function AnimatedNumber({ value, suffix = " €" }: { value: number; suffix?: string }) {
@@ -48,7 +48,7 @@ export default function Don() {
         <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:px-10">
           <div
             className="pointer-events-none absolute inset-0"
-            style={{ background: "radial-gradient(800px 500px at 75% 30%, rgba(212,175,55,0.16), transparent 60%)" }}
+            style={{ background: "radial-gradient(800px 500px at 75% 30%, rgba(212,175,55,0.14), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(204,119,34,0.08), transparent 60%)" }}
           />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
             <div>
@@ -70,7 +70,7 @@ export default function Don() {
                 ))}
               </h1>
               <motion.p
-                className="mt-7 max-w-md text-lg font-light text-cream/70"
+                className="mt-7 max-w-md text-lg font-light text-ink/70"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
@@ -86,7 +86,7 @@ export default function Don() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="mb-5 font-grotesk text-sm text-cream/60">Choisissez un montant</div>
+              <div className="mb-5 font-grotesk text-sm text-ink/60">Choisissez un montant</div>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {MONTANTS.map((m) => {
                   const on = !libre && montant === m.v;
@@ -99,7 +99,7 @@ export default function Don() {
                       }}
                       className={cn(
                         "relative rounded-xl border py-3 font-grotesk text-sm font-semibold transition-colors",
-                        on ? "border-gold text-ink" : "border-cream/15 text-cream hover:border-cream/40",
+                        on ? "border-gold text-ink" : "border-ink/15 bg-paper text-ink hover:border-ink/40",
                       )}
                     >
                       {on && (
@@ -119,21 +119,21 @@ export default function Don() {
                   value={libre}
                   onChange={(e) => setLibre(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
                   className={cn(
-                    "col-span-3 rounded-xl border bg-transparent px-3 py-3 text-center font-grotesk text-sm font-semibold text-cream outline-none placeholder:text-cream/40 sm:col-span-1",
-                    libre ? "border-gold" : "border-cream/15 focus:border-cream/40",
+                    "col-span-3 rounded-xl border bg-transparent px-3 py-3 text-center font-grotesk text-sm font-semibold text-ink outline-none placeholder:text-ink/40 sm:col-span-1",
+                    libre ? "border-gold" : "border-ink/15 focus:border-ink/40",
                   )}
                   aria-label="Montant libre en euros"
                 />
               </div>
 
-              <div className="mt-8 rounded-2xl bg-ink/60 p-6">
-                <div className="eco-title text-6xl text-gold sm:text-7xl">
+              <div className="mt-8 rounded-2xl bg-sand p-6">
+                <div className="eco-title text-6xl text-gold-deep sm:text-7xl">
                   <AnimatedNumber value={value} />
                 </div>
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={impact}
-                    className="mt-3 min-h-[3rem] text-cream/80"
+                    className="mt-3 min-h-[3rem] text-ink/80"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
@@ -142,9 +142,9 @@ export default function Don() {
                     Pour financer {impact}.
                   </motion.p>
                 </AnimatePresence>
-                <div className="mt-4 flex items-baseline justify-between border-t border-cream/10 pt-4 text-sm">
-                  <span className="text-cream/60">Coût réel après réduction d'impôt (66 %)</span>
-                  <span className="font-grotesk text-lg font-semibold text-cream">
+                <div className="mt-4 flex items-baseline justify-between border-t border-ink/10 pt-4 text-sm">
+                  <span className="text-ink/60">Coût réel après réduction d'impôt (66 %)</span>
+                  <span className="font-grotesk text-lg font-semibold text-ink">
                     <AnimatedNumber value={value * 0.34} />
                   </span>
                 </div>
@@ -158,7 +158,7 @@ export default function Don() {
               >
                 Donner {value > 0 ? `${value} €` : ""} <ArrowUpRight className="h-5 w-5" />
               </a>
-              <p className="mt-3 flex items-center justify-center gap-2 text-xs text-cream/50">
+              <p className="mt-3 flex items-center justify-center gap-2 text-xs text-ink/50">
                 <Lock className="h-3.5 w-3.5" /> Paiement sécurisé par Stripe, vous y confirmez le montant.
               </p>
             </motion.div>
@@ -171,7 +171,7 @@ export default function Don() {
             <div>
               <div className="eco-kicker mb-4">Transparence</div>
               <h2 className="eco-title text-5xl sm:text-6xl">Où va votre argent.</h2>
-              <p className="mt-6 max-w-md text-cream/65">
+              <p className="mt-6 max-w-md text-ink/65">
                 La réduction d'impôt s'applique dans la limite de 20 % du revenu imposable. Un reçu fiscal vous est
                 adressé pour chaque don.
               </p>
@@ -181,9 +181,9 @@ export default function Don() {
                 <div key={u.label}>
                   <div className="mb-2 flex justify-between text-sm">
                     <span>{u.label}</span>
-                    <span className="font-grotesk text-cream/60">{u.pct} %</span>
+                    <span className="font-grotesk text-ink/60">{u.pct} %</span>
                   </div>
-                  <div className="h-2 overflow-hidden rounded-full bg-cream/10">
+                  <div className="h-2 overflow-hidden rounded-full bg-ink/10">
                     <motion.div
                       className="h-full rounded-full"
                       style={{ background: u.color }}
@@ -205,7 +205,7 @@ export default function Don() {
             <div className="mx-auto max-w-6xl">
               <div className="mb-8 flex items-end justify-between gap-4">
                 <h2 className="eco-title text-4xl sm:text-5xl">Ils ont déjà donné</h2>
-                <TLink to="/avis" className="hidden items-center gap-2 text-sm text-gold hover:underline sm:flex">
+                <TLink to="/avis" className="hidden items-center gap-2 text-sm text-gold-deep hover:underline sm:flex">
                   Tous les soutiens <ArrowRight className="h-4 w-4" />
                 </TLink>
               </div>
@@ -222,9 +222,9 @@ export default function Don() {
                     <img src={s.image} alt="" className="h-12 w-12 rounded-lg object-cover" />
                     <div>
                       <div className="font-semibold">
-                        {s.prenom} <span className="text-gold">{s.montant} €</span>
+                        {s.prenom} <span className="text-gold-deep">{s.montant} €</span>
                       </div>
-                      <div className="text-xs text-cream/55">pour {s.objet}</div>
+                      <div className="text-xs text-ink/55">pour {s.objet}</div>
                     </div>
                   </motion.div>
                 ))}
@@ -249,10 +249,10 @@ export default function Don() {
                 transition={{ delay: i * 0.1 }}
               >
                 <TLink to="/contact" className="eco-card group block h-full p-7 transition-colors hover:border-gold/40">
-                  <x.icon className="mb-5 h-7 w-7 text-gold" />
+                  <x.icon className="mb-5 h-7 w-7 text-gold-deep" />
                   <div className="font-serif text-2xl font-semibold">{x.t}</div>
-                  <p className="mt-2 text-cream/65">{x.d}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm text-gold">
+                  <p className="mt-2 text-ink/65">{x.d}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm text-gold-deep">
                     Nous écrire <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </TLink>

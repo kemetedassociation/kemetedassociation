@@ -47,20 +47,20 @@ const Header = () => {
           className={cn(
             "relative flex h-14 w-full max-w-6xl items-center justify-between rounded-full border px-3 pl-4 transition-all duration-500 sm:px-4 sm:pl-5",
             scrolled || eco
-              ? "border-cream/10 bg-ink/80 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
-              : "border-cream/10 bg-ink/40 backdrop-blur-md",
+              ? "border-ink/10 bg-paper/85 shadow-[0_18px_40px_-22px_rgba(60,40,10,0.45)] backdrop-blur-xl"
+              : "border-ink/[0.06] bg-paper/70 backdrop-blur-md",
           )}
           onMouseLeave={() => setEco(false)}
         >
           <TLink to="/" kind="or" className="flex shrink-0 items-center" aria-label="Accueil Kemeted & Association">
-            <img src="/eco/logo-creme.png" alt="Kemeted & Association" className="h-9 w-auto sm:h-10" />
+            <img src="/eco/logo-noir.png" alt="Kemeted & Association" className="h-9 w-auto sm:h-10" />
           </TLink>
 
-          <nav className="hidden items-center gap-1 font-grotesk text-[13px] font-medium text-cream/80 lg:flex">
+          <nav className="hidden items-center gap-1 font-grotesk text-[13px] font-medium text-ink/75 lg:flex">
             <button
               className={cn(
-                "flex items-center gap-1 rounded-full px-4 py-2 transition-colors hover:text-gold",
-                eco && "text-gold",
+                "flex items-center gap-1 rounded-full px-4 py-2 transition-colors hover:text-gold-deep",
+                eco && "text-gold-deep",
               )}
               onMouseEnter={() => setEco(true)}
               onClick={() => setEco((v) => !v)}
@@ -74,8 +74,8 @@ const Header = () => {
                 key={item.href}
                 to={item.href}
                 className={cn(
-                  "rounded-full px-4 py-2 transition-colors hover:text-gold",
-                  isActive(item.href) && "text-gold",
+                  "rounded-full px-4 py-2 transition-colors hover:text-gold-deep",
+                  isActive(item.href) && "text-gold-deep",
                 )}
                 onMouseEnter={() => setEco(false)}
               >
@@ -91,7 +91,7 @@ const Header = () => {
               <span className="sm:hidden">Don</span>
             </TLink>
             <button
-              className="flex h-10 w-10 items-center justify-center rounded-full text-cream hover:text-gold lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-ink hover:text-gold-deep lg:hidden"
               onClick={() => setOpen(true)}
               aria-label="Ouvrir le menu"
             >
@@ -103,7 +103,7 @@ const Header = () => {
           <AnimatePresence>
             {eco && (
               <motion.div
-                className="absolute left-0 right-0 top-[calc(100%+10px)] hidden overflow-hidden rounded-3xl border border-cream/10 bg-ink/95 p-5 text-cream shadow-2xl backdrop-blur-xl lg:block"
+                className="absolute left-0 right-0 top-[calc(100%+10px)] hidden overflow-hidden rounded-3xl border border-ink/10 bg-paper p-5 text-ink shadow-[0_30px_60px_-25px_rgba(60,40,10,0.45)] lg:block"
                 initial={{ opacity: 0, y: -10, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.98 }}
@@ -128,12 +128,12 @@ const Header = () => {
                             alt=""
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-                          <div className="absolute inset-x-0 bottom-0 p-4">
+                          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
+                          <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                             <div className="font-serif text-xl font-semibold">{b.nom}</div>
-                            <div className="mt-1 text-xs text-cream/70">{b.accroche}</div>
+                            <div className="mt-1 text-xs text-white/80">{b.accroche}</div>
                           </div>
-                          <ArrowUpRight className="absolute right-3 top-3 h-5 w-5 text-cream/0 transition-colors group-hover:text-gold" />
+                          <ArrowUpRight className="absolute right-3 top-3 h-5 w-5 text-white/0 transition-colors group-hover:text-gold" />
                         </TLink>
                       </motion.div>
                     ))}
@@ -151,13 +151,13 @@ const Header = () => {
                           to={`/pole/${p.slug}`}
                           kind="pole"
                           color={p.couleur}
-                          className="group flex items-center justify-between border-b border-cream/10 py-3"
+                          className="group flex items-center justify-between border-b border-ink/10 py-3"
                         >
                           <span className="flex items-center gap-3">
                             <span className="h-2 w-2 rounded-full" style={{ background: p.couleur }} />
                             <span className="font-serif text-lg">{p.nom}</span>
                           </span>
-                          <span className="text-xs text-cream/50 transition-colors group-hover:text-gold">
+                          <span className="text-xs text-ink/50 transition-colors group-hover:text-gold-deep">
                             {p.accroche}
                           </span>
                         </TLink>
@@ -175,16 +175,16 @@ const Header = () => {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[70] overflow-y-auto bg-ink text-cream lg:hidden"
+            className="fixed inset-0 z-[70] overflow-y-auto bg-paper text-ink lg:hidden"
             initial={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 40px) 40px)" }}
             exit={{ clipPath: "circle(0% at calc(100% - 40px) 40px)" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
             <div className="flex items-center justify-between px-6 pt-6">
-              <img src="/eco/logo-creme.png" alt="Kemeted & Association" className="h-10 w-auto" />
+              <img src="/eco/logo-noir.png" alt="Kemeted & Association" className="h-10 w-auto" />
               <button
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/20"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/20"
                 onClick={() => setOpen(false)}
                 aria-label="Fermer le menu"
               >
@@ -205,7 +205,7 @@ const Header = () => {
                       <img src={b.image} alt="" className="h-14 w-14 rounded-xl object-cover" />
                       <span>
                         <span className="block font-serif text-3xl">{b.nom}</span>
-                        <span className="text-xs text-cream/60">{b.accroche}</span>
+                        <span className="text-xs text-ink/60">{b.accroche}</span>
                       </span>
                     </TLink>
                   </motion.div>
@@ -223,7 +223,7 @@ const Header = () => {
                       to={`/pole/${p.slug}`}
                       kind="pole"
                       color={p.couleur}
-                      className="flex items-center gap-2 rounded-xl border border-cream/10 px-3 py-3 text-sm"
+                      className="flex items-center gap-2 rounded-xl border border-ink/10 px-3 py-3 text-sm"
                     >
                       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: p.couleur }} />
                       {p.nom.replace("Kemeted ", "")}
@@ -231,7 +231,7 @@ const Header = () => {
                   </motion.div>
                 ))}
               </div>
-              <div className="mt-8 space-y-1 border-t border-cream/10 pt-6">
+              <div className="mt-8 space-y-1 border-t border-ink/10 pt-6">
                 {[{ name: "Accueil", href: "/" }, ...NAV, { name: "Boutique", href: "/boutique" }].map((item, i) => (
                   <motion.div
                     key={item.href}
@@ -239,7 +239,7 @@ const Header = () => {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.6 + i * 0.04 }}
                   >
-                    <TLink to={item.href} className="block py-2 font-grotesk text-lg text-cream/85">
+                    <TLink to={item.href} className="block py-2 font-grotesk text-lg text-ink/85">
                       {item.name}
                     </TLink>
                   </motion.div>

@@ -101,7 +101,7 @@ function Overlay({ state, onCovered, onRevealed }: { state: State; onCovered: ()
     const at = `${x * 100}% ${y * 100}%`;
     return (
       <motion.div
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-[#f1e6cd]"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-[#f6efe2]"
         initial={{ clipPath: `circle(0% at ${at})` }}
         animate={phase === "cover" ? { clipPath: `circle(150% at ${at})` } : { opacity: 0, scale: 1.08 }}
         transition={{ duration: phase === "cover" ? COVER + 0.15 : 0.7, ease }}
@@ -127,17 +127,17 @@ function Overlay({ state, onCovered, onRevealed }: { state: State; onCovered: ()
           <motion.div
             key={i}
             className="relative flex-1 overflow-hidden"
-            style={{ background: i % 2 ? "#04090f" : "#071423" }}
+            style={{ background: i % 2 ? "#ffffff" : "#eef4fc" }}
             initial={{ x: i % 2 ? "100%" : "-100%" }}
             animate={phase === "cover" ? { x: "0%" } : { x: i % 2 ? "-100%" : "100%" }}
             transition={{ duration: 0.5, ease, delay: i * 0.035 }}
             onAnimationComplete={i === strips - 1 ? done : undefined}
           >
-            <div className="absolute inset-x-0 top-0 h-px bg-[#4aa8ff]/40" />
+            <div className="absolute inset-x-0 top-0 h-px bg-[#1f6fd1]/25" />
           </motion.div>
         ))}
         <motion.div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center font-grotesk text-xs tracking-[0.5em] text-[#9fd0ff]"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center font-grotesk text-xs tracking-[0.5em] text-[#1f6fd1]"
           initial={{ opacity: 0 }}
           animate={{ opacity: phase === "cover" ? 1 : 0 }}
           transition={{ duration: 0.3, delay: phase === "cover" ? 0.3 : 0 }}
@@ -173,7 +173,7 @@ function Overlay({ state, onCovered, onRevealed }: { state: State; onCovered: ()
           <motion.div
             key={i}
             className="h-full flex-1"
-            style={{ background: i % 2 ? color : "#07080b", originY: phase === "cover" ? 1 : 0 }}
+            style={{ background: i % 2 ? color : "#faf6ef", originY: phase === "cover" ? 1 : 0 }}
             initial={{ scaleY: 0 }}
             animate={{ scaleY: phase === "cover" ? 1 : 0 }}
             transition={{ duration: 0.45, ease, delay: i * 0.04 }}

@@ -56,7 +56,7 @@ const Index = () => {
                 key={b.src}
                 src={b.src}
                 alt=""
-                className="h-full w-28 rounded-2xl object-cover shadow-2xl ring-1 ring-cream/10 transition-transform duration-500 sm:w-36"
+                className="h-full w-28 rounded-2xl object-cover shadow-[0_18px_40px_-14px_rgba(60,40,10,0.5)] ring-1 ring-ink/5 transition-transform duration-500 sm:w-36"
                 style={{ rotate: b.r, x: b.x, zIndex: i }}
                 whileHover={{ y: -14, rotate: 0, scale: 1.05, zIndex: 10 }}
               />
@@ -90,7 +90,7 @@ const Index = () => {
         <div className="flex flex-col items-end gap-6">
           <div className="flex flex-wrap justify-end gap-2 font-grotesk text-xs">
             {["IA", "No-code", "Portfolio", "Accompagnement TPE"].map((t) => (
-              <span key={t} className="rounded-full border border-[#4aa8ff]/40 bg-[#4aa8ff]/10 px-3 py-1.5 text-[#9fd0ff]">
+              <span key={t} className="rounded-full border border-[#1f6fd1]/25 bg-[#1f6fd1]/[0.06] px-3 py-1.5 text-[#1f6fd1]">
                 {t}
               </span>
             ))}
@@ -118,7 +118,7 @@ const Index = () => {
             {["danse-du-ciel.webp", "masque_africain.jpg", "laila_mains.jpg", "alachadio_scene1.jpg"].map((f, i) => (
               <motion.div
                 key={f}
-                className="aspect-[3/4] w-20 overflow-hidden rounded-lg border-[3px] border-[#f1e6cd] shadow-xl sm:w-24"
+                className="aspect-[3/4] w-20 overflow-hidden rounded-lg border-[3px] border-white shadow-[0_12px_30px_-10px_rgba(60,40,10,0.45)] sm:w-24"
                 initial={{ opacity: 0, y: 30, rotate: 0 }}
                 whileInView={{ opacity: 1, y: 0, rotate: [-3, 2, -2, 3][i] }}
                 viewport={{ once: true }}
@@ -154,7 +154,7 @@ const Index = () => {
                 to={`/pole/${p.slug}`}
                 kind="pole"
                 color={p.couleur}
-                className="eco-card group relative flex h-full flex-col overflow-hidden p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cream/25"
+                className="eco-card group relative flex h-full flex-col overflow-hidden p-6 transition-all duration-500 hover:-translate-y-1 hover:border-ink/25"
               >
                 <span
                   className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-2xl transition-opacity duration-500 group-hover:opacity-50"
@@ -162,9 +162,9 @@ const Index = () => {
                 />
                 <span className="mb-4 h-1 w-10 rounded-full" style={{ background: p.couleur }} />
                 <span className="font-serif text-3xl font-semibold">{p.nom}</span>
-                <span className="mt-1 font-grotesk text-xs uppercase tracking-[0.2em] text-cream/50">{p.accroche}</span>
-                <span className="mt-4 line-clamp-2 text-sm text-cream/65">{p.intro}</span>
-                <ArrowUpRight className="absolute right-5 top-5 h-5 w-5 text-cream/30 transition-all group-hover:rotate-45 group-hover:text-gold" />
+                <span className="mt-1 font-grotesk text-xs uppercase tracking-[0.2em] text-ink/50">{p.accroche}</span>
+                <span className="mt-4 line-clamp-2 text-sm text-ink/65">{p.intro}</span>
+                <ArrowUpRight className="absolute right-5 top-5 h-5 w-5 text-ink/30 transition-all group-hover:rotate-45 group-hover:text-gold-deep" />
               </TLink>
             </motion.div>
           ))}
@@ -210,7 +210,7 @@ const Index = () => {
         className="pointer-events-none fixed inset-0"
         style={{
           background:
-            "radial-gradient(1200px 600px at 80% 10%, rgba(74,168,255,0.08), transparent 60%), radial-gradient(900px 500px at 10% 90%, rgba(212,175,55,0.07), transparent 60%)",
+            "radial-gradient(1100px 650px at 85% 15%, rgba(212,175,55,0.13), transparent 60%), radial-gradient(900px 600px at 5% 95%, rgba(204,119,34,0.09), transparent 60%), #ffffff",
         }}
       />
       <main className="relative">
@@ -223,17 +223,17 @@ const Index = () => {
               { top: "52%", left: "22%", scale: 1.25 },
               { top: "68%", left: "86%", scale: 1.7, opacity: 0.9 },
               { top: "82%", left: "6%", scale: 0.75, opacity: 0.5 },
-              { top: "50%", left: "50%", scale: 2.6, opacity: 0.22 },
+              { top: "74%", left: "86%", scale: 0.85, opacity: 1 },
             ],
           }}
         />
         {/* Bandeau défilant des branches */}
-        <div className="relative z-20 overflow-hidden border-y border-cream/10 bg-ink/60 py-5 backdrop-blur">
+        <div className="relative z-20 overflow-hidden border-y border-ink/10 bg-sand py-5">
           <div className="flex w-max" style={{ animation: "eco-marquee 40s linear infinite" }}>
             {[...MARQUEE, ...MARQUEE].map((m, i) => (
-              <span key={i} className="mx-8 flex items-center gap-8 font-serif text-3xl italic text-cream/40 sm:text-4xl">
+              <span key={i} className="mx-8 flex items-center gap-8 font-serif text-3xl italic text-ink/50 sm:text-4xl">
                 {m}
-                <img src="/eco/corbeau-noir.png" alt="" className="h-6 w-auto opacity-60 invert" />
+                <img src="/eco/corbeau-noir.png" alt="" className="h-6 w-auto opacity-70" />
               </span>
             ))}
           </div>

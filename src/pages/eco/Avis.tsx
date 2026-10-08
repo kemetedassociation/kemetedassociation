@@ -36,13 +36,13 @@ function Polaroid({ i, prenom, montant, objet, image }: (typeof SOUTIENS)[number
     >
       {/* Pince */}
       <div className="absolute -top-4 left-1/2 z-10 h-7 w-3 -translate-x-1/2 rounded-sm bg-gradient-to-b from-[#c9a86a] to-[#8a6a33] shadow" />
-      <div className="bg-[#f6efe0] p-3 pb-3 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+      <div className="border border-ink/5 bg-white p-3 pb-3 shadow-[0_20px_40px_-14px_rgba(60,40,10,0.45)]">
         <img src={image} alt="" className="aspect-square w-full object-cover" />
         <div className="pt-3 text-center font-serif text-xl italic text-ink">
           {prenom}, {montant} €
         </div>
       </div>
-      <div className="mt-3 text-center text-xs text-cream/55">pour {objet}</div>
+      <div className="mt-3 text-center text-xs text-ink/55">pour {objet}</div>
     </motion.div>
   );
 }
@@ -88,7 +88,7 @@ export default function Avis() {
             <motion.path
               d="M0 8 Q 500 70 1000 8"
               fill="none"
-              stroke="rgba(241,230,205,0.35)"
+              stroke="rgba(26,26,26,0.3)"
               strokeWidth="1.5"
               vectorEffect="non-scaling-stroke"
               initial={{ pathLength: 0 }}
@@ -126,12 +126,12 @@ export default function Avis() {
                     {a.note ? (
                       <div className="mb-3 flex gap-1">
                         {Array.from({ length: 5 }).map((_, k) => (
-                          <Star key={k} className={cn("h-4 w-4", k < a.note! ? "fill-gold text-gold" : "text-cream/20")} />
+                          <Star key={k} className={cn("h-4 w-4", k < a.note! ? "fill-gold text-gold-deep" : "text-ink/20")} />
                         ))}
                       </div>
                     ) : null}
                     <blockquote className="font-serif text-xl leading-snug">« {a.texte} »</blockquote>
-                    <figcaption className="mt-4 text-sm text-cream/55">
+                    <figcaption className="mt-4 text-sm text-ink/55">
                       {a.nom}
                       {a.contexte ? `, ${a.contexte}` : ""}
                     </figcaption>
@@ -139,7 +139,7 @@ export default function Avis() {
                 ))}
               </div>
             ) : (
-              <p className="text-center font-serif text-2xl italic text-cream/60">
+              <p className="text-center font-serif text-2xl italic text-ink/60">
                 Les premiers avis arrivent. Le vôtre peut ouvrir la marche.
               </p>
             )}
@@ -167,12 +167,12 @@ export default function Avis() {
                       <Check className="h-8 w-8" />
                     </motion.div>
                     <h2 className="eco-title text-4xl">Merci !</h2>
-                    <p className="mt-3 text-cream/65">Votre avis nous est bien parvenu. Nous le lisons avec attention.</p>
+                    <p className="mt-3 text-ink/65">Votre avis nous est bien parvenu. Nous le lisons avec attention.</p>
                   </motion.div>
                 ) : (
                   <motion.form key="form" onSubmit={onSubmit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <h2 className="eco-title mb-2 text-4xl sm:text-5xl">Laisser un avis</h2>
-                    <p className="mb-8 text-cream/60">Une visite, un atelier, un jus, une rencontre : racontez-nous.</p>
+                    <p className="mb-8 text-ink/60">Une visite, un atelier, un jus, une rencontre : racontez-nous.</p>
 
                     <div className="mb-6 flex gap-1" onMouseLeave={() => setHover(0)}>
                       {[1, 2, 3, 4, 5].map((n) => (
@@ -185,7 +185,7 @@ export default function Avis() {
                           animate={{ scale: (hover || note) >= n ? 1.12 : 1 }}
                           aria-label={`${n} sur 5`}
                         >
-                          <Star className={cn("h-8 w-8 transition-colors", (hover || note) >= n ? "fill-gold text-gold" : "text-cream/25")} />
+                          <Star className={cn("h-8 w-8 transition-colors", (hover || note) >= n ? "fill-gold text-gold-deep" : "text-ink/25")} />
                         </motion.button>
                       ))}
                     </div>
@@ -196,13 +196,13 @@ export default function Avis() {
                         name="nom"
                         required
                         placeholder="Prénom"
-                        className="rounded-xl border border-cream/15 bg-transparent px-4 py-3 outline-none placeholder:text-cream/40 focus:border-gold"
+                        className="rounded-xl border border-ink/15 bg-transparent px-4 py-3 outline-none placeholder:text-ink/40 focus:border-gold"
                       />
                       <input
                         name="email"
                         type="email"
                         placeholder="Email (facultatif)"
-                        className="rounded-xl border border-cream/15 bg-transparent px-4 py-3 outline-none placeholder:text-cream/40 focus:border-gold"
+                        className="rounded-xl border border-ink/15 bg-transparent px-4 py-3 outline-none placeholder:text-ink/40 focus:border-gold"
                       />
                     </div>
                     <textarea
@@ -210,9 +210,9 @@ export default function Avis() {
                       required
                       rows={5}
                       placeholder="Votre avis"
-                      className="mt-3 w-full rounded-xl border border-cream/15 bg-transparent px-4 py-3 outline-none placeholder:text-cream/40 focus:border-gold"
+                      className="mt-3 w-full rounded-xl border border-ink/15 bg-transparent px-4 py-3 outline-none placeholder:text-ink/40 focus:border-gold"
                     />
-                    <label className="mt-4 flex items-start gap-3 text-sm text-cream/65">
+                    <label className="mt-4 flex items-start gap-3 text-sm text-ink/65">
                       <input name="accord" type="checkbox" className="mt-1 accent-[#d4af37]" />
                       J'accepte que mon avis et mon prénom soient publiés sur le site.
                     </label>
@@ -220,7 +220,7 @@ export default function Avis() {
                       {etat === "envoi" ? "Envoi..." : "Envoyer mon avis"} <Send className="h-4 w-4" />
                     </button>
                     {etat === "erreur" && (
-                      <p className="mt-3 text-center text-sm text-[#e2725b]">
+                      <p className="mt-3 text-center text-sm text-[#b8452e]">
                         L'envoi n'a pas abouti. Écrivez-nous à{" "}
                         <a className="underline" href={`mailto:${LIENS.email}`}>
                           {LIENS.email}

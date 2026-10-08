@@ -14,9 +14,12 @@ export default {
     },
     extend: {
       colors: {
-        ink: { DEFAULT: "#07080b", 2: "#0d0f14", 3: "#151821" },
-        cream: { DEFAULT: "#f1e6cd", dim: "rgba(241,230,205,0.62)" },
-        gold: { DEFAULT: "#d4af37", soft: "#e8cf7a", deep: "#9c7c1c" },
+        // Charte Kemeted : fond blanc, noir du corbeau, or royal, tons terre
+        paper: "#ffffff",
+        sand: { DEFAULT: "#faf6ef", 2: "#f3ebdd" },
+        ink: { DEFAULT: "#1a1a1a", soft: "#3a3632" },
+        gold: { DEFAULT: "#d4af37", soft: "#e8cf7a", deep: "#94730f" },
+        ocre: { DEFAULT: "hsl(var(--ocre))", foreground: "hsl(var(--ocre-foreground))", deep: "#a85f15" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -45,10 +48,6 @@ export default {
         emerald: {
           DEFAULT: "hsl(var(--emerald))",
           foreground: "hsl(var(--emerald-foreground))",
-        },
-        ocre: {
-          DEFAULT: "hsl(var(--ocre))",
-          foreground: "hsl(var(--ocre-foreground))",
         },
         terracotta: {
           DEFAULT: "hsl(var(--terracotta))",

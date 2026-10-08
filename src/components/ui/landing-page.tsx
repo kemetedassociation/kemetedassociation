@@ -114,7 +114,7 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
   return (
     <div className={cn("relative w-full overflow-x-clip", className)}>
       {/* Barre de progression */}
-      <div className="fixed left-0 top-0 z-[55] h-0.5 w-full bg-cream/10">
+      <div className="fixed left-0 top-0 z-[55] h-0.5 w-full bg-ink/10">
         <div
           className="h-full origin-left bg-gradient-to-r from-gold-deep via-gold to-gold-soft"
           style={{ transform: `scaleX(${scrollProgress})`, transition: "transform 0.15s ease-out" }}
@@ -128,7 +128,7 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
             <div key={s.id} className="group relative">
               <div
                 className={cn(
-                  "absolute right-6 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-cream/15 bg-ink/80 px-3 py-1 font-grotesk text-[11px] uppercase tracking-[0.2em] text-cream backdrop-blur-md",
+                  "absolute right-6 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border border-ink/10 bg-paper/90 px-3 py-1 font-grotesk text-[11px] uppercase tracking-[0.2em] text-ink shadow-sm backdrop-blur-md",
                   activeSection === i ? "animate-fadeOut" : "opacity-0 group-hover:opacity-100",
                 )}
                 key={activeSection === i ? `on-${i}` : `off-${i}`}
@@ -140,8 +140,8 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
                 className={cn(
                   "relative block h-2.5 w-2.5 rounded-full border transition-all duration-300 hover:scale-125",
                   activeSection === i
-                    ? "border-gold bg-gold shadow-[0_0_12px_rgba(212,175,55,0.8)]"
-                    : "border-cream/40 bg-transparent hover:border-gold/70",
+                    ? "border-gold bg-gold shadow-[0_0_10px_rgba(212,175,55,0.6)]"
+                    : "border-ink/40 bg-transparent hover:border-gold/70",
                 )}
                 aria-label={`Aller à : ${s.badge ?? `section ${i + 1}`}`}
               />
@@ -192,7 +192,7 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
             >
               {s.title}
               {s.subtitle && (
-                <span className="mt-3 block font-serif text-[0.38em] font-medium italic leading-tight text-cream/75">
+                <span className="mt-3 block font-serif text-[0.38em] font-medium italic leading-tight text-ink/70">
                   {s.subtitle}
                 </span>
               )}
@@ -200,7 +200,7 @@ export function ScrollGlobe({ sections, globeConfig = defaultGlobeConfig, classN
             {s.description && (
               <div
                 className={cn(
-                  "mb-9 text-base font-light leading-relaxed text-cream/70 sm:text-lg",
+                  "mb-9 text-base font-light leading-relaxed text-ink/70 sm:text-lg",
                   s.align === "center" && "mx-auto max-w-2xl",
                 )}
               >

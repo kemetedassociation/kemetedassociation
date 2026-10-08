@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import AirlockHero from "@/components/ui/airlock-spaceship-hero";
 import { TLink } from "@/eco/transition";
 
-const ICE = "#9fd0ff";
+const ICE = "#1f6fd1";
 
 const MODULES = [
   {
@@ -62,7 +62,7 @@ function Typed({ text, className }: { text: string; className?: string }) {
 
 export default function Nexus() {
   return (
-    <div className="eco min-h-screen" style={{ background: "#04090f" }}>
+    <div className="eco min-h-screen" style={{ background: "#ffffff" }}>
       <Header />
       <main>
         <AirlockHero
@@ -94,7 +94,7 @@ export default function Nexus() {
             className="pointer-events-none absolute inset-0 opacity-[0.07]"
             style={{
               backgroundImage:
-                "linear-gradient(#9fd0ff 1px, transparent 1px), linear-gradient(90deg, #9fd0ff 1px, transparent 1px)",
+                "linear-gradient(#1f6fd1 1px, transparent 1px), linear-gradient(90deg, #1f6fd1 1px, transparent 1px)",
               backgroundSize: "48px 48px",
               maskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)",
               WebkitMaskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)",
@@ -115,7 +115,7 @@ export default function Nexus() {
               <span style={{ color: ICE }}>les acteurs</span>.
             </motion.h2>
             <motion.p
-              className="mt-8 max-w-2xl text-lg text-cream/70"
+              className="mt-8 max-w-2xl text-lg text-ink/70"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -133,26 +133,26 @@ export default function Nexus() {
             {MODULES.map((m, i) => (
               <motion.div
                 key={m.code}
-                className="group relative overflow-hidden rounded-2xl border border-[#9fd0ff]/15 bg-[#071423]/60 p-7 backdrop-blur"
+                className="group relative overflow-hidden rounded-2xl border border-[#1f6fd1]/12 bg-white p-7 shadow-[0_14px_36px_-18px_rgba(31,111,209,0.35)] transition-shadow hover:shadow-[0_20px_44px_-16px_rgba(31,111,209,0.45)]"
                 initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ delay: (i % 2) * 0.12, duration: 0.7 }}
               >
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#9fd0ff]/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#1f6fd1]/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="mb-8 flex items-center justify-between">
                   <m.icon className="h-8 w-8" style={{ color: ICE }} />
-                  <span className="font-grotesk text-sm text-cream/30">{m.code}</span>
+                  <span className="font-grotesk text-sm text-ink/30">{m.code}</span>
                 </div>
                 <h3 className="font-grotesk text-2xl font-semibold">{m.titre}</h3>
-                <p className="mt-3 text-cream/65">{m.texte}</p>
+                <p className="mt-3 text-ink/65">{m.texte}</p>
               </motion.div>
             ))}
           </div>
         </section>
 
         {/* Publics + territoire */}
-        <section className="border-y border-[#9fd0ff]/10 px-5 py-24 sm:px-10">
+        <section className="border-y border-[#1f6fd1]/10 bg-[#f4f8fe] px-5 py-24 sm:px-10">
           <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-2">
             <div>
               <div className="mb-4 font-grotesk text-xs tracking-[0.3em]" style={{ color: ICE }}>
@@ -162,7 +162,7 @@ export default function Nexus() {
                 {PUBLICS.map((p, i) => (
                   <motion.li
                     key={p}
-                    className="flex items-center gap-4 border-b border-cream/10 pb-3 font-grotesk text-2xl"
+                    className="flex items-center gap-4 border-b border-ink/10 pb-3 font-grotesk text-2xl"
                     initial={{ opacity: 0, x: -30 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
@@ -182,7 +182,7 @@ export default function Nexus() {
                 Besançon et son agglomération, avec une attention particulière aux quartiers de Planoise,
                 Clairs-Soleils, Île-de-France et Battant.
               </p>
-              <p className="mt-6 text-cream/60">
+              <p className="mt-6 text-ink/60">
                 Un programme pensé sur trois ans, en partenariat avec les acteurs locaux de l'emploi et de la formation.
               </p>
             </div>
@@ -198,7 +198,7 @@ export default function Nexus() {
             <h2 className="font-grotesk text-4xl font-semibold tracking-tight sm:text-5xl">
               Tous les sites de l'écosystème sont conçus chez Kemeted.
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-cream/65">
+            <p className="mx-auto mt-6 max-w-2xl text-ink/65">
               Boutique en ligne, musée numérique, passeport NFC des œuvres : ce que nous enseignons, nous le
               construisons d'abord pour nous-mêmes.
             </p>
@@ -206,7 +206,7 @@ export default function Nexus() {
               <TLink to="/contact" className="eco-btn-gold">
                 Rejoindre le programme <ArrowRight className="h-4 w-4" />
               </TLink>
-              <TLink to="/pole/education" kind="pole" color="#d4af37" className="eco-btn-ghost">
+              <TLink to="/pole/education" kind="pole" color="#cc7722" className="eco-btn-ghost">
                 Voir le pôle Éducation
               </TLink>
             </div>

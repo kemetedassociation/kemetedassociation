@@ -45,7 +45,7 @@ export const BRANCHES: Branche[] = [
       "Programme d'inclusion numérique à Besançon : intelligence artificielle, no-code et portfolio en ligne pour celles et ceux qui sont éloignés de l'emploi.",
     to: "/nexus",
     transition: "nexus",
-    couleur: "#4aa8ff",
+    couleur: "#1f6fd1",
     image: "/eco/nexus/poster.jpg",
   },
   {
@@ -56,7 +56,7 @@ export const BRANCHES: Branche[] = [
       "Masques, peintures, sculptures et photographies, leurs histoires et leurs artistes. Chaque œuvre peut être soutenue par un don.",
     to: "/museum",
     transition: "museum",
-    couleur: "#f1e6cd",
+    couleur: "#94730f",
     image: "/eco/museum/danse-du-ciel.webp",
   },
 ];
@@ -80,7 +80,7 @@ export const POLES: Pole[] = [
     accroche: "Art et créativité",
     intro:
       "Nous faisons connaître les artistes, artisans, stylistes et musiciens d'Afrique et de la diaspora, et nous leur ouvrons des lieux, des publics et des acheteurs.",
-    couleur: "#e2725b",
+    couleur: "#d0583f",
     style: "pile",
     piliers: [
       { titre: "Expositions", texte: "Des œuvres accrochées à Besançon et ailleurs, avec leurs histoires racontées au public." },
@@ -100,7 +100,7 @@ export const POLES: Pole[] = [
     accroche: "Accompagnement économique",
     intro:
       "Nous accompagnons les femmes vers l'autonomie économique et sociale : apprendre, créer, vendre et s'organiser ensemble.",
-    couleur: "#50c878",
+    couleur: "#2e9a5a",
     style: "manifeste",
     piliers: [
       { titre: "Formation", texte: "Des parcours concrets pour acquérir un métier ou renforcer ses compétences." },
@@ -117,7 +117,7 @@ export const POLES: Pole[] = [
     accroche: "Transmettre et former",
     intro:
       "L'accès au savoir et aux compétences est le premier levier d'autonomie. Nous construisons des parcours qui vont de la découverte au métier.",
-    couleur: "#d4af37",
+    couleur: "#cc7722",
     style: "chemin",
     piliers: [
       { titre: "Ateliers éducatifs", texte: "Découvrir l'histoire, les langues et les cultures africaines par le jeu et la pratique." },
@@ -133,7 +133,7 @@ export const POLES: Pole[] = [
     accroche: "Réinsertion et formation",
     intro:
       "Un programme d'insertion et de formation pour les personnes incarcérées, pour que la sortie soit un nouveau départ et non un retour en arrière.",
-    couleur: "#9fb4c7",
+    couleur: "#4d6a85",
     style: "barreaux",
     piliers: [
       { titre: "Artisanat", texte: "Apprendre un geste, produire un objet, retrouver la fierté du travail fini." },

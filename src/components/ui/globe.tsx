@@ -51,7 +51,7 @@ const Globe: React.FC<GlobeProps> = ({ size = 300, crow = true, className }) => 
         className="absolute inset-0 overflow-hidden rounded-full"
         style={{
           boxShadow:
-            "0 0 60px rgba(120,180,255,0.18), inset -2px 0 6px rgba(195,244,255,0.5), inset 0 0 2px rgba(255,255,255,0.4)",
+            "0 30px 80px -20px rgba(60,40,10,0.45), 0 0 50px rgba(120,180,255,0.18), inset -2px 0 6px rgba(195,244,255,0.5)",
         }}
       >
         <div
@@ -65,7 +65,7 @@ const Globe: React.FC<GlobeProps> = ({ size = 300, crow = true, className }) => 
         />
         {/* Lumières des villes sur la face nocturne, en or */}
         <div
-          className="absolute inset-0 mix-blend-screen"
+          className="absolute inset-0 opacity-0 mix-blend-screen"
           style={{
             backgroundImage: "url('/eco/earth-night.jpg')",
             backgroundSize: "auto 100%",
@@ -81,13 +81,13 @@ const Globe: React.FC<GlobeProps> = ({ size = 300, crow = true, className }) => 
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 28% 26%, rgba(255,255,255,0.10) 0%, transparent 32%, rgba(3,5,10,0.62) 56%, rgba(3,5,10,0.94) 80%)",
+              "radial-gradient(circle at 30% 26%, rgba(255,255,255,0.18) 0%, transparent 38%, rgba(12,18,32,0.32) 66%, rgba(12,18,32,0.62) 92%)",
           }}
         />
         {/* Liseré lumineux */}
         <div
           className="absolute inset-0 rounded-full"
-          style={{ boxShadow: "inset 10px 8px 24px rgba(195,244,255,0.28), inset -30px -20px 50px rgba(0,0,0,0.6)" }}
+          style={{ boxShadow: "inset 10px 8px 24px rgba(195,244,255,0.35), inset -24px -18px 40px rgba(12,18,32,0.35)" }}
         />
       </div>
 
@@ -95,7 +95,7 @@ const Globe: React.FC<GlobeProps> = ({ size = 300, crow = true, className }) => 
       {STARS.map((s, i) => (
         <span
           key={i}
-          className="absolute h-[3px] w-[3px] rounded-full bg-white"
+          className="absolute h-[3px] w-[3px] rounded-full bg-gold"
           style={{
             left: `${s.l}%`,
             top: `${s.t}%`,
@@ -130,8 +130,7 @@ const Globe: React.FC<GlobeProps> = ({ size = 300, crow = true, className }) => 
             className="relative block w-full select-none"
             draggable={false}
             style={{
-              filter:
-                "drop-shadow(-1px -1px 0 rgba(232,207,122,0.55)) drop-shadow(0 0 10px rgba(212,175,55,0.25))",
+              filter: "drop-shadow(0 6px 10px rgba(60,40,10,0.18))",
             }}
           />
         </motion.div>
