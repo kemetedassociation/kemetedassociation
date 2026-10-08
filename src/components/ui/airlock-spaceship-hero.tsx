@@ -45,6 +45,18 @@ const PALETTES: Record<AirlockTheme, Palette> = {
     },
 }
 
+/** Une étape du récit : visible quand la vidéo est entre `from` et `to` (0 à 1). */
+export interface AirlockChapter {
+    id: string
+    from: number
+    to: number
+    /** Nom court affiché dans la barre de chapitres. */
+    label: string
+    content: React.ReactNode
+    /** Emplacement du panneau à l'écran. */
+    align?: "left" | "right" | "full"
+}
+
 export interface AirlockHeroProps {
     /** Vidéo à piloter. Même origine (ou CORS) et encodée avec des images clés rapprochées. */
     videoSrc?: string
@@ -60,6 +72,14 @@ export interface AirlockHeroProps {
     holdDistance?: number
     theme?: AirlockTheme
     skipLabel?: string
+    /** Étapes d'informations qui apparaissent au fil de la vidéo. */
+    chapters?: AirlockChapter[]
+    /** Met le défilement en pause (par exemple quand un panneau de détail est ouvert). */
+    paused?: boolean
+    /** Part de la vidéo sur laquelle le titre s'efface. */
+    titleOut?: number
+    /** Début de la phrase finale, en part de la vidéo. */
+    taglineFrom?: number
     className?: string
     style?: React.CSSProperties
 }
@@ -93,6 +113,10 @@ export default function AirlockHero({
     holdDistance = 1100,
     theme = "vacuum",
     skipLabel = "Skip intro",
+    chapters = [],
+    paused = false,
+    titleOut = 0.35,
+    taglineFrom = 0.82,
     className,
     style,
 }: AirlockHeroProps) {
@@ -104,7 +128,14 @@ export default function AirlockHero({
     const barRef = useRef<HTMLDivElement>(null)
     const scrimRef = useRef<HTMLDivElement>(null)
     const releaseRef = useRef<() => void>(() => {})
+    const jumpRef = useRef<(videoP: number) => void>(() => {})
+    const chapterRefs = useRef<(HTMLDivElement | null)[]>([])
+    const chaptersRef = useRef(chapters)
+    chaptersRef.current = chapters
+    const pausedRef = useRef(paused)
+    pausedRef.current = paused
     const [ready, setReady] = useState(false)
+    const [active, setActive] = useState(-1)
 
     const palette = PALETTES[theme]
 
@@ -129,6 +160,7 @@ export default function AirlockHero({
         let touchY = 0
         let released = false
         let lastY = 0
+        let lastActive = -1
 
         const totalDistance = scrubDistance + holdDistance
         const scrubShare = scrubDistance / totalDistance
@@ -158,8 +190,27 @@ export default function AirlockHero({
             // Un poil avant la fin : certains navigateurs affichent du noir sur la toute dernière image.
             if (duration > 0) seekTo(Math.min(videoP * duration, duration - 0.04))
 
-            const titleAlpha = 1 - clamp(videoP / 0.35, 0, 1)
-            const taglineAlpha = clamp((videoP - 0.82) / 0.18, 0, 1)
+            const titleAlpha = 1 - clamp(videoP / titleOut, 0, 1)
+            const taglineAlpha = clamp((videoP - taglineFrom) / (1 - taglineFrom), 0, 1)
+
+            // Étapes : fondu d'entrée et de sortie autour de leur plage
+            let act = -1
+            chaptersRef.current.forEach((c, i) => {
+                const el = chapterRefs.current[i]
+                if (!el) return
+                const fade = 0.035
+                const a = clamp((videoP - c.from) / fade, 0, 1) * clamp((c.to - videoP) / fade, 0, 1)
+                if (a > 0.5) act = i
+                el.style.opacity = String(a)
+                el.style.transform = `translateY(${(1 - a) * 26}px) scale(${0.98 + a * 0.02})`
+                el.style.filter = a < 1 ? `blur(${(1 - a) * 6}px)` : "none"
+                el.style.pointerEvents = a > 0.6 ? "auto" : "none"
+                el.style.visibility = a > 0.01 ? "visible" : "hidden"
+            })
+            if (act !== lastActive) {
+                lastActive = act
+                setActive(act)
+            }
 
             if (videoRef.current) {
                 videoRef.current.style.transform = `scale(${1 + videoP * 0.06})`
@@ -181,7 +232,8 @@ export default function AirlockHero({
                 taglineRef.current.style.opacity = String(t)
                 taglineRef.current.style.transform = `translateY(${(1 - t) * 20}px) scale(${0.97 + t * 0.03})`
                 taglineRef.current.style.filter = `blur(${(1 - t) * 8}px)`
-                taglineRef.current.style.pointerEvents = t > 0.9 ? "auto" : "none"
+                const inner = taglineRef.current.firstElementChild as HTMLElement | null
+                if (inner) inner.style.pointerEvents = t > 0.9 ? "auto" : "none"
             }
             if (barRef.current) {
                 barRef.current.style.transform = `scaleX(${p})`
@@ -216,6 +268,15 @@ export default function AirlockHero({
             lastY = y
         }
 
+        jumpRef.current = (v: number) => {
+            if (!locked) {
+                window.scrollTo({ top: section!.offsetTop, behavior: "instant" as ScrollBehavior })
+                engageLock()
+            }
+            target = clamp(v * scrubShare, 0, 1)
+            moved = true
+        }
+
         releaseRef.current = () => {
             target = shown = 1
             moved = true
@@ -225,6 +286,8 @@ export default function AirlockHero({
 
         function consume(deltaY: number) {
             if (!locked) return false
+            // Panneau ouvert : on laisse la molette au panneau.
+            if (pausedRef.current) return false
             if (target >= 1 && shown > 0.98 && deltaY > 0) {
                 releaseLock()
                 return false
@@ -309,7 +372,8 @@ export default function AirlockHero({
             cancelAnimationFrame(rafId)
             releaseLock()
         }
-    }, [scrubDistance, holdDistance])
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [scrubDistance, holdDistance, titleOut, taglineFrom])
 
     return (
         <div
@@ -389,9 +453,55 @@ export default function AirlockHero({
                 </div>
             ) : null}
 
+            {chapters.map((c, i) => (
+                <div
+                    key={c.id}
+                    className={cn(
+                        "pointer-events-none absolute z-[3]",
+                        c.align === "full" && "inset-0",
+                        c.align === "right" &&
+                            "inset-x-4 bottom-24 sm:inset-x-auto sm:bottom-auto sm:right-[6vw] sm:top-1/2 sm:w-[min(460px,42vw)] sm:-translate-y-1/2",
+                        (!c.align || c.align === "left") &&
+                            "inset-x-4 bottom-24 sm:inset-x-auto sm:bottom-auto sm:left-[6vw] sm:top-1/2 sm:w-[min(460px,42vw)] sm:-translate-y-1/2",
+                    )}
+                >
+                    <div
+                        ref={(el) => (chapterRefs.current[i] = el)}
+                        className={cn(c.align === "full" && "h-full w-full")}
+                        style={{ opacity: 0, visibility: "hidden", willChange: "opacity, transform" }}
+                        aria-hidden={active !== i}
+                    >
+                        {c.content}
+                    </div>
+                </div>
+            ))}
+
+            {chapters.length > 0 && (
+                <nav
+                    className="absolute bottom-5 left-1/2 z-[5] flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/35 p-1 backdrop-blur-md"
+                    aria-label="Étapes"
+                    style={{ fontFamily: SANS }}
+                >
+                    {chapters.map((c, i) => (
+                        <button
+                            key={c.id}
+                            type="button"
+                            onClick={() => jumpRef.current((c.from + c.to) / 2)}
+                            className={cn(
+                                "flex items-center gap-2 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-medium tracking-wide transition-all sm:px-3",
+                                active === i ? "bg-white text-[#04090f]" : "text-white/70 hover:text-white",
+                            )}
+                        >
+                            <span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                            <span className={cn("hidden md:inline", active === i && "inline")}>{c.label}</span>
+                        </button>
+                    ))}
+                </nav>
+            )}
+
             <div
                 ref={hintRef}
-                className="pointer-events-none absolute bottom-[clamp(20px,6vh,48px)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 transition-opacity duration-[400ms]"
+                className="pointer-events-none absolute bottom-[clamp(64px,10vh,96px)] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 transition-opacity duration-[400ms]"
                 style={{
                     color: palette.muted,
                     fontFamily: SANS,
@@ -425,7 +535,7 @@ export default function AirlockHero({
             <button
                 type="button"
                 onClick={() => releaseRef.current()}
-                className="absolute bottom-6 right-6 z-10 rounded-full border border-white/20 px-4 py-2 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="absolute right-4 top-24 z-10 rounded-full sm:right-6 border border-white/20 px-4 py-2 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ fontFamily: SANS, color: palette.text, background: "rgba(5,7,13,0.55)", letterSpacing: "0.08em" }}
             >
                 {skipLabel}
