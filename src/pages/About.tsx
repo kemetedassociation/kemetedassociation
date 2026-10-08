@@ -195,8 +195,7 @@ export default function About() {
                 {[
                   ["Forme", "Association loi 1901, membre de l'économie sociale et solidaire"],
                   ["Création", `Déclarée le ${COORDONNEES.creation} en préfecture du Doubs`],
-                  ["Bureaux", `${COORDONNEES.rue}, ${COORDONNEES.ville}`],
-                  ["Siège social", COORDONNEES.siege],
+                  ["Adresse", COORDONNEES.siege],
                   ["SIREN", COORDONNEES.siren],
                   ["RNA", COORDONNEES.rna],
                 ].map(([k, v]) => (

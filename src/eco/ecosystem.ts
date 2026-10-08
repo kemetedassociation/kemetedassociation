@@ -21,8 +21,7 @@ export const COORDONNEES = {
   // Bureaux depuis le 9 septembre 2026
   rue: "3 rue Granvelle",
   ville: "25000 Besançon",
-  // Siège social déclaré en préfecture (adresse administrative)
-  siege: "4 rue Xavier Marmier, 25000 Besançon",
+  siege: "3 rue Granvelle, 25000 Besançon",
   siren: "988 173 738",
   rna: "W251010973",
   creation: "14 juin 2025",
