@@ -14,6 +14,9 @@ export default {
     },
     extend: {
       colors: {
+        ink: { DEFAULT: "#07080b", 2: "#0d0f14", 3: "#151821" },
+        cream: { DEFAULT: "#f1e6cd", dim: "rgba(241,230,205,0.62)" },
+        gold: { DEFAULT: "#d4af37", soft: "#e8cf7a", deep: "#9c7c1c" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -78,6 +81,9 @@ export default {
       fontFamily: {
         sans: ["Montserrat", "Inter", "system-ui", "sans-serif"],
         display: ["Playfair Display", "Georgia", "serif"],
+        serif: ["Cormorant Garamond", "Georgia", "serif"],
+        grotesk: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        body: ["Inter", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

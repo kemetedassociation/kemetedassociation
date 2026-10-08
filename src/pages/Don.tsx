@@ -1,395 +1,267 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { ArrowRight, ArrowUpRight, HandHelping, Handshake, Lock, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
-import { 
-  Heart, 
-  Shield, 
-  Users, 
-  Target, 
-  TrendingUp,
-  CreditCard,
-  Building,
-  Gift,
-  FileText,
-  Lock,
-  CheckCircle,
-  Euro
-} from "lucide-react";
-import { useState } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { TLink } from "@/eco/transition";
+import { LIENS } from "@/eco/ecosystem";
+import { SOUTIENS } from "@/eco/soutiens";
+import { cn } from "@/lib/utils";
 
-const Don = () => {
-  const { toast } = useToast();
-  const [donationAmount, setDonationAmount] = useState("");
-  const [donationType, setDonationType] = useState("monthly");
-  const [paymentMethod, setPaymentMethod] = useState("card");
-  
-  const predefinedAmounts = [
-    { value: "10", label: "10€", description: "Aide d'urgence" },
-    { value: "25", label: "25€", description: "Formation d'une personne" },
-    { value: "50", label: "50€", description: "Kit éducatif complet" },
-    { value: "100", label: "100€", description: "Soutien familial mensuel" },
-    { value: "250", label: "250€", description: "Micro-projet local" },
-    { value: "custom", label: "Autre", description: "Montant personnalisé" }
-  ];
+const MONTANTS = [
+  { v: 10, impact: "des repas nutritifs pour 3 enfants pendant une semaine" },
+  { v: 25, impact: "une session de formation professionnelle pour un adulte" },
+  { v: 50, impact: "du matériel éducatif pour équiper une salle de classe" },
+  { v: 100, impact: "le soutien d'une famille en difficulté pendant un mois" },
+  { v: 250, impact: "le lancement d'un micro-projet local" },
+];
 
-  const impactData = [
-    {
-      amount: "10€",
-      impact: "Fournit des repas nutritifs pour 3 enfants pendant une semaine",
-      icon: Heart
-    },
-    {
-      amount: "25€",
-      impact: "Finance une session de formation professionnelle pour un adulte",
-      icon: Users
-    },
-    {
-      amount: "50€",
-      impact: "Équipe une salle de classe avec du matériel éducatif",
-      icon: Target
-    },
-    {
-      amount: "100€",
-      impact: "Soutient une famille en difficulté pendant un mois",
-      icon: Shield
-    }
-  ];
+const USAGE = [
+  { label: "Programmes d'aide directe", pct: 75, color: "#d4af37" },
+  { label: "Éducation et formation", pct: 15, color: "#50c878" },
+  { label: "Frais administratifs", pct: 7, color: "#9fb4c7" },
+  { label: "Communication", pct: 3, color: "#e2725b" },
+];
 
-  const usageBreakdown = [
-    { category: "Programmes d'aide directe", percentage: 75, color: "bg-green-500" },
-    { category: "Éducation et formation", percentage: 15, color: "bg-blue-500" },
-    { category: "Frais administratifs", percentage: 7, color: "bg-gray-400" },
-    { category: "Communication", percentage: 3, color: "bg-orange-500" }
-  ];
+function AnimatedNumber({ value, suffix = " €" }: { value: number; suffix?: string }) {
+  const mv = useMotionValue(value);
+  const rounded = useTransform(mv, (v) => `${Math.round(v)}${suffix}`);
+  useEffect(() => {
+    const c = animate(mv, value, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+    return c.stop;
+  }, [value, mv]);
+  return <motion.span>{rounded}</motion.span>;
+}
 
-  const handleDonationSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Merci pour votre générosité !",
-      description: "Votre don nous aide à continuer notre mission. Un reçu fiscal vous sera envoyé.",
-    });
-  };
+export default function Don() {
+  const [montant, setMontant] = useState(25);
+  const [libre, setLibre] = useState("");
+  const value = libre ? Math.max(0, Number(libre) || 0) : montant;
+  const impact =
+    [...MONTANTS].reverse().find((m) => value >= m.v)?.impact ?? "un coup de pouce immédiat là où c'est le plus urgent";
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="eco min-h-screen">
       <Header />
-      
-      <main className="pt-16">
-        {/* Hero section */}
-        <section className="py-20 gradient-hero text-white">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <div className="w-24 h-24 gradient-accent rounded-full flex items-center justify-center mx-auto mb-8">
-                <Heart className="w-12 h-12 text-white" />
-              </div>
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                Faire un Don
+      <main>
+        {/* Héros + sélecteur */}
+        <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:px-10">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(800px 500px at 75% 30%, rgba(212,175,55,0.16), transparent 60%)" }}
+          />
+          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
+            <div>
+              <motion.div className="eco-kicker mb-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                Faire un don
+              </motion.div>
+              <h1 className="eco-title text-6xl sm:text-7xl lg:text-8xl">
+                {["Chaque don", "tisse le lien."].map((l, i) => (
+                  <span key={l} className="block overflow-hidden">
+                    <motion.span
+                      className={cn("block", i === 1 && "eco-gold-text italic")}
+                      initial={{ y: "105%" }}
+                      animate={{ y: 0 }}
+                      transition={{ delay: 0.15 + i * 0.12, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      {l}
+                    </motion.span>
+                  </span>
+                ))}
               </h1>
-              <p className="text-xl md:text-2xl text-white/90 leading-relaxed">
-                Votre générosité transforme des vies. Ensemble, construisons 
-                un avenir plus solidaire entre l'Afrique et l'Europe.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Impact section */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-primary mb-6">
-                L'Impact de Votre Don
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Chaque euro compte et a un impact direct sur les communautés 
-                que nous servons. Découvrez comment votre générosité fait la différence.
-              </p>
+              <motion.p
+                className="mt-7 max-w-md text-lg font-light text-cream/70"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                Votre soutien finance directement nos actions de solidarité, d'éducation et de valorisation des
+                cultures africaines, entre l'Afrique et l'Europe.
+              </motion.p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-              {impactData.map((item, index) => {
-                const Icon = item.icon;
-                return (
-                  <Card key={index} className="text-center hover:shadow-hover transition-luxury">
-                    <CardHeader>
-                      <div className="w-16 h-16 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                        <Icon className="w-8 h-8 text-white" />
-                      </div>
-                      <CardTitle className="text-2xl text-accent">{item.amount}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {item.impact}
-                      </p>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Donation form */}
-        <section className="py-20 gradient-card">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-6xl mx-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                {/* Form */}
-                <div>
-                  <h2 className="text-4xl font-bold text-primary mb-8">
-                    Effectuer un Don
-                  </h2>
-                  
-                  <form onSubmit={handleDonationSubmit} className="space-y-8">
-                    {/* Donation type */}
-                    <div>
-                      <Label className="text-lg font-semibold mb-4 block">Type de don</Label>
-                      <RadioGroup value={donationType} onValueChange={setDonationType}>
-                        <div className="flex items-center space-x-2">
-                          <RadioGroupItem value="monthly" id="monthly" />
-                          <Label htmlFor="monthly">Don mensuel (plus d'impact sur le long terme)</Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <RadioGroupItem value="one-time" id="one-time" />
-                          <Label htmlFor="one-time">Don ponctuel</Label>
-                        </div>
-                      </RadioGroup>
-                    </div>
-
-                    {/* Amount selection */}
-                    <div>
-                      <Label className="text-lg font-semibold mb-4 block">Montant du don</Label>
-                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
-                        {predefinedAmounts.map((amount) => (
-                          <Card 
-                            key={amount.value}
-                            className={`cursor-pointer transition-luxury hover:shadow-card ${
-                              donationAmount === amount.value ? 'ring-2 ring-accent border-accent' : ''
-                            }`}
-                            onClick={() => setDonationAmount(amount.value)}
-                          >
-                            <CardContent className="p-4 text-center">
-                              <div className="text-xl font-bold text-primary mb-1">
-                                {amount.label}
-                              </div>
-                              <div className="text-sm text-muted-foreground">
-                                {amount.description}
-                              </div>
-                            </CardContent>
-                          </Card>
-                        ))}
-                      </div>
-                      
-                      {donationAmount === "custom" && (
-                        <div className="flex items-center space-x-2">
-                          <Euro className="w-5 h-5 text-muted-foreground" />
-                          <Input
-                            type="number"
-                            placeholder="Montant personnalisé"
-                            className="flex-1"
-                            min="1"
-                          />
-                        </div>
+            <motion.div
+              className="eco-card p-6 sm:p-8"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="mb-5 font-grotesk text-sm text-cream/60">Choisissez un montant</div>
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                {MONTANTS.map((m) => {
+                  const on = !libre && montant === m.v;
+                  return (
+                    <button
+                      key={m.v}
+                      onClick={() => {
+                        setLibre("");
+                        setMontant(m.v);
+                      }}
+                      className={cn(
+                        "relative rounded-xl border py-3 font-grotesk text-sm font-semibold transition-colors",
+                        on ? "border-gold text-ink" : "border-cream/15 text-cream hover:border-cream/40",
                       )}
-                    </div>
+                    >
+                      {on && (
+                        <motion.span
+                          layoutId="don-pill"
+                          className="absolute inset-0 rounded-xl bg-gold"
+                          transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative">{m.v} €</span>
+                    </button>
+                  );
+                })}
+                <input
+                  inputMode="numeric"
+                  placeholder="Autre"
+                  value={libre}
+                  onChange={(e) => setLibre(e.target.value.replace(/[^0-9]/g, "").slice(0, 6))}
+                  className={cn(
+                    "col-span-3 rounded-xl border bg-transparent px-3 py-3 text-center font-grotesk text-sm font-semibold text-cream outline-none placeholder:text-cream/40 sm:col-span-1",
+                    libre ? "border-gold" : "border-cream/15 focus:border-cream/40",
+                  )}
+                  aria-label="Montant libre en euros"
+                />
+              </div>
 
-                    {/* Payment method */}
-                    <div>
-                      <Label className="text-lg font-semibold mb-4 block">Mode de paiement</Label>
-                      <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
-                        <div className="flex items-center space-x-2">
-                          <RadioGroupItem value="card" id="card" />
-                          <Label htmlFor="card" className="flex items-center space-x-2">
-                            <CreditCard className="w-5 h-5" />
-                            <span>Carte bancaire</span>
-                          </Label>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <RadioGroupItem value="transfer" id="transfer" />
-                          <Label htmlFor="transfer" className="flex items-center space-x-2">
-                            <Building className="w-5 h-5" />
-                            <span>Virement bancaire</span>
-                          </Label>
-                        </div>
-                      </RadioGroup>
-                    </div>
-
-                    {/* Personal info */}
-                    <div className="space-y-4">
-                      <Label className="text-lg font-semibold">Informations personnelles</Label>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                          <Label htmlFor="firstName">Prénom *</Label>
-                          <Input id="firstName" required className="mt-1" />
-                        </div>
-                        <div>
-                          <Label htmlFor="lastName">Nom *</Label>
-                          <Input id="lastName" required className="mt-1" />
-                        </div>
-                      </div>
-                      <div>
-                        <Label htmlFor="email">Email *</Label>
-                        <Input id="email" type="email" required className="mt-1" />
-                      </div>
-                      <div>
-                        <Label htmlFor="address">Adresse (pour le reçu fiscal)</Label>
-                        <Textarea id="address" className="mt-1" />
-                      </div>
-                    </div>
-
-                    {/* Message */}
-                    <div>
-                      <Label htmlFor="message">Message (optionnel)</Label>
-                      <Textarea 
-                        id="message" 
-                        placeholder="Laissez-nous un message d'encouragement ou précisez l'usage souhaité de votre don"
-                        className="mt-1"
-                      />
-                    </div>
-
-                    <Button asChild variant="donate" size="xl" className="w-full">
-                      <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer">
-                        <Heart className="w-5 h-5" />
-                        Finaliser le don
-                      </a>
-                    </Button>
-                  </form>
+              <div className="mt-8 rounded-2xl bg-ink/60 p-6">
+                <div className="eco-title text-6xl text-gold sm:text-7xl">
+                  <AnimatedNumber value={value} />
                 </div>
-
-                {/* Sidebar info */}
-                <div className="space-y-8">
-                  {/* Security */}
-                  <Card className="bg-white">
-                    <CardHeader>
-                      <CardTitle className="flex items-center space-x-3">
-                        <Lock className="w-6 h-6 text-green-600" />
-                        <span>Paiement Sécurisé</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
-                        <li className="flex items-center space-x-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span>Cryptage SSL 256 bits</span>
-                        </li>
-                        <li className="flex items-center space-x-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span>Données protégées</span>
-                        </li>
-                        <li className="flex items-center space-x-2">
-                          <CheckCircle className="w-4 h-4 text-green-600" />
-                          <span>Reçu fiscal automatique</span>
-                        </li>
-                      </ul>
-                    </CardContent>
-                  </Card>
-
-                  {/* Tax benefits */}
-                  <Card className="bg-primary text-primary-foreground">
-                    <CardHeader>
-                      <CardTitle className="flex items-center space-x-3">
-                        <FileText className="w-6 h-6 text-accent" />
-                        <span>Avantage Fiscal</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-primary-foreground/90 mb-4">
-                        Votre don à Kemeted & Association est déductible fiscalement.
-                      </p>
-                      <div className="bg-white/10 rounded-lg p-4">
-                        <div className="text-2xl font-bold text-accent mb-2">66%</div>
-                        <div className="text-sm text-primary-foreground/80">
-                          de réduction d'impôt sur le revenu dans la limite de 20% du revenu imposable
-                        </div>
-                      </div>
-                      <p className="text-sm text-primary-foreground/80 mt-4">
-                        Exemple : un don de 100€ ne vous coûte réellement que 34€
-                      </p>
-                    </CardContent>
-                  </Card>
-
-                  {/* Fund usage */}
-                  <Card className="bg-white">
-                    <CardHeader>
-                      <CardTitle className="flex items-center space-x-3">
-                        <TrendingUp className="w-6 h-6 text-accent" />
-                        <span>Utilisation des Fonds</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-4">
-                        {usageBreakdown.map((item, index) => (
-                          <div key={index}>
-                            <div className="flex justify-between items-center mb-2">
-                              <span className="text-sm font-medium">{item.category}</span>
-                              <span className="text-sm text-muted-foreground">{item.percentage}%</span>
-                            </div>
-                            <div className="w-full bg-gray-200 rounded-full h-2">
-                              <div 
-                                className={`h-2 rounded-full ${item.color}`}
-                                style={{ width: `${item.percentage}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-sm text-muted-foreground mt-4">
-                        Nous nous engageons à une transparence totale sur l'utilisation de vos dons.
-                      </p>
-                    </CardContent>
-                  </Card>
-
-                  {/* Other ways to help */}
-                  <Card className="bg-gradient-card">
-                    <CardHeader>
-                      <CardTitle className="flex items-center space-x-3">
-                        <Gift className="w-6 h-6 text-accent" />
-                        <span>Autres Façons d'Aider</span>
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="flex items-start space-x-3">
-                        <Users className="w-5 h-5 text-accent mt-0.5" />
-                        <div>
-                          <h4 className="font-semibold">Bénévolat</h4>
-                          <p className="text-sm text-muted-foreground">Donnez de votre temps</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <Target className="w-5 h-5 text-accent mt-0.5" />
-                        <div>
-                          <h4 className="font-semibold">Parrainage</h4>
-                          <p className="text-sm text-muted-foreground">Soutenez un projet spécifique</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start space-x-3">
-                        <TrendingUp className="w-5 h-5 text-accent mt-0.5" />
-                        <div>
-                          <h4 className="font-semibold">Partenariat</h4>
-                          <p className="text-sm text-muted-foreground">Collaboration entreprise</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={impact}
+                    className="mt-3 min-h-[3rem] text-cream/80"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    Pour financer {impact}.
+                  </motion.p>
+                </AnimatePresence>
+                <div className="mt-4 flex items-baseline justify-between border-t border-cream/10 pt-4 text-sm">
+                  <span className="text-cream/60">Coût réel après réduction d'impôt (66 %)</span>
+                  <span className="font-grotesk text-lg font-semibold text-cream">
+                    <AnimatedNumber value={value * 0.34} />
+                  </span>
                 </div>
               </div>
+
+              <a
+                href={LIENS.stripeDon}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="eco-btn-gold mt-6 w-full !py-4 text-base"
+              >
+                Donner {value > 0 ? `${value} €` : ""} <ArrowUpRight className="h-5 w-5" />
+              </a>
+              <p className="mt-3 flex items-center justify-center gap-2 text-xs text-cream/50">
+                <Lock className="h-3.5 w-3.5" /> Paiement sécurisé par Stripe, vous y confirmez le montant.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Utilisation des fonds */}
+        <section className="px-5 py-24 sm:px-10">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
+            <div>
+              <div className="eco-kicker mb-4">Transparence</div>
+              <h2 className="eco-title text-5xl sm:text-6xl">Où va votre argent.</h2>
+              <p className="mt-6 max-w-md text-cream/65">
+                La réduction d'impôt s'applique dans la limite de 20 % du revenu imposable. Un reçu fiscal vous est
+                adressé pour chaque don.
+              </p>
             </div>
+            <div className="space-y-6">
+              {USAGE.map((u, i) => (
+                <div key={u.label}>
+                  <div className="mb-2 flex justify-between text-sm">
+                    <span>{u.label}</span>
+                    <span className="font-grotesk text-cream/60">{u.pct} %</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-cream/10">
+                    <motion.div
+                      className="h-full rounded-full"
+                      style={{ background: u.color }}
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${u.pct}%` }}
+                      viewport={{ once: true, amount: 0.8 }}
+                      transition={{ delay: i * 0.12, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Ils ont donné */}
+        {SOUTIENS.length > 0 && (
+          <section className="px-5 py-20 sm:px-10">
+            <div className="mx-auto max-w-6xl">
+              <div className="mb-8 flex items-end justify-between gap-4">
+                <h2 className="eco-title text-4xl sm:text-5xl">Ils ont déjà donné</h2>
+                <TLink to="/avis" className="hidden items-center gap-2 text-sm text-gold hover:underline sm:flex">
+                  Tous les soutiens <ArrowRight className="h-4 w-4" />
+                </TLink>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {SOUTIENS.map((s, i) => (
+                  <motion.div
+                    key={i}
+                    className="eco-card flex items-center gap-4 py-3 pl-3 pr-5"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.08 }}
+                  >
+                    <img src={s.image} alt="" className="h-12 w-12 rounded-lg object-cover" />
+                    <div>
+                      <div className="font-semibold">
+                        {s.prenom} <span className="text-gold">{s.montant} €</span>
+                      </div>
+                      <div className="text-xs text-cream/55">pour {s.objet}</div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Autres façons d'aider */}
+        <section className="px-5 pb-28 pt-10 sm:px-10">
+          <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+            {[
+              { icon: Users, t: "Bénévolat", d: "Donnez de votre temps et de vos compétences." },
+              { icon: HandHelping, t: "Parrainage", d: "Soutenez un projet ou une œuvre en particulier." },
+              { icon: Handshake, t: "Partenariat", d: "Entreprises et institutions : construisons ensemble." },
+            ].map((x, i) => (
+              <motion.div
+                key={x.t}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <TLink to="/contact" className="eco-card group block h-full p-7 transition-colors hover:border-gold/40">
+                  <x.icon className="mb-5 h-7 w-7 text-gold" />
+                  <div className="font-serif text-2xl font-semibold">{x.t}</div>
+                  <p className="mt-2 text-cream/65">{x.d}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm text-gold">
+                    Nous écrire <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </TLink>
+              </motion.div>
+            ))}
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );
-};
-
-export default Don;
+}

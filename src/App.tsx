@@ -18,6 +18,12 @@ import ArtworkPage from "./pages/ArtworkPage";
 import Don from "./pages/Don";
 import NotFound from "./pages/NotFound";
 import BusinessPlan from "./pages/BusinessPlan";
+import Saveur from "./pages/eco/Saveur";
+import Nexus from "./pages/eco/Nexus";
+import Museum from "./pages/eco/Museum";
+import PolePage from "./pages/eco/PolePage";
+import Avis from "./pages/eco/Avis";
+import { TransitionProvider } from "./eco/transition";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +47,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <TransitionProvider>
         <ScrollToTop />
         <SEOUpdater />
         <Routes>
@@ -55,9 +62,15 @@ const App = () => (
           <Route path="/artwork/:artistId/:artworkId" element={<ArtworkPage />} />
           <Route path="/don" element={<Don />} />
           <Route path="/business-plan" element={<BusinessPlan />} />
+          <Route path="/saveur" element={<Saveur />} />
+          <Route path="/nexus" element={<Nexus />} />
+          <Route path="/museum" element={<Museum />} />
+          <Route path="/pole/:slug" element={<PolePage />} />
+          <Route path="/avis" element={<Avis />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </TransitionProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

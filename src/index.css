@@ -297,3 +297,80 @@
     background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  Écosystème Kemeted : thème sombre, or et crème                     */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .eco {
+    @apply bg-ink text-cream font-body antialiased;
+  }
+  .eco ::selection {
+    background: rgba(212, 175, 55, 0.35);
+  }
+  .eco-kicker {
+    @apply font-grotesk text-[11px] sm:text-xs uppercase tracking-[0.32em] text-gold;
+  }
+  .eco-title {
+    @apply font-serif font-semibold leading-[0.95] tracking-[-0.01em];
+  }
+  .eco-gold-text {
+    background: linear-gradient(100deg, #9c7c1c 0%, #e8cf7a 35%, #d4af37 55%, #f6e7b0 75%, #9c7c1c 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: eco-sheen 7s ease-in-out infinite;
+  }
+  .eco-btn {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-grotesk text-sm font-semibold tracking-wide transition-all duration-300 active:scale-[0.98];
+  }
+  .eco-btn-gold {
+    @apply eco-btn bg-gold text-ink hover:bg-gold-soft;
+    box-shadow: 0 10px 40px -10px rgba(212, 175, 55, 0.55);
+  }
+  .eco-btn-ghost {
+    @apply eco-btn border border-cream/25 text-cream hover:border-gold/70 hover:text-gold backdrop-blur-sm;
+  }
+  .eco-card {
+    @apply rounded-2xl border border-cream/10 bg-white/[0.03] backdrop-blur-md;
+  }
+  .eco-grain::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+@keyframes eco-sheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes eco-spin-earth {
+  from { background-position-x: 0; }
+  to { background-position-x: calc(var(--globe-size) * -2); }
+}
+@keyframes eco-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+@keyframes eco-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes fadeOutLabel {
+  0% { opacity: 1; transform: translateX(0) scale(1); }
+  70% { opacity: 1; transform: translateX(0) scale(1); }
+  100% { opacity: 0; transform: translateX(0.5rem) scale(0.95); }
+}
+.animate-fadeOut {
+  animation: fadeOutLabel 2.4s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-gold-text { animation: none; }
+}

@@ -1,304 +1,244 @@
+import { motion } from "framer-motion";
+import { ArrowDown, ArrowRight, ArrowUpRight, Heart, MessageCircle } from "lucide-react";
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-import { 
-  ArrowRight, 
-  Heart, 
-  ChefHat, 
-  Users, 
-  Palette, 
-  Lock, 
-  Cpu,
-  Handshake,
-  Lightbulb,
-  Target,
-  BookOpen,
-  Rocket,
-  Globe,
-  Quote
-} from "lucide-react";
+import { ScrollGlobe, type ScrollGlobeSection } from "@/components/ui/landing-page";
+import { TLink } from "@/eco/transition";
+import { LIENS, POLES } from "@/eco/ecosystem";
+
+const MARQUEE = ["Saveur", "Nexus", "Museum", "Culture", "Femme", "Éducation", "Prison", "Solidarité", "Afrique", "Europe"];
 
 const Index = () => {
-  const poles = [
+  const sections: ScrollGlobeSection[] = [
     {
-      icon: ChefHat,
-      title: "KEMETED SAVEUR",
-      subtitle: "Agroalimentaire & Gastronomie",
-      description: "Développement agroalimentaire, circuits courts, transformation et valorisation des produits africains. Lutte contre le gaspillage et autonomie économique.",
-      color: "bg-ocre",
-      accent: "border-ocre",
+      id: "accueil",
+      badge: "Accueil",
+      title: <span className="eco-gold-text">Kemeted</span>,
+      subtitle: "L'alliance des cultures, la puissance du lien.",
+      description: (
+        <p>
+          Une association, tout un écosystème. De la saveur au numérique, de l'art à la réinsertion, nous relions
+          l'Afrique et l'Europe par des projets concrets, et nous construisons nous-mêmes les outils qui les font
+          vivre.
+        </p>
+      ),
+      children: (
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <a href="#saveur" className="eco-btn-gold">
+            Explorer l'écosystème <ArrowDown className="h-4 w-4" />
+          </a>
+          <TLink to="/don" className="eco-btn-ghost">
+            <Heart className="h-4 w-4" /> Faire un don
+          </TLink>
+        </div>
+      ),
     },
     {
-      icon: Users,
-      title: "KEMETED FEMME",
-      subtitle: "Accompagnement Économique",
-      description: "Accompagnement économique et social des femmes : formation, artisanat, recyclage, micro-entrepreneuriat, alphabétisation, coopératives.",
-      color: "bg-emerald",
-      accent: "border-emerald",
+      id: "saveur",
+      badge: "Saveur",
+      title: "Kemeted Saveur",
+      subtitle: "La saveur d'Afrique en bouteille.",
+      description: (
+        <p>
+          Bouye, ditakh, bissap : des fruits d'Afrique transformés en jus naturels. Chaque bouteille fait vivre une
+          filière et finance l'association.
+        </p>
+      ),
+      children: (
+        <div>
+          <div className="group mb-9 flex h-44 items-end sm:h-56">
+            {[
+              { src: "/eco/saveur/bouye.webp", r: -8, x: 0 },
+              { src: "/eco/saveur/ditakh.webp", r: 0, x: -24 },
+              { src: "/eco/saveur/bissap.webp", r: 8, x: -48 },
+            ].map((b, i) => (
+              <motion.img
+                key={b.src}
+                src={b.src}
+                alt=""
+                className="h-full w-28 rounded-2xl object-cover shadow-2xl ring-1 ring-cream/10 transition-transform duration-500 sm:w-36"
+                style={{ rotate: b.r, x: b.x, zIndex: i }}
+                whileHover={{ y: -14, rotate: 0, scale: 1.05, zIndex: 10 }}
+              />
+            ))}
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <TLink to="/saveur" kind="saveur" className="eco-btn-gold">
+              Découvrir Kemeted Saveur <ArrowRight className="h-4 w-4" />
+            </TLink>
+            <TLink to={LIENS.saveur} kind="saveur" className="eco-btn-ghost">
+              La boutique <ArrowUpRight className="h-4 w-4" />
+            </TLink>
+          </div>
+        </div>
+      ),
     },
     {
-      icon: Palette,
-      title: "KEMETED CULTURE",
-      subtitle: "Art & Créativité",
-      description: "Promotion des artistes, artisans, stylistes, musiciens : expositions, événements, marketplace, ateliers créatifs, tombola artistique.",
-      color: "bg-terracotta",
-      accent: "border-terracotta",
+      id: "nexus",
+      badge: "Nexus",
+      align: "right",
+      title: "Kemeted Nexus",
+      subtitle: "Le numérique pour tous.",
+      description: (
+        <p>
+          Intelligence artificielle, no-code, portfolio en ligne : un programme d'inclusion numérique à Besançon pour
+          celles et ceux qui sont éloignés de l'emploi. Et la preuve par l'exemple : chaque site de l'écosystème
+          Kemeted est conçu et développé par nos soins.
+        </p>
+      ),
+      children: (
+        <div className="flex flex-col items-end gap-6">
+          <div className="flex flex-wrap justify-end gap-2 font-grotesk text-xs">
+            {["IA", "No-code", "Portfolio", "Accompagnement TPE"].map((t) => (
+              <span key={t} className="rounded-full border border-[#4aa8ff]/40 bg-[#4aa8ff]/10 px-3 py-1.5 text-[#9fd0ff]">
+                {t}
+              </span>
+            ))}
+          </div>
+          <TLink to="/nexus" kind="nexus" className="eco-btn-gold">
+            Entrer dans Nexus <ArrowRight className="h-4 w-4" />
+          </TLink>
+        </div>
+      ),
     },
     {
-      icon: Lock,
-      title: "KEMETED PRISON",
-      subtitle: "Réinsertion & Formation",
-      description: "Programme d'insertion et de formation pour personnes incarcérées : artisanat, agriculture, transformation, couture, numérique.",
-      color: "bg-emerald/80",
-      accent: "border-emerald",
+      id: "museum",
+      badge: "Museum",
+      title: "Kemeted Museum",
+      subtitle: "Gardien des arts et des mémoires vivantes.",
+      description: (
+        <p>
+          Masques, peintures, sculptures et photographies, avec leurs histoires et leurs artistes. Chaque œuvre peut
+          être soutenue, et chaque don leur revient.
+        </p>
+      ),
+      children: (
+        <div>
+          <div className="mb-9 flex gap-3">
+            {["danse-du-ciel.webp", "masque_africain.jpg", "laila_mains.jpg", "alachadio_scene1.jpg"].map((f, i) => (
+              <motion.div
+                key={f}
+                className="aspect-[3/4] w-20 overflow-hidden rounded-lg border-[3px] border-[#f1e6cd] shadow-xl sm:w-24"
+                initial={{ opacity: 0, y: 30, rotate: 0 }}
+                whileInView={{ opacity: 1, y: 0, rotate: [-3, 2, -2, 3][i] }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 * i, duration: 0.7 }}
+              >
+                <img src={`/eco/museum/${f}`} alt="" className="h-full w-full object-cover" />
+              </motion.div>
+            ))}
+          </div>
+          <TLink to="/museum" kind="museum" className="eco-btn-gold">
+            Entrer au musée <ArrowRight className="h-4 w-4" />
+          </TLink>
+        </div>
+      ),
     },
     {
-      icon: Cpu,
-      title: "KEMETED TECH",
-      subtitle: "Innovation & Numérique",
-      description: "Transformation numérique, IA, cybersécurité, outils pour artisans et artistes, solutions technologiques pour la diaspora.",
-      color: "bg-primary",
-      accent: "border-accent",
+      id: "poles",
+      badge: "Pôles",
+      align: "center",
+      title: "Nos pôles d'action",
+      description: <p>Quatre terrains, une même conviction : l'autonomie se construit ensemble.</p>,
+      children: (
+        <div className="grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-2">
+          {POLES.map((p, i) => (
+            <motion.div
+              key={p.slug}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.08 * i, duration: 0.6 }}
+            >
+              <TLink
+                to={`/pole/${p.slug}`}
+                kind="pole"
+                color={p.couleur}
+                className="eco-card group relative flex h-full flex-col overflow-hidden p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cream/25"
+              >
+                <span
+                  className="absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-20 blur-2xl transition-opacity duration-500 group-hover:opacity-50"
+                  style={{ background: p.couleur }}
+                />
+                <span className="mb-4 h-1 w-10 rounded-full" style={{ background: p.couleur }} />
+                <span className="font-serif text-3xl font-semibold">{p.nom}</span>
+                <span className="mt-1 font-grotesk text-xs uppercase tracking-[0.2em] text-cream/50">{p.accroche}</span>
+                <span className="mt-4 line-clamp-2 text-sm text-cream/65">{p.intro}</span>
+                <ArrowUpRight className="absolute right-5 top-5 h-5 w-5 text-cream/30 transition-all group-hover:rotate-45 group-hover:text-gold" />
+              </TLink>
+            </motion.div>
+          ))}
+        </div>
+      ),
     },
-  ];
-
-  const values = [
-    { icon: Handshake, title: "Unité", description: "Rassembler les forces" },
-    { icon: Lightbulb, title: "Créativité", description: "Inventer l'avenir" },
-    { icon: Heart, title: "Solidarité", description: "Soutenir les vulnérables" },
-    { icon: Target, title: "Autonomie", description: "Devenir indépendant" },
-    { icon: Rocket, title: "Innovation", description: "Technologie comme moteur" },
-    { icon: BookOpen, title: "Transmission", description: "Éduquer et former" },
-  ];
-
-  const testimonials = [
     {
-      quote: "Grâce à Kemeted Culture, j'ai pu exposer mes œuvres à Besançon et développer ma clientèle européenne. Un accompagnement exceptionnel !",
-      author: "Aminata D.",
-      role: "Artiste peintre, Dakar"
-    },
-    {
-      quote: "Le programme Kemeted Femme m'a permis de lancer ma coopérative de couture. Aujourd'hui, nous employons 12 femmes dans notre village.",
-      author: "Fatou S.",
-      role: "Entrepreneure, Sénégal"
-    },
-    {
-      quote: "Kemeted Tech nous a aidés à digitaliser notre commerce. Nos ventes ont triplé en 6 mois grâce à la marketplace.",
-      author: "Moussa K.",
-      role: "Artisan, France"
+      id: "soutenir",
+      badge: "Soutenir",
+      align: "center",
+      title: (
+        <>
+          Faites partie <span className="eco-gold-text italic">du lien</span>
+        </>
+      ),
+      description: (
+        <p>
+          Un don, un avis, un partage : chaque geste compte et nous aide à faire grandir l'écosystème. Les dons à
+          l'association ouvrent droit à une réduction d'impôt.
+        </p>
+      ),
+      children: (
+        <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <TLink to="/don" className="eco-btn-gold">
+            <Heart className="h-4 w-4" /> Faire un don
+          </TLink>
+          <TLink to="/avis" className="eco-btn-ghost">
+            <MessageCircle className="h-4 w-4" /> Lire et laisser un avis
+          </TLink>
+          <TLink to="/contact" className="eco-btn-ghost">
+            Devenir partenaire
+          </TLink>
+        </div>
+      ),
     },
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="eco eco-grain min-h-screen">
       <Header />
-      
-      <main>
-        <Hero />
-        
-        {/* Stats section with count-up effect */}
-        <section className="py-16 bg-primary text-primary-foreground">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              <div className="animate-count-up" style={{ animationDelay: "0.1s" }}>
-                <div className="text-4xl md:text-5xl font-bold text-accent mb-2">5</div>
-                <div className="text-primary-foreground/80">Pôles stratégiques</div>
-              </div>
-              <div className="animate-count-up" style={{ animationDelay: "0.2s" }}>
-                <div className="text-4xl md:text-5xl font-bold text-accent mb-2">200+</div>
-                <div className="text-primary-foreground/80">Artistes accompagnés</div>
-              </div>
-              <div className="animate-count-up" style={{ animationDelay: "0.3s" }}>
-                <div className="text-4xl md:text-5xl font-bold text-accent mb-2">2</div>
-                <div className="text-primary-foreground/80">Pays actifs</div>
-              </div>
-              <div className="animate-count-up" style={{ animationDelay: "0.4s" }}>
-                <div className="text-4xl md:text-5xl font-bold text-accent mb-2">100%</div>
-                <div className="text-primary-foreground/80">Impact solidaire</div>
-              </div>
-            </div>
+      {/* Fond étoilé discret */}
+      <div
+        className="pointer-events-none fixed inset-0"
+        style={{
+          background:
+            "radial-gradient(1200px 600px at 80% 10%, rgba(74,168,255,0.08), transparent 60%), radial-gradient(900px 500px at 10% 90%, rgba(212,175,55,0.07), transparent 60%)",
+        }}
+      />
+      <main className="relative">
+        <ScrollGlobe
+          sections={sections}
+          globeConfig={{
+            positions: [
+              { top: "54%", left: "72%", scale: 1.55 },
+              { top: "30%", left: "80%", scale: 0.85 },
+              { top: "52%", left: "22%", scale: 1.25 },
+              { top: "68%", left: "86%", scale: 1.7, opacity: 0.9 },
+              { top: "82%", left: "6%", scale: 0.75, opacity: 0.5 },
+              { top: "50%", left: "50%", scale: 2.6, opacity: 0.22 },
+            ],
+          }}
+        />
+        {/* Bandeau défilant des branches */}
+        <div className="relative z-20 overflow-hidden border-y border-cream/10 bg-ink/60 py-5 backdrop-blur">
+          <div className="flex w-max" style={{ animation: "eco-marquee 40s linear infinite" }}>
+            {[...MARQUEE, ...MARQUEE].map((m, i) => (
+              <span key={i} className="mx-8 flex items-center gap-8 font-serif text-3xl italic text-cream/40 sm:text-4xl">
+                {m}
+                <img src="/eco/corbeau-noir.png" alt="" className="h-6 w-auto opacity-60 invert" />
+              </span>
+            ))}
           </div>
-        </section>
-
-        {/* 5 Strategic Poles Section */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">
-                Nos 5 Pôles Stratégiques
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-                Une approche globale et interconnectée pour le développement économique, 
-                social et culturel des communautés africaines et diasporiques
-              </p>
-            </div>
-
-            <div className="space-y-8">
-              {poles.map((pole, index) => {
-                const Icon = pole.icon;
-                const isEven = index % 2 === 0;
-                return (
-                  <div
-                    key={index}
-                    className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 items-center bg-card rounded-2xl p-8 shadow-card hover:shadow-hover transition-luxury border-l-4 ${pole.accent}`}
-                  >
-                    <div className={`w-20 h-20 ${pole.color} rounded-2xl flex items-center justify-center flex-shrink-0`}>
-                      <Icon className="w-10 h-10 text-primary-foreground" />
-                    </div>
-                    
-                    <div className="flex-1 text-center lg:text-left">
-                      <div className="flex flex-col lg:flex-row lg:items-center gap-2 mb-3">
-                        <h3 className="text-2xl font-bold text-primary">{pole.title}</h3>
-                        <span className="text-accent font-medium">— {pole.subtitle}</span>
-                      </div>
-                      <p className="text-muted-foreground leading-relaxed mb-4">
-                        {pole.description}
-                      </p>
-                      <Button asChild variant="outline" size="sm">
-                        <Link to="/actions">
-                          En savoir plus
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Vision Panafricaine */}
-        <section className="py-20 gradient-hero text-primary-foreground relative overflow-hidden">
-          <div className="absolute inset-0 african-pattern opacity-20" />
-          <div className="container mx-auto px-4 lg:px-8 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              <Globe className="w-16 h-16 text-accent mx-auto mb-8" />
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 font-display">
-                Une Nouvelle Dynamique <span className="text-gradient-gold">Panafricaine</span>
-              </h2>
-              <p className="text-xl text-primary-foreground/85 leading-relaxed mb-8">
-                Kemeted & Association crée des passerelles entre innovation et traditions africaines, 
-                entre Europe et Afrique, entre culture et technologie. Notre mission : élever, former, 
-                équiper et connecter les communautés pour qu'elles deviennent autonomes et actrices 
-                de leur propre réussite.
-              </p>
-              <Button asChild variant="hero" size="xl">
-                <Link to="/about">
-                  Notre Histoire
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Values Section - 6 pillars */}
-        <section className="py-20 bg-secondary/30">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">
-                Nos Valeurs
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Six piliers fondamentaux qui guident notre action quotidienne
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-              {values.map((value, index) => {
-                const Icon = value.icon;
-                return (
-                  <div
-                    key={index}
-                    className="text-center p-6 bg-card rounded-xl shadow-card hover:shadow-hover transition-luxury group"
-                  >
-                    <div className="w-14 h-14 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-smooth">
-                      <Icon className="w-7 h-7 text-primary-foreground" />
-                    </div>
-                    <h3 className="font-bold text-primary mb-2">{value.title}</h3>
-                    <p className="text-sm text-muted-foreground">{value.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="py-20 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">
-                Témoignages
-              </h2>
-              <p className="text-xl text-muted-foreground">
-                Ils ont fait confiance à Kemeted
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {testimonials.map((testimonial, index) => (
-                <div
-                  key={index}
-                  className="bg-card rounded-xl p-8 shadow-card hover:shadow-hover transition-luxury relative"
-                >
-                  <Quote className="w-10 h-10 text-accent/30 absolute top-6 right-6" />
-                  <p className="text-muted-foreground leading-relaxed mb-6 italic">
-                    "{testimonial.quote}"
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 gradient-accent rounded-full flex items-center justify-center">
-                      <Users className="w-6 h-6 text-primary-foreground" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-primary">{testimonial.author}</div>
-                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-20 bg-accent relative overflow-hidden">
-          <div className="absolute inset-0 african-pattern opacity-10" />
-          <div className="container mx-auto px-4 lg:px-8 text-center relative z-10">
-            <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6 font-display">
-              Rejoignez l'Écosystème Kemeted
-            </h2>
-            <p className="text-xl text-primary/80 max-w-3xl mx-auto mb-12">
-              Artistes, artisans, entrepreneurs, partenaires, institutions : ensemble, 
-              construisons un avenir durable, moderne et solidaire.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Button asChild size="xl" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <a href="https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201" target="_blank" rel="noopener noreferrer">
-                  <Heart className="w-5 h-5" />
-                  Faire un Don
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="xl" className="border-primary text-primary hover:bg-primary/10">
-                <Link to="/contact">
-                  Devenir Partenaire
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="xl" className="border-primary text-primary hover:bg-primary/10">
-                <Link to="/contact">
-                  Nous Contacter
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </section>
+        </div>
       </main>
-
       <Footer />
     </div>
   );

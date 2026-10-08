@@ -102,5 +102,29 @@ export const pageSEOData: Record<string, SEOData> = {
     description: 'Soutenez Kemeted & Association par un don. Votre contribution finance nos projets de solidarité, d\'éducation et de valorisation culturelle.',
     keywords: 'faire un don, soutenir association, don humanitaire, financer projets, contribution solidaire',
     canonical: 'https://kemeted-association.org/don'
-  }
+  },
+  '/saveur': {
+    title: 'Kemeted Saveur, la saveur d\'Afrique en bouteille | Kemeted & Association',
+    description: 'Jus de bouye, de ditakh et de bissap : des fruits d\'Afrique transformés en boissons naturelles. Chaque bouteille soutient l\'association.',
+    canonical: 'https://kemeted-association.org/saveur'
+  },
+  '/nexus': {
+    title: 'Kemeted Nexus, le numérique pour tous | Kemeted & Association',
+    description: 'Programme d\'inclusion numérique à Besançon : intelligence artificielle, no-code et portfolio en ligne pour les personnes éloignées de l\'emploi.',
+    canonical: 'https://kemeted-association.org/nexus'
+  },
+  '/museum': {
+    title: 'Kemeted Museum, gardien des arts et des mémoires vivantes | Kemeted & Association',
+    description: 'Masques, peintures, sculptures et photographies, leurs histoires et leurs artistes. Entrez dans le Kemeted Museum.',
+    canonical: 'https://kemeted-association.org/museum'
+  },
+  '/avis': {
+    title: 'Avis et soutiens | Kemeted & Association',
+    description: 'Les soutiens de Kemeted & Association et leurs avis. Laissez le vôtre.',
+    canonical: 'https://kemeted-association.org/avis'
+  },
+  '/pole/culture': { title: 'Kemeted Culture, art et créativité | Kemeted & Association', description: 'Expositions, événements, marketplace et ateliers créatifs pour les artistes d\'Afrique et de la diaspora.', canonical: 'https://kemeted-association.org/pole/culture' },
+  '/pole/femme': { title: 'Kemeted Femme, accompagnement économique | Kemeted & Association', description: 'Formation, artisanat, micro-entrepreneuriat, alphabétisation et coopératives pour l\'autonomie des femmes.', canonical: 'https://kemeted-association.org/pole/femme' },
+  '/pole/education': { title: 'Kemeted Éducation, transmettre et former | Kemeted & Association', description: 'Ateliers éducatifs, formations, mentorat et échanges entre l\'Afrique et l\'Europe.', canonical: 'https://kemeted-association.org/pole/education' },
+  '/pole/reinsertion': { title: 'Kemeted Prison, réinsertion et formation | Kemeted & Association', description: 'Un programme d\'insertion et de formation pour les personnes incarcérées : artisanat, agriculture, couture, numérique.', canonical: 'https://kemeted-association.org/pole/reinsertion' }
 };
