@@ -17,10 +17,11 @@ import {
 
 const About = () => {
   const timeline = [
-    { year: "2023", event: "Création de Kemeted & Association à Besançon", status: "completed" },
-    { year: "2024", event: "Lancement Kemeted Saveur et Kemeted Femme", status: "completed" },
-    { year: "2024", event: "Extension au Sénégal", status: "completed" },
-    { year: "2025", event: "Déploiement des 5 pôles stratégiques", status: "current" },
+    { year: "Mai 2025", event: "Assemblée générale constitutive à Besançon", status: "completed" },
+    { year: "Juin 2025", event: "Déclaration en préfecture le 14 juin, publication au Journal officiel le 24 juin", status: "completed" },
+    { year: "2026", event: "Lancement en ligne de Kemeted Saveur, nos jus naturels", status: "completed" },
+    { year: "Sept. 2026", event: "Installation dans nos bureaux du iOiO, 3 rue Granvelle", status: "completed" },
+    { year: "Oct. 2026", event: "Kemeted Museum et registre numérique des œuvres", status: "current" },
     { year: "2030", event: "Plateforme panafricaine reconnue", status: "future" },
   ];
 
@@ -134,9 +135,9 @@ const About = () => {
                       <MapPin className="w-6 h-6 text-primary-foreground" />
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-primary mb-2">Siège Social</h3>
+                      <h3 className="text-xl font-semibold text-primary mb-2">Nos bureaux</h3>
                       <p className="text-muted-foreground">
-                        <strong>4 rue Xavier Marmier, Besançon, France</strong><br />
+                        <strong>Le iOiO, 3 rue Granvelle, 25000 Besançon</strong><br />
                         Avec une présence active au <strong>Sénégal, Dakar</strong>
                       </p>
                     </div>
@@ -247,7 +248,7 @@ const About = () => {
                     <MapPin className="w-7 h-7 text-primary-foreground" />
                   </div>
                   <h3 className="font-semibold text-primary mb-2">Adresse</h3>
-                  <p className="text-muted-foreground">4 rue Xavier Marmier<br />Besançon, France</p>
+                  <p className="text-muted-foreground">Le iOiO, 3 rue Granvelle<br />25000 Besançon</p>
                 </div>
 
                 <div className="text-center p-6 bg-card rounded-xl shadow-card">

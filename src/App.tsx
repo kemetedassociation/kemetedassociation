@@ -23,6 +23,9 @@ import Nexus from "./pages/eco/Nexus";
 import Museum from "./pages/eco/Museum";
 import PolePage from "./pages/eco/PolePage";
 import Avis from "./pages/eco/Avis";
+import Realisations from "./pages/eco/Realisations";
+import Blog from "./pages/eco/Blog";
+import ArticleBlog from "./pages/eco/ArticleBlog";
 import { TransitionProvider } from "./eco/transition";
 
 const queryClient = new QueryClient();
@@ -67,6 +70,9 @@ const App = () => (
           <Route path="/museum" element={<Museum />} />
           <Route path="/pole/:slug" element={<PolePage />} />
           <Route path="/avis" element={<Avis />} />
+          <Route path="/realisations" element={<Realisations />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<ArticleBlog />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

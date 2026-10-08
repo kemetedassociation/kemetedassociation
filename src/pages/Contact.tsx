@@ -68,9 +68,9 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Adresse",
-      value: "4 rue Xavier Marmier",
-      link: "#",
-      description: "Siège social de l'association"
+      value: "Le iOiO, 3 rue Granvelle",
+      link: "https://www.google.com/maps/search/?api=1&query=3+rue+Granvelle+25000+Besan%C3%A7on",
+      description: "25000 Besançon, bureaux de l'association"
     },
     {
       icon: Clock,
@@ -341,17 +341,18 @@ const Contact = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="aspect-video bg-gradient-card rounded-lg flex items-center justify-center">
-                      <div className="text-center">
-                        <MapPin className="w-12 h-12 text-accent mx-auto mb-3" />
-                        <p className="text-muted-foreground">
-                          4 rue Xavier Marmier
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          Carte interactive bientôt disponible
-                        </p>
-                      </div>
+                    <div className="aspect-video overflow-hidden rounded-lg">
+                      <iframe
+                        title="Kemeted & Association, Le iOiO, 3 rue Granvelle, Besançon"
+                        src="https://www.google.com/maps?q=3%20rue%20Granvelle%2C%2025000%20Besan%C3%A7on&output=embed"
+                        className="h-full w-full border-0"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                      />
                     </div>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      Le iOiO, 3 rue Granvelle, 25000 Besançon
+                    </p>
                   </CardContent>
                 </Card>
               </div>

@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 
 const NAV = [
   { name: "À propos", href: "/about" },
-  { name: "Projets", href: "/projects" },
-  { name: "Avis", href: "/avis" },
+  { name: "Réalisations", href: "/realisations" },
+  { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -232,7 +232,7 @@ const Header = () => {
                 ))}
               </div>
               <div className="mt-8 space-y-1 border-t border-ink/10 pt-6">
-                {[{ name: "Accueil", href: "/" }, ...NAV, { name: "Boutique", href: "/boutique" }].map((item, i) => (
+                {[{ name: "Accueil", href: "/" }, ...NAV, { name: "Projets", href: "/projects" }, { name: "Avis", href: "/avis" }, { name: "Boutique", href: "/boutique" }].map((item, i) => (
                   <motion.div
                     key={item.href}
                     initial={{ opacity: 0, x: -16 }}

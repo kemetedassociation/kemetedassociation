@@ -87,7 +87,7 @@ export const pageSEOData: Record<string, SEOData> = {
   },
   '/contact': {
     title: 'Contact - Kemeted & Association | Nous Contacter',
-    description: 'Contactez Kemeted & Association : 4 rue Xavier Marmier, kemeted.association@gmail.com, 07 58 71 52 76. Rejoignez notre mission solidaire.',
+    description: 'Contactez Kemeted & Association : Le iOiO, 3 rue Granvelle, 25000 Besançon, kemeted.association@gmail.com, 07 58 71 52 76. Rejoignez notre mission solidaire.',
     keywords: 'contact kemeted, adresse association, téléphone kemeted, email association humanitaire',
     canonical: 'https://kemeted-association.org/contact'
   },
@@ -126,5 +126,7 @@ export const pageSEOData: Record<string, SEOData> = {
   '/pole/culture': { title: 'Kemeted Culture, art et créativité | Kemeted & Association', description: 'Expositions, événements, marketplace et ateliers créatifs pour les artistes d\'Afrique et de la diaspora.', canonical: 'https://kemeted-association.org/pole/culture' },
   '/pole/femme': { title: 'Kemeted Femme, accompagnement économique | Kemeted & Association', description: 'Formation, artisanat, micro-entrepreneuriat, alphabétisation et coopératives pour l\'autonomie des femmes.', canonical: 'https://kemeted-association.org/pole/femme' },
   '/pole/education': { title: 'Kemeted Éducation, transmettre et former | Kemeted & Association', description: 'Ateliers éducatifs, formations, mentorat et échanges entre l\'Afrique et l\'Europe.', canonical: 'https://kemeted-association.org/pole/education' },
-  '/pole/reinsertion': { title: 'Kemeted Prison, réinsertion et formation | Kemeted & Association', description: 'Un programme d\'insertion et de formation pour les personnes incarcérées : artisanat, agriculture, couture, numérique.', canonical: 'https://kemeted-association.org/pole/reinsertion' }
+  '/pole/reinsertion': { title: 'Kemeted Prison, réinsertion et formation | Kemeted & Association', description: 'Un programme d\'insertion et de formation pour les personnes incarcérées : artisanat, agriculture, couture, numérique.', canonical: 'https://kemeted-association.org/pole/reinsertion' },
+  '/realisations': { title: 'Nos réalisations et événements | Kemeted & Association', description: 'Vidéos, lancements, œuvres et événements de Kemeted & Association à Besançon. Inscrivez-vous à la newsletter pour recevoir nos prochains événements.', canonical: 'https://kemeted-association.org/realisations' },
+  '/blog': { title: 'Le blog | Kemeted & Association', description: 'Superfoods africains, inclusion numérique, art et NFT, entrepreneuriat féminin, réinsertion : les articles de Kemeted & Association à Besançon.', canonical: 'https://kemeted-association.org/blog' },
 };

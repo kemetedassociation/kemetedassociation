@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, FileText, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, FileText, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import Newsletter from "@/eco/Newsletter";
 import { TLink } from "@/eco/transition";
-import { BRANCHES, LIENS, POLES } from "@/eco/ecosystem";
+import { BRANCHES, COORDONNEES, LIENS, POLES } from "@/eco/ecosystem";
 
 const Footer = () => {
   return (
@@ -35,9 +36,17 @@ const Footer = () => {
               <a href={`tel:${LIENS.telephone}`} className="flex items-center gap-3 hover:text-gold-deep">
                 <Phone className="h-4 w-4 text-gold-deep" /> {LIENS.telephoneAffiche}
               </a>
-              <div className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-gold-deep" /> 4 rue Xavier Marmier
-              </div>
+              <a href={COORDONNEES.carte} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 hover:text-gold-deep">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                <span>
+                  {COORDONNEES.lieu}, {COORDONNEES.rue}
+                  <br />
+                  {COORDONNEES.ville}
+                </span>
+              </a>
+              <a href={LIENS.instagram} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-gold-deep">
+                <Instagram className="h-4 w-4 text-gold-deep" /> {LIENS.instagramPseudo}
+              </a>
             </div>
           </div>
 
@@ -68,6 +77,8 @@ const Footer = () => {
               {[
                 { n: "À propos", h: "/about" },
                 { n: "Nos actions", h: "/actions" },
+                { n: "Réalisations", h: "/realisations" },
+                { n: "Blog", h: "/blog" },
                 { n: "Projets", h: "/projects" },
                 { n: "Boutique", h: "/boutique" },
                 { n: "Avis", h: "/avis" },
@@ -92,9 +103,19 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-3 border-t border-ink/10 pt-6 text-xs text-ink/45 sm:flex-row">
-          <span>© {new Date().getFullYear()} Kemeted & Association. Tous droits réservés.</span>
-          <span>SIREN 988 173 738, RNA W251010973</span>
+        <div className="mt-14 grid items-center gap-6 rounded-3xl border border-ink/[0.08] bg-paper p-6 sm:p-8 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <div className="eco-kicker mb-2">Newsletter</div>
+            <div className="font-serif text-2xl leading-snug">Nos prochains événements, en avant-première.</div>
+          </div>
+          <Newsletter compact />
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-ink/10 pt-6 text-center text-xs text-ink/45 sm:flex-row sm:text-left">
+          <span>© {new Date().getFullYear()} {COORDONNEES.nom}. Association loi 1901 créée le {COORDONNEES.creation}.</span>
+          <span>
+            SIREN {COORDONNEES.siren}, RNA {COORDONNEES.rna}. Siège : {COORDONNEES.siege}.
+          </span>
         </div>
       </div>
     </footer>

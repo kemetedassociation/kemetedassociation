@@ -9,8 +9,25 @@ export const LIENS = {
   registre: "https://kemetedassociation.github.io/kemeted-art-registry/",
   stripeDon: "https://buy.stripe.com/3cI4gr6hs77d9GcdJS8N201",
   email: "kemeted.association@gmail.com",
+  instagram: "https://www.instagram.com/kemetedassociation/",
+  instagramPseudo: "@kemetedassociation",
   telephone: "+33758715276",
   telephoneAffiche: "07 58 71 52 76",
+};
+
+/** Coordonnées officielles (avis Sirene, contrat iOiO du 09/09/2026). */
+export const COORDONNEES = {
+  nom: "Kemeted & Association",
+  // Bureaux ouverts au public depuis le 9 septembre 2026
+  lieu: "Le iOiO",
+  rue: "3 rue Granvelle",
+  ville: "25000 Besançon",
+  // Siège social déclaré en préfecture (adresse administrative)
+  siege: "4 rue Xavier Marmier, 25000 Besançon",
+  siren: "988 173 738",
+  rna: "W251010973",
+  creation: "14 juin 2025",
+  carte: "https://www.google.com/maps/search/?api=1&query=3+rue+Granvelle+25000+Besan%C3%A7on",
 };
 
 export interface Branche {
