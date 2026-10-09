@@ -8,6 +8,8 @@ import { TLink } from "@/eco/transition";
 import { cn } from "@/lib/utils";
 
 const BLUE = "#1f6fd1";
+/** Suite d'images portrait pour le téléphone (public/eco/nexus/frames, 15 images par seconde). */
+const FRAMES_MOBILE = { count: 151, src: (i: number) => `/eco/nexus/frames/f${String(i + 1).padStart(3, "0")}.webp` };
 const SOURCE = "Source : business plan Kemeted Nexus 2025-2028.";
 
 /* ------------------------------------------------------------------ */
@@ -501,6 +503,7 @@ export default function Nexus() {
         <AirlockHero
           theme="ice"
           videoSrcMobile="/eco/nexus/airlock-mobile.mp4"
+          framesMobile={FRAMES_MOBILE}
           chapters={chapters}
           paused={!!detail}
           titleOut={0.09}

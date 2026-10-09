@@ -62,6 +62,11 @@ export interface AirlockHeroProps {
     videoSrc?: string
     /** Version allégée pour téléphone (images clés plus rapprochées). */
     videoSrcMobile?: string
+    /**
+     * Sur téléphone : suite d'images dessinées à la place de la vidéo. Bien plus
+     * fluide que la recherche dans une vidéo, surtout sur iPhone.
+     */
+    framesMobile?: { count: number; src: (i: number) => string }
     posterSrc?: string
     title?: React.ReactNode
     scrollHint?: string
@@ -107,6 +112,7 @@ function clamp(v: number, min: number, max: number) {
 export default function AirlockHero({
     videoSrc = DEFAULT_VIDEO,
     videoSrcMobile,
+    framesMobile,
     posterSrc = DEFAULT_POSTER,
     title = "THE AIRLOCK OPENS",
     scrollHint = "SCROLL",
@@ -138,9 +144,12 @@ export default function AirlockHero({
     const pausedRef = useRef(paused)
     pausedRef.current = paused
     const [ready, setReady] = useState(false)
-    const [src] = useState(() =>
-        videoSrcMobile && typeof window !== "undefined" && window.matchMedia?.("(max-width: 767px)").matches ? videoSrcMobile : videoSrc,
-    )
+    const [petitEcran] = useState(() => typeof window !== "undefined" && (window.matchMedia?.("(max-width: 767px)").matches ?? false))
+    const [src] = useState(() => (videoSrcMobile && petitEcran ? videoSrcMobile : videoSrc))
+    const modeImages = !!framesMobile && petitEcran
+    const canvasRef = useRef<HTMLCanvasElement>(null)
+    const framesRef = useRef(framesMobile)
+    framesRef.current = framesMobile
     const [active, setActive] = useState(-1)
 
     const palette = PALETTES[theme]
@@ -148,7 +157,8 @@ export default function AirlockHero({
     useEffect(() => {
         const video = videoRef.current
         const section = sectionRef.current
-        if (!video || !section) return
+        const canvas = canvasRef.current
+        if (!section || (!video && !canvas)) return
 
         const reduceMotion =
             typeof window !== "undefined" &&
@@ -175,6 +185,91 @@ export default function AirlockHero({
         let released = false
         let lastY = 0
         let lastActive = -1
+        let dernierPeint = -1
+
+        /* --- Suite d'images (téléphone) ----------------------------------- */
+        const seq = canvas ? framesRef.current : undefined
+        const images: (HTMLImageElement | null)[] = seq ? new Array(seq.count).fill(null) : []
+        let dernierIndex = -1
+        let ctx: CanvasRenderingContext2D | null = null
+
+        function tailleCanvas() {
+            if (!canvas) return
+            // pas plus de pixels que les images n'en ont (480 px de large) : dessin plus rapide
+            const dpr = Math.min(window.devicePixelRatio || 1, Math.max(1, 520 / Math.max(1, canvas.clientWidth)))
+            canvas.width = Math.round(canvas.clientWidth * dpr)
+            canvas.height = Math.round(canvas.clientHeight * dpr)
+            ctx = canvas.getContext("2d")
+            dernierIndex = -1
+        }
+
+        function trouver(idx: number) {
+            if (!seq) return -1
+            for (let d = 0; d < seq.count; d++) {
+                if (images[idx - d]) return idx - d
+                if (images[idx + d]) return idx + d
+            }
+            return -1
+        }
+
+        function couvrir(img: HTMLImageElement) {
+            const cw = canvas!.width, ch = canvas!.height
+            const r = Math.max(cw / img.naturalWidth, ch / img.naturalHeight)
+            const w = img.naturalWidth * r, h = img.naturalHeight * r
+            ctx!.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h)
+        }
+
+        /**
+         * Dessine la position (fractionnaire) dans la suite : l'image courante, puis
+         * la suivante en fondu selon la fraction, pour un mouvement continu.
+         */
+        function dessiner(pos: number) {
+            if (!ctx || !canvas || !seq) return
+            const cle = Math.round(pos * 20) / 20
+            if (cle === dernierIndex) return
+            const k0 = trouver(Math.floor(pos))
+            if (k0 < 0) return
+            dernierIndex = cle
+            ctx.globalAlpha = 1
+            couvrir(images[k0]!)
+            const f = pos - Math.floor(pos)
+            const k1 = Math.floor(pos) + 1
+            if (f > 0.05 && k0 === Math.floor(pos) && images[k1]) {
+                ctx.globalAlpha = f
+                couvrir(images[k1]!)
+                ctx.globalAlpha = 1
+            }
+        }
+
+        function chargerImages() {
+            if (!seq) return
+            // ordre progressif : 1 image sur 8, puis sur 4, sur 2, puis toutes
+            const ordre: number[] = []
+            const vu = new Set<number>()
+            for (const pas of [8, 4, 2, 1]) for (let i = 0; i < seq.count; i += pas) if (!vu.has(i)) { vu.add(i); ordre.push(i) }
+            let enCours = 0
+            const suivant = () => {
+                while (enCours < 6 && ordre.length) {
+                    const i = ordre.shift()!
+                    enCours++
+                    const img = new Image()
+                    img.decoding = "async"
+                    img.onload = () => {
+                        images[i] = img
+                        enCours--
+                        if (i === 0) {
+                            setReady(true)
+                            dernierIndex = -1
+                        }
+                        dernierIndex = -1
+                        suivant()
+                    }
+                    img.onerror = () => { enCours--; suivant() }
+                    img.src = seq.src(i)
+                }
+            }
+            suivant()
+        }
 
         const totalDistance = scrubDistance + holdDistance
         const scrubShare = scrubDistance / totalDistance
@@ -202,7 +297,8 @@ export default function AirlockHero({
             const videoP = clamp(p / scrubShare, 0, 1)
 
             // Un poil avant la fin : certains navigateurs affichent du noir sur la toute dernière image.
-            if (duration > 0) seekTo(Math.min(videoP * duration, duration - 0.04))
+            if (seq) dessiner(videoP * (seq.count - 1))
+            else if (duration > 0) seekTo(Math.min(videoP * duration, duration - 0.04))
 
             const titleAlpha = 1 - clamp(videoP / titleOut, 0, 1)
             const taglineAlpha = clamp((videoP - taglineFrom) / (1 - taglineFrom), 0, 1)
@@ -217,7 +313,7 @@ export default function AirlockHero({
                 if (a > 0.5) act = i
                 el.style.opacity = String(a)
                 el.style.transform = `translateY(${(1 - a) * 26}px) scale(${0.98 + a * 0.02})`
-                el.style.filter = a < 1 ? `blur(${(1 - a) * 6}px)` : "none"
+                if (!tactile) el.style.filter = a < 1 ? `blur(${(1 - a) * 6}px)` : "none"
                 el.style.pointerEvents = a > 0.6 ? "auto" : "none"
                 el.style.visibility = a > 0.01 ? "visible" : "hidden"
             })
@@ -226,9 +322,8 @@ export default function AirlockHero({
                 setActive(act)
             }
 
-            if (videoRef.current) {
-                videoRef.current.style.transform = `scale(${1 + videoP * 0.06})`
-            }
+            const media = videoRef.current ?? canvasRef.current
+            if (media) media.style.transform = `scale(${1 + videoP * 0.06})`
             if (scrimRef.current) {
                 scrimRef.current.style.opacity = String(Math.max(titleAlpha, taglineAlpha))
             }
@@ -236,7 +331,7 @@ export default function AirlockHero({
                 const t = titleAlpha
                 titleRef.current.style.opacity = String(t)
                 titleRef.current.style.transform = `translateY(${(1 - t) * -24}px) scale(${0.96 + t * 0.04})`
-                titleRef.current.style.filter = `blur(${(1 - t) * 10}px)`
+                if (!tactile) titleRef.current.style.filter = `blur(${(1 - t) * 10}px)`
             }
             if (hintRef.current) {
                 hintRef.current.style.opacity = moved ? "0" : "1"
@@ -245,7 +340,7 @@ export default function AirlockHero({
                 const t = taglineAlpha
                 taglineRef.current.style.opacity = String(t)
                 taglineRef.current.style.transform = `translateY(${(1 - t) * 20}px) scale(${0.97 + t * 0.03})`
-                taglineRef.current.style.filter = `blur(${(1 - t) * 8}px)`
+                if (!tactile) taglineRef.current.style.filter = `blur(${(1 - t) * 8}px)`
                 const inner = taglineRef.current.firstElementChild as HTMLElement | null
                 if (inner) inner.style.pointerEvents = t > 0.9 ? "auto" : "none"
             }
@@ -400,9 +495,20 @@ export default function AirlockHero({
             }
         }
 
-        video.addEventListener("loadeddata", onLoadedData)
-        video.addEventListener("seeked", onSeeked)
-        if (video.readyState >= 2) onLoadedData()
+        if (video) {
+            video.addEventListener("loadeddata", onLoadedData)
+            video.addEventListener("seeked", onSeeked)
+            if (video.readyState >= 2) onLoadedData()
+        }
+        if (canvas) {
+            tailleCanvas()
+            window.addEventListener("resize", tailleCanvas)
+            chargerImages()
+            if (reduceMotion) {
+                target = shown = 1
+                moved = true
+            }
+        }
 
         if (!reduceMotion) {
             if (window.scrollY <= section.offsetTop + 1) engageLock()
@@ -425,14 +531,20 @@ export default function AirlockHero({
 
             function frame() {
                 shown += (target - shown) * LISSAGE
-                paint(shown)
+                if (Math.abs(target - shown) < 0.0002) shown = target
+                // au repos, inutile de tout redessiner à chaque image
+                if (shown !== dernierPeint || (seq && dernierIndex === -1)) {
+                    paint(shown)
+                    dernierPeint = shown
+                }
                 rafId = requestAnimationFrame(frame)
             }
         }
 
         return () => {
-            video.removeEventListener("loadeddata", onLoadedData)
-            video.removeEventListener("seeked", onSeeked)
+            video?.removeEventListener("loadeddata", onLoadedData)
+            video?.removeEventListener("seeked", onSeeked)
+            window.removeEventListener("resize", tailleCanvas)
             window.removeEventListener("wheel", onWheel)
             window.removeEventListener("touchstart", onTouchStart)
             window.removeEventListener("touchmove", onTouchMove)
@@ -452,22 +564,43 @@ export default function AirlockHero({
             className={cn("relative h-[100dvh] w-full overflow-hidden", className)}
             style={{ background: palette.backdrop, ...style }}
         >
-            <video
-                ref={videoRef}
-                src={src}
-                poster={posterSrc}
-                muted
-                playsInline
-                preload="auto"
-                aria-hidden="true"
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{
-                    opacity: ready ? 1 : 0,
-                    transformOrigin: "center center",
-                    willChange: "transform",
-                    transition: "opacity 0.6s ease",
-                }}
-            />
+            {modeImages ? (
+                <>
+                    {/* image de départ affichée pendant le chargement de la suite */}
+                    {framesMobile && (
+                        <img
+                            src={framesMobile.src(0)}
+                            alt=""
+                            aria-hidden="true"
+                            className="absolute inset-0 h-full w-full object-cover"
+                            style={{ opacity: ready ? 0 : 1, transition: "opacity 0.4s ease" }}
+                        />
+                    )}
+                    <canvas
+                        ref={canvasRef}
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full"
+                        style={{ opacity: ready ? 1 : 0, transformOrigin: "center center", willChange: "transform", transition: "opacity 0.4s ease" }}
+                    />
+                </>
+            ) : (
+                <video
+                    ref={videoRef}
+                    src={src}
+                    poster={posterSrc}
+                    muted
+                    playsInline
+                    preload="auto"
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{
+                        opacity: ready ? 1 : 0,
+                        transformOrigin: "center center",
+                        willChange: "transform",
+                        transition: "opacity 0.6s ease",
+                    }}
+                />
+            )}
 
             <div
                 className="pointer-events-none absolute inset-0"
@@ -567,6 +700,13 @@ export default function AirlockHero({
                             <span className={cn("hidden md:inline", active === i && "inline")}>{c.label}</span>
                         </button>
                     ))}
+                                    <button
+                        type="button"
+                        onClick={() => releaseRef.current()}
+                        className="ml-1 flex min-h-[40px] items-center rounded-full border-l border-white/15 px-3 text-xs font-medium text-white/80 md:hidden"
+                    >
+                        {skipLabel.replace(" l'intro", "")}
+                    </button>
                 </nav>
             )}
 
@@ -606,7 +746,7 @@ export default function AirlockHero({
             <button
                 type="button"
                 onClick={() => releaseRef.current()}
-                className="absolute right-4 top-24 z-10 rounded-full sm:right-6 border border-white/20 px-4 py-2 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="absolute right-4 top-24 z-10 hidden rounded-full md:block sm:right-6 border border-white/20 px-4 py-2 text-xs font-semibold opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
                 style={{ fontFamily: SANS, color: palette.text, background: "rgba(5,7,13,0.55)", letterSpacing: "0.08em" }}
             >
                 {skipLabel}
