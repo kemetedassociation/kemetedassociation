@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, FileText, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import Newsletter from "@/eco/Newsletter";
 import { TLink } from "@/eco/transition";
-import { BRANCHES, COORDONNEES, LIENS, POLES } from "@/eco/ecosystem";
+import { BRANCHES, COORDONNEES, LIENS, POLES, SITES_KEMETED } from "@/eco/ecosystem";
 import type { TransitionKind } from "@/eco/transition";
 
 type Lien = { n: string; h: string; kind?: TransitionKind; color?: string };
@@ -123,7 +123,28 @@ const Footer = () => {
           <Colonne titre="Association" liens={ASSOCIATION} />
         </div>
 
-        <div className="mt-10 grid items-center gap-5 rounded-3xl border border-ink/[0.08] bg-paper p-5 sm:p-8 md:mt-14 md:grid-cols-[1fr_1.2fr]">
+        {/* Les autres sites Kemeted */}
+        <div className="mt-10 md:mt-14">
+          <div className="eco-kicker mb-4">Nos sites</div>
+          <div className="chips-scroll grid gap-3 sm:grid-cols-3">
+            {SITES_KEMETED.map((site) => (
+              <a
+                key={site.url}
+                href={site.url}
+                className="group flex min-h-[72px] w-[78vw] max-w-[320px] items-center gap-3 rounded-2xl border border-ink/[0.08] bg-paper p-2.5 pr-4 transition-colors hover:border-gold/60 sm:w-auto sm:max-w-none"
+              >
+                <img src={site.image} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" loading="lazy" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-serif text-lg font-semibold leading-tight">{site.nom}</span>
+                  <span className="block truncate text-xs text-ink/55">{site.texte}</span>
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-ink/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-deep" />
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid items-center gap-5 rounded-3xl border border-ink/[0.08] bg-paper p-5 sm:p-8 md:mt-14 md:grid-cols-[1fr_1.2fr]">
           <div>
             <div className="eco-kicker mb-2">Newsletter</div>
             <div className="font-serif text-2xl leading-snug">Nos prochains événements, en avant-première.</div>

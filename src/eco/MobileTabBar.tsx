@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ArrowUpRight, CalendarDays, Heart, House, Images, LayoutGrid } from "lucide-react";
 import { TLink } from "./transition";
-import { BRANCHES, POLES } from "./ecosystem";
+import { BRANCHES, POLES, SITES_KEMETED } from "./ecosystem";
 import { cn } from "@/lib/utils";
 import { useBloqueDefilement } from "./useBloqueDefilement";
 
@@ -99,6 +99,20 @@ function PanneauEcosysteme({ ouvert, fermer }: { ouvert: boolean; fermer: () => 
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: p.couleur }} />
                     {p.nom.replace("Kemeted ", "")}
                   </TLink>
+                ))}
+              </div>
+
+              <div className="eco-kicker mb-3 mt-6">Nos sites</div>
+              <div className="space-y-2">
+                {SITES_KEMETED.map((site) => (
+                  <a key={site.url} href={site.url} className="flex min-h-[60px] items-center gap-3 rounded-2xl border border-ink/10 p-2 pr-4 active:bg-sand">
+                    <img src={site.image} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold">{site.nom}</span>
+                      <span className="block truncate text-xs text-ink/55">{site.texte}</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-ink/30" />
+                  </a>
                 ))}
               </div>
 

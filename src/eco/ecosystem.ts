@@ -28,6 +28,13 @@ export const COORDONNEES = {
   carte: "https://www.google.com/maps/search/?api=1&query=3+rue+Granvelle+25000+Besan%C3%A7on",
 };
 
+/** Les autres sites de l'écosystème, reliés entre eux par le bouton « Écosystème Kemeted ». */
+export const SITES_KEMETED = [
+  { nom: "Kemeted Saveur", texte: "La boutique de nos jus naturels", url: LIENS.saveur, image: "/eco/saveur/bissap.webp" },
+  { nom: "Kemeted Museum", texte: "Les œuvres et leurs histoires", url: LIENS.museum, image: "/eco/museum/danse-du-ciel.webp" },
+  { nom: "Registre des œuvres", texte: "Passeports numériques et certificats", url: LIENS.registre, image: "/eco/museum/masque_africain.jpg" },
+];
+
 export interface Branche {
   slug: string;
   nom: string;
