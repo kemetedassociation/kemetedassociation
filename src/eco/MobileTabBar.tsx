@@ -172,6 +172,8 @@ export default function MobileTabBar() {
     setVisible(true);
   }, [location.pathname]);
 
+  if (location.pathname.startsWith("/admin")) return null;
+
   const actif = (to: string) => (to === "/" ? location.pathname === "/" : location.pathname.startsWith(to));
   const montre = visible && (!verrou || panneau);
 

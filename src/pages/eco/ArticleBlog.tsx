@@ -10,6 +10,7 @@ import { ARTICLES, articleParSlug, type BlocArticle } from "@/eco/blog";
 import { POLE_META, dateLongue } from "@/eco/poles-meta";
 import { Couverture } from "./Blog";
 import { updatePageSEO } from "@/utils/seo";
+import { useVersionContenu } from "@/admin/donnees";
 
 function Bloc({ b }: { b: BlocArticle }) {
   if (b.t === "h2")
@@ -48,6 +49,7 @@ function Bloc({ b }: { b: BlocArticle }) {
 
 export default function ArticleBlog() {
   const { slug } = useParams();
+  useVersionContenu();
   const a = articleParSlug(slug);
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();

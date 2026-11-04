@@ -496,3 +496,8 @@ label {
     scroll-behavior: auto !important;
   }
 }
+
+/* Mode édition de l'admin : tout devient cliquable pour être modifié. */
+.kemeted-edition body *:not([data-admin-ui]):not([data-admin-ui] *) {
+  cursor: pointer !important;
+}

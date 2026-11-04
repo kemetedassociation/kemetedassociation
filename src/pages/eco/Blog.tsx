@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Newsletter from "@/eco/Newsletter";
 import { TLink } from "@/eco/transition";
 import { ARTICLES, type Article } from "@/eco/blog";
+import { useVersionContenu } from "@/admin/donnees";
 import { POLE_META, dateLongue } from "@/eco/poles-meta";
 import { cn } from "@/lib/utils";
 
@@ -66,7 +67,8 @@ function Carte({ a, grande = false }: { a: Article; grande?: boolean }) {
 
 export default function Blog() {
   const [filtre, setFiltre] = useState<Article["pole"] | "tous">("tous");
-  const poles = useMemo(() => [...new Set(ARTICLES.map((a) => a.pole))], []);
+  const version = useVersionContenu();
+  const poles = useMemo(() => [...new Set(ARTICLES.map((a) => a.pole))], [version]);
   const liste = filtre === "tous" ? ARTICLES : ARTICLES.filter((a) => a.pole === filtre);
   const [une, ...reste] = liste;
 

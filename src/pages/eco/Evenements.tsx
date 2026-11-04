@@ -7,6 +7,7 @@ import Newsletter from "@/eco/Newsletter";
 import { TLink } from "@/eco/transition";
 import { CATEGORIES, EVENEMENTS, estPasse, evenementsAVenir, joursAvant, type Evenement } from "@/eco/evenements";
 import { cn } from "@/lib/utils";
+import { useVersionContenu } from "@/admin/donnees";
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 const MOIS_COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -172,7 +173,8 @@ function LigneEvenement({ e }: { e: Evenement }) {
 
 export default function Evenements() {
   const [filtre, setFiltre] = useState<Evenement["categorie"] | "tous">("tous");
-  const mois = useMemo(moisDeLEcheancier, []);
+  const version = useVersionContenu();
+  const mois = useMemo(moisDeLEcheancier, [version]);
   const maintenant = new Date();
   const cleAujourdhui = `${maintenant.getFullYear()}-${String(maintenant.getMonth() + 1).padStart(2, "0")}`;
   const aVenir = evenementsAVenir();

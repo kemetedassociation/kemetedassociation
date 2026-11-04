@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { updatePageSEO, pageSEOData } from "@/utils/seo";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./pages/Index";
@@ -28,6 +28,9 @@ import Cupidon from "./pages/eco/Cupidon";
 import { TransitionProvider } from "./eco/transition";
 import MobileTabBar from "./eco/MobileTabBar";
 import { MotionConfig } from "framer-motion";
+import OutilsAdmin from "./admin/OutilsAdmin";
+
+const Admin = lazy(() => import("./pages/admin/Admin"));
 
 const queryClient = new QueryClient();
 
@@ -78,10 +81,12 @@ const App = () => (
           <Route path="/blog/:slug" element={<ArticleBlog />} />
           <Route path="/evenements" element={<Evenements />} />
           <Route path="/evenements/kemeted-a-la-recherche-de-cupidon" element={<Cupidon />} />
+          <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
         <MobileTabBar />
+        <OutilsAdmin />
         </MotionConfig>
         </TransitionProvider>
       </BrowserRouter>

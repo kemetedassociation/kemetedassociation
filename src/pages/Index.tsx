@@ -5,11 +5,14 @@ import Footer from "@/components/Footer";
 import { ScrollGlobe, type ScrollGlobeSection } from "@/components/ui/landing-page";
 import { TLink } from "@/eco/transition";
 import { LIENS, POLES } from "@/eco/ecosystem";
-import { PROCHAIN_EVENEMENT } from "@/eco/evenements";
+import { evenementsAVenir } from "@/eco/evenements";
+import { useVersionContenu } from "@/admin/donnees";
 
 const MARQUEE = ["Saveur", "Nexus", "Museum", "Culture", "Femme", "Éducation", "Prison", "Solidarité", "Afrique", "Europe"];
 
 const Index = () => {
+  useVersionContenu();
+  const PROCHAIN_EVENEMENT = evenementsAVenir()[0];
   const sections: ScrollGlobeSection[] = [
     {
       id: "accueil",

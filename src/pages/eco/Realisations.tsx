@@ -11,6 +11,7 @@ import { REALISATIONS, type Realisation } from "@/eco/realisations";
 import { evenementsAVenir, evenementsPasses, type Evenement } from "@/eco/evenements";
 import { dateLongue } from "@/eco/poles-meta";
 import { cn } from "@/lib/utils";
+import { useVersionContenu } from "@/admin/donnees";
 import { useBloqueDefilement } from "@/eco/useBloqueDefilement";
 
 /* ------------------------------------------------------------------ */
@@ -284,11 +285,12 @@ export default function Realisations() {
   const [ouverte, setOuverte] = useState<Realisation | null>(null);
   const [filtre, setFiltre] = useState<(typeof FILTRES)[number]["id"]>("tout");
   const fermer = useCallback(() => setOuverte(null), []);
+  const version = useVersionContenu();
 
   const liste = useMemo(
     () =>
       REALISATIONS.filter((r) => (filtre === "videos" ? !!r.video : filtre === "photos" ? !r.video : true)),
-    [filtre],
+    [filtre, version],
   );
   const aVenir = evenementsAVenir().slice(0, 1);
   const passes = evenementsPasses().slice(0, 4);
