@@ -32,7 +32,8 @@ import type { Article } from "@/eco/blog";
 import { CATEGORIES, type Evenement } from "@/eco/evenements";
 import type { Realisation } from "@/eco/realisations";
 import { POLE_META, dateLongue } from "@/eco/poles-meta";
-import { enregistrer, signalerSession, supabase, supprimer } from "@/admin/supabase";
+import { enregistrer, signalerSession, supabase, supprimer, useEnvoisEnCours } from "@/admin/supabase";
+import { toast } from "sonner";
 import { ORIGINAUX, idDe, lignesDe, rafraichirContenu, useVersionContenu } from "@/admin/donnees";
 import type { Ligne } from "@/admin/config";
 import type { Remplacement } from "@/admin/interface-dom";
@@ -88,19 +89,37 @@ function useAction() {
   return { enCours, erreur, agir };
 }
 
-function Pied({ enCours, annuler, nouveau }: { enCours: boolean; annuler: () => void; nouveau: boolean }) {
+/** Boutons du formulaire, toujours visibles en bas de l'écran, avec l'erreur éventuelle juste au-dessus. */
+function Pied({ enCours, annuler, nouveau, erreur }: { enCours: boolean; annuler: () => void; nouveau: boolean; erreur: string }) {
+  const envois = useEnvoisEnCours();
   return (
-    <div className="sticky bottom-0 -mx-5 flex justify-end gap-2 border-t border-ink/10 bg-white/95 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8">
-      <Button type="button" variant="outline" onClick={annuler}>
-        Annuler
-      </Button>
-      <Button type="submit" disabled={enCours}>
-        {enCours && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        {nouveau ? "Publier" : "Enregistrer"}
-      </Button>
+    <div className="sticky bottom-0 -mx-5 space-y-2 border-t border-ink/10 bg-white/95 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8">
+      <Erreur texte={erreur} />
+      <div className="flex items-center justify-end gap-2">
+        {envois > 0 && <span className="mr-auto text-sm text-ink/55">Envoi du média en cours…</span>}
+        <Button type="button" variant="outline" onClick={annuler}>
+          Annuler
+        </Button>
+        <Button type="submit" disabled={enCours || envois > 0}>
+          {(enCours || envois > 0) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {nouveau ? "Publier" : "Enregistrer"}
+        </Button>
+      </div>
     </div>
   );
 }
+
+/** Refuse l'envoi avec un message clair s'il manque un champ indispensable. */
+function verifier(manques: [boolean, string][]) {
+  const l = manques.filter(([ok]) => !ok).map(([, nom]) => nom);
+  if (l.length) throw new Error(`Il manque : ${l.join(", ")}.`);
+}
+
+const annoncer = (message: string, lien: string) =>
+  toast.success(message, {
+    description: "C'est en ligne sur le site.",
+    action: { label: "Voir", onClick: () => window.open(lien, "_blank") },
+  });
 
 /* ------------------------------------------------------------------ */
 /* Liste commune aux trois collections                                 */
@@ -271,16 +290,26 @@ function FormArticle({ depart, id, pris, fermer }: { depart?: Article; id?: stri
   const envoyer = async (ev: React.FormEvent) => {
     ev.preventDefault();
     const slug = id ?? slugLibre(a.titre, pris);
-    const fini: Article = { ...a, slug, blocs: texteVersBlocs(texte), lecture: minutesDeLecture(texte) };
-    if (await agir(() => enregistrer("articles", slug, fini as unknown as Record<string, unknown>, estMasque("articles", slug)))) fermer();
+    const blocs = texteVersBlocs(texte);
+    const premier = blocs.find((b) => b.t === "p");
+    const resume = a.resume.trim() || (premier && "text" in premier ? premier.text.slice(0, 200) : "");
+    const fini: Article = { ...a, slug, resume, blocs, lecture: minutesDeLecture(texte), date: a.date || new Date().toISOString().slice(0, 10) };
+    const ok = await agir(() => {
+      verifier([[!!a.titre.trim(), "le titre"], [blocs.length > 0, "le texte de l'article"]]);
+      return enregistrer("articles", slug, fini as unknown as Record<string, unknown>, estMasque("articles", slug));
+    });
+    if (ok) {
+      annoncer(id ? "Article enregistré" : "Article publié", `/blog/${slug}`);
+      fermer();
+    }
   };
 
   return (
-    <form onSubmit={envoyer} className="space-y-5">
+    <form onSubmit={envoyer} noValidate className="space-y-5">
       <Champ label="Titre">
         <Input required value={a.titre} onChange={(e) => maj({ titre: e.target.value })} />
       </Champ>
-      <Champ label="Résumé" aide="Affiché sur la carte du blog et dans Google.">
+      <Champ label="Résumé" aide="Affiché sur la carte du blog et dans Google. Vide : le début de l'article.">
         <Textarea required rows={3} value={a.resume} onChange={(e) => maj({ resume: e.target.value })} />
       </Champ>
       <div className="grid gap-5 sm:grid-cols-3">
@@ -314,8 +343,7 @@ function FormArticle({ depart, id, pris, fermer }: { depart?: Article; id?: stri
       >
         <Textarea required rows={18} value={texte} onChange={(e) => setTexte(e.target.value)} className="font-mono text-sm" />
       </Champ>
-      <Erreur texte={erreur} />
-      <Pied enCours={enCours} annuler={fermer} nouveau={!id} />
+      <Pied enCours={enCours} annuler={fermer} nouveau={!id} erreur={erreur} />
     </form>
   );
 }
@@ -325,7 +353,8 @@ function FormArticle({ depart, id, pris, fermer }: { depart?: Article; id?: stri
 
 function FormEvenement({ depart, id, pris, fermer }: { depart?: Evenement; id?: string; pris: Set<string>; fermer: () => void }) {
   const [e, setE] = useState<Evenement>(
-    depart ?? { slug: "", titre: "", quand: "", date: "", ou: "", texte: "", categorie: "rencontre", gratuit: false },
+    // Date du jour d'emblée : sur iPhone, un champ de date vide affiche quand même une date en gris.
+    depart ?? { slug: "", titre: "", quand: "", date: new Date().toISOString().slice(0, 10), ou: "", texte: "", categorie: "rencontre", gratuit: false },
   );
   const [horaires, setHoraires] = useState(() => horairesVersTexte(depart?.horaires));
   const [programme, setProgramme] = useState(() => (depart?.programme ?? []).join("\n"));
@@ -350,11 +379,18 @@ function FormEvenement({ depart, id, pris, fermer }: { depart?: Evenement; id?: 
       image: e.image || undefined,
       page: e.page || undefined,
     };
-    if (await agir(() => enregistrer("evenements", slug, JSON.parse(JSON.stringify(fini)), estMasque("evenements", slug)))) fermer();
+    const ok = await agir(() => {
+      verifier([[!!e.titre.trim(), "le titre"], [e.dateFixe === false || !!e.date, "la date"]]);
+      return enregistrer("evenements", slug, JSON.parse(JSON.stringify(fini)), estMasque("evenements", slug));
+    });
+    if (ok) {
+      annoncer(id ? "Événement enregistré" : "Événement publié", "/evenements");
+      fermer();
+    }
   };
 
   return (
-    <form onSubmit={envoyer} className="space-y-5">
+    <form onSubmit={envoyer} noValidate className="space-y-5">
       <Champ label="Titre">
         <Input required value={e.titre} onChange={(x) => maj({ titre: x.target.value })} />
       </Champ>
@@ -362,7 +398,7 @@ function FormEvenement({ depart, id, pris, fermer }: { depart?: Evenement; id?: 
         <Champ label="Date (premier jour)">
           <Input type="date" required={e.dateFixe !== false} value={e.date} onChange={(x) => maj({ date: x.target.value })} />
         </Champ>
-        <Champ label="Dernier jour" aide="Seulement si l'événement dure plusieurs jours.">
+        <Champ label="Dernier jour (facultatif)" aide="Seulement si l'événement dure plusieurs jours.">
           <Input type="date" value={e.fin ?? ""} min={e.date} onChange={(x) => maj({ fin: x.target.value || undefined })} />
         </Champ>
       </div>
@@ -419,8 +455,7 @@ function FormEvenement({ depart, id, pris, fermer }: { depart?: Evenement; id?: 
       <Champ label="Lien vers une page dédiée" aide="Facultatif, par exemple /evenements/kemeted-a-la-recherche-de-cupidon ou une adresse https://…">
         <Input value={e.page ?? ""} onChange={(x) => maj({ page: x.target.value })} />
       </Champ>
-      <Erreur texte={erreur} />
-      <Pied enCours={enCours} annuler={fermer} nouveau={!id} />
+      <Pied enCours={enCours} annuler={fermer} nouveau={!id} erreur={erreur} />
     </form>
   );
 }
@@ -436,15 +471,21 @@ function FormPublication({ depart, id, fermer }: { depart?: Realisation; id?: st
 
   const envoyer = async (ev: React.FormEvent) => {
     ev.preventDefault();
-    if (!r.image) return agir(async () => Promise.reject(new Error("Ajoutez au moins une photo (pour une vidéo : l'image d'aperçu).")));
     const cle = id ?? `pub-${Date.now().toString(36)}`;
     const g = galerie.filter(Boolean);
     const fini: Realisation = { ...r, video: r.video || undefined, lien: r.lien || undefined, galerie: g.length ? [r.image, ...g] : undefined };
-    if (await agir(() => enregistrer("publications", cle, JSON.parse(JSON.stringify(fini)), estMasque("publications", cle)))) fermer();
+    const ok = await agir(() => {
+      verifier([[!!r.titre.trim(), "le titre"], [!!r.image, "la photo (pour une vidéo : l'image d'aperçu)"]]);
+      return enregistrer("publications", cle, JSON.parse(JSON.stringify(fini)), estMasque("publications", cle));
+    });
+    if (ok) {
+      annoncer(id ? "Publication enregistrée" : "Publication publiée", "/realisations");
+      fermer();
+    }
   };
 
   return (
-    <form onSubmit={envoyer} className="space-y-5">
+    <form onSubmit={envoyer} noValidate className="space-y-5">
       <Champ label="Titre">
         <Input required value={r.titre} onChange={(e) => maj({ titre: e.target.value })} />
       </Champ>
@@ -477,8 +518,7 @@ function FormPublication({ depart, id, fermer }: { depart?: Realisation; id?: st
           <Input value={r.lien ?? ""} onChange={(e) => maj({ lien: e.target.value })} />
         </Champ>
       </div>
-      <Erreur texte={erreur} />
-      <Pied enCours={enCours} annuler={fermer} nouveau={!id} />
+      <Pied enCours={enCours} annuler={fermer} nouveau={!id} erreur={erreur} />
     </form>
   );
 }
@@ -644,7 +684,11 @@ function Tableau({ session }: { session: Session }) {
   };
 
   const fermer = () => setEdition(null);
-  const titres = { articles: "l'article", evenements: "l'événement", publications: "la publication" };
+  const titres = {
+    articles: ["Nouvel article", "Modifier l'article"],
+    evenements: ["Nouvel événement", "Modifier l'événement"],
+    publications: ["Nouvelle publication", "Modifier la publication"],
+  };
 
   return (
     <div className="eco min-h-screen bg-sand">
@@ -667,7 +711,7 @@ function Tableau({ session }: { session: Session }) {
               <ArrowLeft className="h-4 w-4" /> Retour à la liste
             </button>
             <h2 className="eco-title mb-6 text-3xl">
-              {edition.id ? "Modifier" : "Nouveau :"} {titres[edition.collection]}
+              {titres[edition.collection][edition.id ? 1 : 0]}
             </h2>
             {edition.collection === "articles" && <FormArticle depart={edition.valeur} id={edition.id} pris={slugs.articles} fermer={fermer} />}
             {edition.collection === "evenements" && <FormEvenement depart={edition.valeur} id={edition.id} pris={slugs.evenements} fermer={fermer} />}
