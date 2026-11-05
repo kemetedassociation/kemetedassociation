@@ -60,3 +60,16 @@ create policy "medias modif admin" on storage.objects for update
 drop policy if exists "medias suppr admin" on storage.objects;
 create policy "medias suppr admin" on storage.objects for delete
   using (bucket_id = 'medias' and public.est_admin());
+
+-- Erreurs survenues dans l'admin, pour pouvoir les corriger (écriture par un admin, lecture par le propriétaire du projet).
+create table if not exists public.journal (
+  id bigint generated always as identity primary key,
+  cree_le timestamptz not null default now(),
+  message text,
+  pile text,
+  page text,
+  navigateur text
+);
+alter table public.journal enable row level security;
+drop policy if exists "journal ajout admin" on public.journal;
+create policy "journal ajout admin" on public.journal for insert with check (public.est_admin());

@@ -30,7 +30,17 @@ import MobileTabBar from "./eco/MobileTabBar";
 import { MotionConfig } from "framer-motion";
 import OutilsAdmin from "./admin/OutilsAdmin";
 
-const Admin = lazy(() => import("./pages/admin/Admin"));
+// Après une mise en ligne, un navigateur resté sur l'ancienne version ne trouve plus
+// l'ancien fichier de l'admin : on recharge une fois la page pour prendre la nouvelle.
+const Admin = lazy(() =>
+  import("./pages/admin/Admin").catch((e) => {
+    if (!sessionStorage.getItem("kemeted-recharge")) {
+      sessionStorage.setItem("kemeted-recharge", "1");
+      location.reload();
+    }
+    throw e;
+  }),
+);
 
 const queryClient = new QueryClient();
 

@@ -1,7 +1,7 @@
 /* Tableau de bord de l'association : articles du blog, agenda, publications
  * de la page Réalisations, remplacements faits sur l'interface, et compte. */
 
-import { cloneElement, isValidElement, useEffect, useId, useMemo, useState, type ReactElement, type ReactNode } from "react";
+import { Component, cloneElement, isValidElement, useEffect, useId, useMemo, useState, type ReactElement, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
 import {
@@ -48,6 +48,41 @@ import {
   texteVersBlocs,
   texteVersHoraires,
 } from "@/admin/formats";
+
+/* ------------------------------------------------------------------ */
+/* Erreurs : jamais de page blanche, et une trace dans la table journal */
+
+function journaliser(message: string, pile?: string) {
+  supabase
+    .from("journal")
+    .insert({ message: message.slice(0, 2000), pile: pile?.slice(0, 6000), page: location.pathname, navigateur: navigator.userAgent })
+    .then(() => undefined);
+}
+
+class FiletErreur extends Component<{ children: ReactNode; retour: () => void }, { erreur: Error | null }> {
+  state = { erreur: null as Error | null };
+  static getDerivedStateFromError(erreur: Error) {
+    return { erreur };
+  }
+  componentDidCatch(e: Error, info: { componentStack?: string | null }) {
+    journaliser(e.message, `${e.stack ?? ""}\n${info.componentStack ?? ""}`);
+  }
+  render() {
+    if (!this.state.erreur) return this.props.children;
+    return (
+      <div className="rounded-3xl border border-red-200 bg-white p-6">
+        <h2 className="text-lg font-semibold">Un problème est survenu</h2>
+        <p className="mt-2 text-sm text-ink/65">Il a été signalé automatiquement. Message : {this.state.erreur.message}</p>
+        <div className="mt-4 flex gap-2">
+          <Button onClick={() => location.reload()}>Recharger la page</Button>
+          <Button variant="outline" onClick={() => (this.setState({ erreur: null }), this.props.retour())}>
+            Retour à la liste
+          </Button>
+        </div>
+      </div>
+    );
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* Briques de formulaire                                               */
@@ -665,6 +700,14 @@ function Tableau({ session }: { session: Session }) {
 
   useEffect(() => {
     rafraichirContenu();
+    const surErreur = (e: ErrorEvent) => journaliser(e.message, e.error?.stack);
+    const surRejet = (e: PromiseRejectionEvent) => journaliser(String(e.reason?.message ?? e.reason), e.reason?.stack);
+    window.addEventListener("error", surErreur);
+    window.addEventListener("unhandledrejection", surRejet);
+    return () => {
+      window.removeEventListener("error", surErreur);
+      window.removeEventListener("unhandledrejection", surRejet);
+    };
   }, []);
   useEffect(() => window.scrollTo(0, 0), [edition]);
 
@@ -691,7 +734,7 @@ function Tableau({ session }: { session: Session }) {
   };
 
   return (
-    <div className="eco min-h-screen bg-sand">
+    <div className="eco min-h-screen bg-sand" translate="no">
       <header className="sticky top-0 z-30 border-b border-ink/10 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-5 py-3 sm:px-8">
           <img src="/eco/corbeau-noir.png" alt="" className="h-7 w-auto" />
@@ -705,6 +748,7 @@ function Tableau({ session }: { session: Session }) {
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-5 py-8 pb-32 sm:px-8">
+        <FiletErreur retour={fermer}>
         {edition ? (
           <div className="rounded-3xl border border-ink/10 bg-white px-5 pt-6 sm:px-8">
             <button onClick={fermer} className="mb-4 flex items-center gap-1 text-sm text-ink/55 hover:text-ink">
@@ -764,6 +808,7 @@ function Tableau({ session }: { session: Session }) {
             </TabsContent>
           </Tabs>
         )}
+        </FiletErreur>
       </main>
     </div>
   );
