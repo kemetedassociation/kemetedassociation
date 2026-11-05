@@ -147,7 +147,10 @@ export default function EditionSite() {
   }, []);
 
   useEffect(() => {
-    if (!actif) return setSurvol(null);
+    if (!actif) {
+      setSurvol(null);
+      return;
+    }
     const bouge = (e: PointerEvent) => {
       if (cibleRef.current) return;
       const c = cibleSous(e.clientX, e.clientY);

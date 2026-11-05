@@ -709,7 +709,10 @@ function Tableau({ session }: { session: Session }) {
       window.removeEventListener("unhandledrejection", surRejet);
     };
   }, []);
-  useEffect(() => window.scrollTo(0, 0), [edition]);
+  // Accolades obligatoires : React appellerait la valeur renvoyée comme une fonction de nettoyage.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [edition]);
 
   const articles = elementsDe("articles", ORIGINAUX.articles, idDe.articles);
   const evenements = elementsDe("evenements", ORIGINAUX.evenements, idDe.evenements).sort((a, b) =>
@@ -826,7 +829,10 @@ export default function Admin() {
   }, []);
 
   useEffect(() => {
-    if (!session) return setAdmin(undefined);
+    if (!session) {
+      setAdmin(undefined);
+      return;
+    }
     supabase.rpc("est_admin").then(({ data }) => setAdmin(data === true));
   }, [session]);
 
