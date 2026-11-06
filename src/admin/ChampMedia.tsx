@@ -11,11 +11,14 @@ export default function ChampMedia({
   onChange,
   accepte = "image",
   vide = "Aucun média",
+  base = "",
 }: {
   valeur: string;
   onChange: (url: string) => void;
   accepte?: "image" | "video" | "tout";
   vide?: string;
+  /** Site des adresses relatives (/oeuvres/…), pour l'aperçu d'un média d'un autre site Kemeted. */
+  base?: string;
 }) {
   const fichier = useRef<HTMLInputElement>(null);
   const [envoi, setEnvoi] = useState(false);
@@ -44,9 +47,9 @@ export default function ChampMedia({
           {!valeur ? (
             vide
           ) : estVideo(valeur) ? (
-            <video src={valeur} className="h-full w-full object-cover" muted playsInline />
+            <video src={valeur.startsWith("/") ? base + valeur : valeur} className="h-full w-full object-cover" muted playsInline />
           ) : (
-            <img src={valeur} alt="" className="h-full w-full object-cover" />
+            <img src={valeur.startsWith("/") ? base + valeur : valeur} alt="" className="h-full w-full object-cover" />
           )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2">

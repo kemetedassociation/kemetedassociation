@@ -11,6 +11,8 @@ import type { Ligne } from "./config";
 export type TypeInterface = "texte" | "image" | "video";
 
 export interface Remplacement {
+  /** org (kemeted-association.org), museum ou saveur ; absent = org. */
+  site?: string;
   type: TypeInterface;
   original: string;
   valeur: string;
@@ -31,11 +33,11 @@ const poseAttr = new WeakMap<Element, Record<string, string>>();
 export const normaliser = (t: string) => t.replace(/\s+/g, " ").trim();
 
 /** Identifiant stable d'un remplacement (sert de clé dans la base). */
-export function idRemplacement(type: TypeInterface, original: string) {
+export function idRemplacement(type: TypeInterface, original: string, site: string) {
   let h = 5381;
-  const s = `${type}:${original}`;
+  const s = `${site}:${type}:${original}`;
   for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
-  return `${type}-${(h >>> 0).toString(36)}`;
+  return `${site}-${type}-${(h >>> 0).toString(36)}`;
 }
 
 const ignore = (n: Node) => {

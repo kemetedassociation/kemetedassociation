@@ -13,58 +13,14 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { enregistrer, signalerSession, supabase, supprimer } from "./supabase";
 import { lignesDe } from "./donnees";
-import { idRemplacement, mediaOriginal, normaliser, texteOriginal, type TypeInterface } from "./interface-dom";
+import { idRemplacement, mediaOriginal, texteOriginal } from "./interface-dom";
+import { cibleSous as cibleBrute, type Cible } from "./cibles";
+
+const cibleSous = (x: number, y: number) => cibleBrute(x, y, { texteOriginal, mediaOriginal });
 import ChampMedia from "./ChampMedia";
 
-interface Cible {
-  type: TypeInterface;
-  original: string;
-  valeur: string;
-  el: Element;
-}
-
-const rectDe = (n: Node) => {
-  if (n.nodeType === 3) {
-    const r = document.createRange();
-    r.selectNodeContents(n);
-    return r.getBoundingClientRect();
-  }
-  return (n as Element).getBoundingClientRect();
-};
-
-const dedans = (r: DOMRect, x: number, y: number) => x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2;
-
-function texteSous(x: number, y: number): Text | null {
-  const d = document as Document & { caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node } | null };
-  const n = d.caretPositionFromPoint ? d.caretPositionFromPoint(x, y)?.offsetNode : document.caretRangeFromPoint?.(x, y)?.startContainer;
-  if (!n || n.nodeType !== 3 || !normaliser(n.nodeValue ?? "")) return null;
-  if (n.parentElement?.closest("[data-admin-ui]")) return null;
-  return dedans(rectDe(n), x, y) ? (n as Text) : null;
-}
-
-/** Ce qui se trouve sous le pointeur : un texte d'abord, sinon la première image ou vidéo. */
-function cibleSous(x: number, y: number): Cible | null {
-  const pile = document.elementsFromPoint(x, y);
-  if (pile[0]?.closest("[data-admin-ui]")) return null;
-  const t = texteSous(x, y);
-  if (t) {
-    const o = texteOriginal(t);
-    return { type: "texte", original: normaliser(o), valeur: normaliser(t.nodeValue ?? ""), el: t.parentElement! };
-  }
-  for (const el of pile.slice(0, 8)) {
-    const media = el.tagName === "IMG" || el.tagName === "VIDEO" ? el : el.querySelector(":scope > img, :scope > video");
-    if (!media) continue;
-    const video = media.tagName === "VIDEO";
-    const porteur = video && !media.getAttribute("src") ? media.querySelector("source") ?? media : media;
-    const original = mediaOriginal(porteur);
-    if (!original) continue;
-    return { type: video ? "video" : "image", original, valeur: porteur.getAttribute("src") ?? original, el: media };
-  }
-  return null;
-}
-
 function Editeur({ cible, fermer }: { cible: Cible; fermer: () => void }) {
-  const id = idRemplacement(cible.type, cible.original);
+  const id = idRemplacement(cible.type, cible.original, "org");
   const existe = lignesDe("interface").some((l) => l.id === id);
   const [valeur, setValeur] = useState(cible.valeur);
   const [enCours, setEnCours] = useState(false);
@@ -87,7 +43,7 @@ function Editeur({ cible, fermer }: { cible: Cible; fermer: () => void }) {
     agir(() =>
       valeur.trim() === cible.original
         ? supprimer("interface", id)
-        : enregistrer("interface", id, { type: cible.type, original: cible.original, valeur: valeur.trim() }),
+        : enregistrer("interface", id, { site: "org", type: cible.type, original: cible.original, valeur: valeur.trim() }),
     );
 
   const titre = { texte: "Modifier ce texte", image: "Remplacer cette photo", video: "Remplacer cette vidéo" }[cible.type];

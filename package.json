@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build:outils && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:outils": "vite build -c vite.outils.config.ts --mode interface && vite build -c vite.outils.config.ts --mode edition"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

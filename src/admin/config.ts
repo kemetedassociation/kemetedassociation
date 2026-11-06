@@ -10,7 +10,7 @@ export const CLE_SESSION = "sb-lmtfzklophhuubxxadcw-auth-token";
 
 export const BUCKET = "medias";
 
-export type Collection = "articles" | "evenements" | "publications" | "interface";
+export type Collection = "articles" | "evenements" | "publications" | "interface" | "oeuvres";
 
 export interface Ligne {
   collection: Collection;

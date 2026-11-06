@@ -1,24 +1,22 @@
 /* Tableau de bord de l'association : articles du blog, agenda, publications
  * de la page Réalisations, remplacements faits sur l'interface, et compte. */
 
-import { Component, cloneElement, isValidElement, useEffect, useId, useMemo, useState, type ReactElement, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
 import {
   ArrowLeft,
   CalendarDays,
-  Eye,
-  EyeOff,
   FileText,
   Images,
   KeyRound,
   Loader2,
   LogOut,
   Paintbrush,
-  Pencil,
   Plus,
   RotateCcw,
-  Trash2,
+  Globe,
+  Landmark,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -32,12 +30,13 @@ import type { Article } from "@/eco/blog";
 import { CATEGORIES, type Evenement } from "@/eco/evenements";
 import type { Realisation } from "@/eco/realisations";
 import { POLE_META, dateLongue } from "@/eco/poles-meta";
-import { enregistrer, signalerSession, supabase, supprimer, useEnvoisEnCours } from "@/admin/supabase";
-import { toast } from "sonner";
+import { enregistrer, signalerSession, supabase, supprimer } from "@/admin/supabase";
 import { ORIGINAUX, idDe, lignesDe, rafraichirContenu, useVersionContenu } from "@/admin/donnees";
+import { MUSEUM, OngletAutresSites, OngletMuseum, SAVEUR } from "./Museum";
+import { Champ, Erreur, FiletErreur, Liste, Pied, annoncer, elementsDe, estMasque, journaliser, useAction, verifier } from "./briques";
 import type { Ligne } from "@/admin/config";
 import type { Remplacement } from "@/admin/interface-dom";
-import ChampMedia, { estVideo } from "@/admin/ChampMedia";
+import ChampMedia from "@/admin/ChampMedia";
 import {
   blocsVersTexte,
   horairesVersTexte,
@@ -48,258 +47,6 @@ import {
   texteVersBlocs,
   texteVersHoraires,
 } from "@/admin/formats";
-
-/* ------------------------------------------------------------------ */
-/* Erreurs : jamais de page blanche, et une trace dans la table journal */
-
-function journaliser(message: string, pile?: string) {
-  supabase
-    .from("journal")
-    .insert({ message: message.slice(0, 2000), pile: pile?.slice(0, 6000), page: location.pathname, navigateur: navigator.userAgent })
-    .then(() => undefined);
-}
-
-class FiletErreur extends Component<{ children: ReactNode; retour: () => void }, { erreur: Error | null }> {
-  state = { erreur: null as Error | null };
-  static getDerivedStateFromError(erreur: Error) {
-    return { erreur };
-  }
-  componentDidCatch(e: Error, info: { componentStack?: string | null }) {
-    journaliser(e.message, `${e.stack ?? ""}\n${info.componentStack ?? ""}`);
-  }
-  render() {
-    if (!this.state.erreur) return this.props.children;
-    return (
-      <div className="rounded-3xl border border-red-200 bg-white p-6">
-        <h2 className="text-lg font-semibold">Un problème est survenu</h2>
-        <p className="mt-2 text-sm text-ink/65">Il a été signalé automatiquement. Message : {this.state.erreur.message}</p>
-        <div className="mt-4 flex gap-2">
-          <Button onClick={() => location.reload()}>Recharger la page</Button>
-          <Button variant="outline" onClick={() => (this.setState({ erreur: null }), this.props.retour())}>
-            Retour à la liste
-          </Button>
-        </div>
-      </div>
-    );
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Briques de formulaire                                               */
-
-function Champ({ label, aide, children, className }: { label: string; aide?: string; children: ReactNode; className?: string }) {
-  const id = useId();
-  const relie = isValidElement(children) && children.type !== ChampMedia;
-  return (
-    <div className={cn("space-y-1.5", className)}>
-      <Label htmlFor={relie ? id : undefined} className="text-sm font-semibold">
-        {label}
-      </Label>
-      {relie ? cloneElement(children as ReactElement<{ id?: string }>, { id }) : children}
-      {aide && <p className="text-xs text-ink/50">{aide}</p>}
-    </div>
-  );
-}
-
-function Erreur({ texte }: { texte: string }) {
-  return texte ? <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{texte}</p> : null;
-}
-
-function useAction() {
-  const [enCours, setEnCours] = useState(false);
-  const [erreur, setErreur] = useState("");
-  const agir = async (f: () => Promise<unknown>) => {
-    setEnCours(true);
-    setErreur("");
-    try {
-      await f();
-      return true;
-    } catch (e) {
-      setErreur((e as Error).message);
-      return false;
-    } finally {
-      setEnCours(false);
-    }
-  };
-  return { enCours, erreur, agir };
-}
-
-/** Boutons du formulaire, toujours visibles en bas de l'écran, avec l'erreur éventuelle juste au-dessus. */
-function Pied({ enCours, annuler, nouveau, erreur }: { enCours: boolean; annuler: () => void; nouveau: boolean; erreur: string }) {
-  const envois = useEnvoisEnCours();
-  return (
-    <div className="sticky bottom-0 -mx-5 space-y-2 border-t border-ink/10 bg-white/95 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8">
-      <Erreur texte={erreur} />
-      <div className="flex items-center justify-end gap-2">
-        {envois > 0 && <span className="mr-auto text-sm text-ink/55">Envoi du média en cours…</span>}
-        <Button type="button" variant="outline" onClick={annuler}>
-          Annuler
-        </Button>
-        <Button type="submit" disabled={enCours || envois > 0}>
-          {(enCours || envois > 0) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          {nouveau ? "Publier" : "Enregistrer"}
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-/** Refuse l'envoi avec un message clair s'il manque un champ indispensable. */
-function verifier(manques: [boolean, string][]) {
-  const l = manques.filter(([ok]) => !ok).map(([, nom]) => nom);
-  if (l.length) throw new Error(`Il manque : ${l.join(", ")}.`);
-}
-
-const annoncer = (message: string, lien: string) =>
-  toast.success(message, {
-    description: "C'est en ligne sur le site.",
-    action: { label: "Voir", onClick: () => window.open(lien, "_blank") },
-  });
-
-/* ------------------------------------------------------------------ */
-/* Liste commune aux trois collections                                 */
-
-type CollectionListe = "articles" | "evenements" | "publications";
-type Etat = "origine" | "modifie" | "ajoute" | "masque";
-
-interface Item<T> {
-  id: string;
-  valeur: T;
-  etat: Etat;
-}
-
-/** Les éléments du code et ceux de la base, avec leur état. */
-function elementsDe<T>(collection: CollectionListe, base: T[], id: (x: T) => string): Item<T>[] {
-  const lignes = new Map(lignesDe(collection).map((l) => [l.id, l]));
-  const connus = new Set<string>();
-  const duCode = base.map((x): Item<T> => {
-    const i = id(x);
-    connus.add(i);
-    const l = lignes.get(i);
-    if (!l) return { id: i, valeur: x, etat: "origine" };
-    return { id: i, valeur: { ...x, ...l.data } as T, etat: l.masque ? "masque" : "modifie" };
-  });
-  const ajoutes = [...lignes.values()]
-    .filter((l) => !connus.has(l.id))
-    .map((l): Item<T> => ({ id: l.id, valeur: l.data as T, etat: l.masque ? "masque" : "ajoute" }));
-  return [...ajoutes, ...duCode];
-}
-
-const ETATS: Record<Etat, { label: string; classe: string } | null> = {
-  origine: null,
-  modifie: { label: "Modifié", classe: "bg-amber-100 text-amber-800" },
-  ajoute: { label: "Ajouté", classe: "bg-emerald-100 text-emerald-800" },
-  masque: { label: "Masqué", classe: "bg-ink/10 text-ink/60" },
-};
-
-function Liste<T>({
-  collection,
-  elements,
-  apercu,
-  ajouter,
-  modifier,
-  libelleAjout,
-}: {
-  collection: CollectionListe;
-  elements: Item<T>[];
-  apercu: (x: T) => { titre: string; sousTitre?: string; image?: string };
-  ajouter: () => void;
-  modifier: (e: Item<T>) => void;
-  libelleAjout: string;
-}) {
-  const [recherche, setRecherche] = useState("");
-  const { erreur, agir } = useAction();
-  const filtres = elements.filter((e) => apercu(e.valeur).titre.toLowerCase().includes(recherche.toLowerCase()));
-
-  const masquer = (e: Item<T>, masque: boolean) =>
-    agir(() => {
-      const data = lignesDe(collection).find((l) => l.id === e.id)?.data ?? {};
-      // Un élément du code qu'on réaffiche sans l'avoir modifié n'a plus besoin de ligne.
-      if (!masque && !Object.keys(data).length) return supprimer(collection, e.id);
-      return enregistrer(collection, e.id, data, masque);
-    });
-
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Input value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher…" className="sm:max-w-xs" />
-        <Button onClick={ajouter} className="sm:ml-auto">
-          <Plus className="mr-2 h-4 w-4" /> {libelleAjout}
-        </Button>
-      </div>
-      <Erreur texte={erreur} />
-      <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
-        {filtres.map((e) => {
-          const a = apercu(e.valeur);
-          const etat = ETATS[e.etat];
-          return (
-            <li key={e.id} className={cn("flex items-center gap-3 p-3", e.etat === "masque" && "opacity-55")}>
-              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-sand">
-                {a.image &&
-                  (estVideo(a.image) ? (
-                    <video src={a.image} className="h-full w-full object-cover" muted />
-                  ) : (
-                    <img src={a.image} alt="" loading="lazy" className="h-full w-full object-cover" />
-                  ))}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="truncate font-semibold">{a.titre || "Sans titre"}</span>
-                  {etat && <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold", etat.classe)}>{etat.label}</span>}
-                </div>
-                {a.sousTitre && <div className="truncate text-sm text-ink/55">{a.sousTitre}</div>}
-              </div>
-              <div className="flex shrink-0 items-center">
-                <Button variant="ghost" size="icon" title="Modifier" onClick={() => modifier(e)}>
-                  <Pencil className="h-4 w-4" />
-                </Button>
-                {e.etat === "masque" ? (
-                  <Button variant="ghost" size="icon" title="Afficher de nouveau" onClick={() => masquer(e, false)}>
-                    <Eye className="h-4 w-4" />
-                  </Button>
-                ) : (
-                  <Button variant="ghost" size="icon" title="Masquer du site" onClick={() => masquer(e, true)}>
-                    <EyeOff className="h-4 w-4" />
-                  </Button>
-                )}
-                {e.etat === "modifie" && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    title="Rétablir la version d'origine"
-                    onClick={() => confirm("Annuler vos modifications et revenir à la version d'origine ?") && agir(() => supprimer(collection, e.id))}
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                  </Button>
-                )}
-                {(e.etat === "ajoute" || (e.etat === "masque" && !ORIGINE.has(`${collection}:${e.id}`))) && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    title="Supprimer définitivement"
-                    onClick={() => confirm("Supprimer définitivement ?") && agir(() => supprimer(collection, e.id))}
-                  >
-                    <Trash2 className="h-4 w-4 text-red-600" />
-                  </Button>
-                )}
-              </div>
-            </li>
-          );
-        })}
-        {!filtres.length && <li className="p-6 text-center text-sm text-ink/50">Rien à afficher.</li>}
-      </ul>
-    </div>
-  );
-}
-
-/** Un élément masqué le reste quand on l'enregistre. */
-const estMasque = (c: CollectionListe, id: string) => lignesDe(c).find((l) => l.id === id)?.masque ?? false;
-
-const ORIGINE = new Set([
-  ...ORIGINAUX.articles.map((x) => `articles:${idDe.articles(x)}`),
-  ...ORIGINAUX.evenements.map((x) => `evenements:${idDe.evenements(x)}`),
-  ...ORIGINAUX.publications.map((x) => `publications:${idDe.publications(x)}`),
-]);
 
 /* ------------------------------------------------------------------ */
 /* Articles                                                            */
@@ -561,6 +308,13 @@ function FormPublication({ depart, id, fermer }: { depart?: Realisation; id?: st
 /* ------------------------------------------------------------------ */
 /* Interface et compte                                                 */
 
+/** Sites Kemeted qui ont le mode édition, et comment y retrouver une image d'origine à adresse relative. */
+const SITES: Record<string, { nom: string; url: (src: string) => string }> = {
+  org: { nom: "Association", url: (src) => src },
+  museum: { nom: "Museum", url: (src) => (src.startsWith("/") ? MUSEUM + src : src) },
+  saveur: { nom: "Saveur", url: (src) => (/^(https?:)?\/\//.test(src) ? src : new URL(src, SAVEUR).href) },
+};
+
 function Interface() {
   const lignes = lignesDe("interface");
   const { erreur, agir } = useAction();
@@ -569,7 +323,7 @@ function Interface() {
       <div className="rounded-2xl border border-gold/40 bg-gold/[0.07] p-5">
         <h3 className="font-semibold">Changer un texte, une photo ou une vidéo du site</h3>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-ink/70">
-          <li>Ouvrez la page du site à modifier (vous restez connecté).</li>
+          <li>Ouvrez la page du site à modifier (vous restez connecté). Pour le Museum et Saveur : onglet « Saveur et Registre ».</li>
           <li>Touchez « Modifier la page » dans la barre noire en bas de l'écran.</li>
           <li>Cliquez sur le texte, la photo ou la vidéo, puis enregistrez.</li>
         </ol>
@@ -584,8 +338,10 @@ function Interface() {
       <ul className="divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-white">
         {lignes.map((l: Ligne) => {
           const r = l.data as unknown as Remplacement;
+          const site = SITES[r.site ?? "org"] ?? SITES.org;
           return (
             <li key={l.id} className="flex items-start gap-3 p-3 text-sm">
+              <span className="mt-0.5 shrink-0 rounded-full bg-sand px-2 py-0.5 text-[11px] font-semibold text-ink/60">{site.nom}</span>
               {r.type === "texte" ? (
                 <div className="min-w-0 flex-1">
                   <div className="text-ink/45 line-through">{r.original}</div>
@@ -593,7 +349,7 @@ function Interface() {
                 </div>
               ) : (
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  {[r.original, r.valeur].map((u, i) => (
+                  {[site.url(r.original), r.valeur].map((u, i) => (
                     <div key={i} className={cn("h-14 w-20 overflow-hidden rounded-md bg-sand", i === 0 && "opacity-50")}>
                       {r.type === "video" ? <video src={u} className="h-full w-full object-cover" muted /> : <img src={u} alt="" className="h-full w-full object-cover" />}
                     </div>
@@ -765,11 +521,20 @@ function Tableau({ session }: { session: Session }) {
             {edition.collection === "publications" && <FormPublication depart={edition.valeur} id={edition.id} fermer={fermer} />}
           </div>
         ) : (
-          <Tabs value={onglet} onValueChange={setOnglet}>
+          <Tabs
+            value={onglet}
+            onValueChange={(o) => {
+              setOnglet(o);
+              // Le Museum et Saveur écrivent aussi dans la base : on relit à chaque onglet.
+              rafraichirContenu();
+            }}
+          >
             <TabsList className="mb-6 flex h-auto w-full flex-wrap justify-start gap-1 bg-white p-1">
               <TabsTrigger value="articles"><FileText className="mr-2 h-4 w-4" />Articles</TabsTrigger>
               <TabsTrigger value="evenements"><CalendarDays className="mr-2 h-4 w-4" />Événements</TabsTrigger>
               <TabsTrigger value="publications"><Images className="mr-2 h-4 w-4" />Publications</TabsTrigger>
+              <TabsTrigger value="museum"><Landmark className="mr-2 h-4 w-4" />Museum</TabsTrigger>
+              <TabsTrigger value="sites"><Globe className="mr-2 h-4 w-4" />Saveur et Registre</TabsTrigger>
               <TabsTrigger value="interface"><Paintbrush className="mr-2 h-4 w-4" />Textes et médias</TabsTrigger>
               <TabsTrigger value="compte"><KeyRound className="mr-2 h-4 w-4" />Compte</TabsTrigger>
             </TabsList>
@@ -802,6 +567,12 @@ function Tableau({ session }: { session: Session }) {
                 ajouter={() => setEdition({ collection: "publications" })}
                 modifier={(e) => setEdition({ collection: "publications", id: e.id, valeur: e.valeur })}
               />
+            </TabsContent>
+            <TabsContent value="museum">
+              <OngletMuseum />
+            </TabsContent>
+            <TabsContent value="sites">
+              <OngletAutresSites />
             </TabsContent>
             <TabsContent value="interface">
               <Interface />

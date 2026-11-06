@@ -63,7 +63,7 @@ function appliquer(nouvelles: Ligne[]) {
   remplacer(ARTICLES, fusion(ORIGINAUX.articles, idDe.articles, lignesDe("articles")));
   remplacer(EVENEMENTS, fusion(ORIGINAUX.evenements, idDe.evenements, lignesDe("evenements")));
   remplacer(REALISATIONS, fusion(ORIGINAUX.publications, idDe.publications, lignesDe("publications")));
-  appliquerInterface(lignesDe("interface").filter((l) => !l.masque));
+  appliquerInterface(lignesDe("interface").filter((l) => !l.masque && (l.data.site ?? "org") === "org"));
   version++;
   abonnes.forEach((f) => f());
 }

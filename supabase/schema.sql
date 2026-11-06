@@ -4,16 +4,21 @@
 -- Tout le contenu modifiable vit dans une seule table.
 --   articles / evenements / publications : une ligne par élément ; même id qu'un
 --     élément du code = il le remplace, id nouveau = il s'ajoute, masque = il disparaît.
---   interface : textes et médias du site remplacés depuis le mode édition
---     (data = { type, original, valeur }).
+--   interface : textes et médias remplacés depuis le mode édition
+--     (data = { site, type, original, valeur } ; site = org, museum ou saveur).
 create table if not exists public.contenu (
-  collection text not null check (collection in ('articles', 'evenements', 'publications', 'interface')),
+  collection text not null,
   id text not null,
   data jsonb not null default '{}'::jsonb,
   masque boolean not null default false,
   updated_at timestamptz not null default now(),
   primary key (collection, id)
 );
+
+-- oeuvres : œuvres du Kemeted Museum (kemeted-association.fr), id = slug.
+alter table public.contenu drop constraint if exists contenu_collection_check;
+alter table public.contenu add constraint contenu_collection_check
+  check (collection in ('articles', 'evenements', 'publications', 'interface', 'oeuvres'));
 
 create table if not exists public.admins (
   user_id uuid primary key references auth.users (id) on delete cascade,
