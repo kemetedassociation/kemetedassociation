@@ -30,6 +30,13 @@ jobs:
       # GitHub Pages n'a pas de réécriture d'URL : 404.html = index.html
       # pour que /admin, /realisations… s'ouvrent directement.
       - run: cp dist/index.html dist/404.html
+      # Pages fixes servies avec un vrai code 200 (meilleur pour Google) :
+      # une copie de index.html par adresse déclarée dans src/App.tsx.
+      - run: |
+          for r in $(grep -oE 'path="/[^":*]+"' src/App.tsx | cut -d'"' -f2); do
+            [ "$r" = "/" ] && continue
+            mkdir -p "dist$r" && cp dist/index.html "dist$r/index.html"
+          done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
